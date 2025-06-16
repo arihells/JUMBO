@@ -1,25 +1,26 @@
 {
     "devDependencies": {
-        "@symfony/webpack-encore": "^1.6.0",
-        "browser-sync": "^2.29.1",
+        "@symfony/webpack-encore": "^5.1.0",
+        "browser-sync": "^3.0.4",
         "browser-sync-webpack-plugin": "^2.2.2",
         "core-js": "^3.10.1",
         "mime-types": "^2.1.35",
-        "node-sass": "^4.14.1",
+        "postcss-loader": "^8.1.1",
         "regenerator-runtime": "^0.13.7",
-        "sass-loader": "^12.6.0",
+        "sass-loader": "^16.0.5",
         "webpack-notifier": "^1.6.0"
     },
     "license": "MIT",
     "private": true,
     "scripts": {
-      "dev": "encore dev",
-      "watch": "encore dev --watch",
-      "build": "encore production",
-      "start": "symfony server:start",
-      "dev-server": "encore dev-server"
+        "dev": "encore dev",
+        "watch": "encore dev --watch",
+        "build": "encore production",
+        "start": "symfony server:start",
+        "dev-server": "encore dev-server"
     },
     "dependencies": {
-      "jquery": "^3.6.0"
+        "jquery": "^3.6.0",
+        "sass": "^1.89.2"
     }
-  }
+}
