@@ -2,14 +2,6 @@
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
-
-// Container
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
 // Header
 .header {
   position: fixed;
