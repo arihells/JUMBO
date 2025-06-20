@@ -14,6 +14,12 @@
         {% endblock %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        {% block nav %}
+            {% include 'website/global/navbar.html.twig' %}
+        {% endblock %}
+
+		{% block body %}{% endblock %}
+        
+		{% block footer %}{% endblock %}
     </body>
 </html>
