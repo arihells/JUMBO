@@ -1,0 +1,6 @@
+@use "sass:map";
+@use "./breakpoints" as *;
+
+@function bp($key) {
+    @return map.get($breakpoints, $key);
+}

@@ -1,3 +1,25 @@
+@use "./functions" as *;
+
+/* BREAKPOINTS */
+@mixin max($breakpoint) {
+	@media (max-width: bp($breakpoint)) {
+	  	@content;
+	}
+}
+  
+@mixin min($breakpoint) {
+	@media (min-width: bp($breakpoint)) {
+	  	@content;
+	}
+}
+  
+@mixin between($min, $max) {
+	@media (min-width: bp($min)) and (max-width: bp($max)) {
+	  	@content;
+	}
+}
+
+/* UTIL */
 @mixin flex-center {
   	display: flex;
   	justify-content: center;

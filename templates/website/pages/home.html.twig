@@ -3,8 +3,48 @@
 {% block title %}Página Inicial{% endblock %}
 
 {% block body %}
-    <div class="container">
-		<h1>Bem-vindo ao Symfony com Docker e Node.js!</h1>
-        <p>Projeto funcionando corretamente com templates Twig.</p>
-	</div>
+	<!-- Conteúdo da Página (para demonstrar o scroll) -->
+	<main class="main-content">
+		<section id="home" class="section">
+			<div class="container">
+				<h1>Bem-vindo ao Menu Roxo Pastel</h1>
+				<p>Este é um exemplo de menu fixo responsivo com cores roxo pastel/lavanda.</p>
+			</div>
+		</section>
+
+		<section id="about" class="section">
+			<div class="container">
+				<h2>Sobre Nós</h2>
+				<p>Seção sobre a empresa ou projeto.</p>
+			</div>
+		</section>
+
+		{#<section id="services" class="section">
+			<div class="container">
+				<h2>Nossos Serviços</h2>
+				<p>Conheça todos os nossos serviços disponíveis.</p>
+			</div>
+		</section>#}
+
+		<section id="portfolio" class="section">
+			<div class="container">
+				<h2>Portfólio</h2>
+				<p>Veja nossos trabalhos realizados.</p>
+			</div>
+		</section>
+
+		<section id="blog" class="section">
+			<div class="container">
+				<h2>Blog</h2>
+				<p>Artigos e novidades do nosso blog.</p>
+			</div>
+		</section>
+
+		<section id="contact" class="section">
+			<div class="container">
+				<h2>Contato</h2>
+				<p>Entre em contato conosco.</p>
+			</div>
+		</section>
+	</main>
 {% endblock %}

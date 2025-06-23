@@ -1,6 +1,6 @@
 import $ from 'jquery';
 
-class Test {
+class Navbar {
 
 	constructor() {
 
@@ -11,6 +11,7 @@ class Test {
 			const navToggle = document.getElementById('nav-toggle');
 			const navMenu = document.getElementById('nav-menu');
 			const navLinks = document.querySelectorAll('.nav-link');
+			const navButton = document.querySelectorAll('.nav-cta');
 			const header = document.querySelector('.header');
 
 			// Toggle Mobile Menu
@@ -24,6 +25,15 @@ class Test {
 
 			// Close mobile menu when clicking on a link
 			navLinks.forEach(link => {
+				link.addEventListener('click', () => {
+					navMenu.classList.remove('active');
+					navToggle.classList.remove('active');
+					document.body.style.overflow = 'auto';
+				});
+			});
+
+			// Close mobile menu when clicking on a buttons
+			navButton.forEach(link => {
 				link.addEventListener('click', () => {
 					navMenu.classList.remove('active');
 					navToggle.classList.remove('active');
@@ -131,26 +141,28 @@ class Test {
 			dropdownToggles.forEach(toggle => {
 				const dropdown = toggle.closest('.dropdown');
 				const dropdownMenu = dropdown.querySelector('.dropdown-menu');
+				const dropdownArrow = toggle.querySelector('.dropdown-arrow');
 				
 				// Handle hover for desktop
 				dropdown.addEventListener('mouseenter', () => {
-					if (window.innerWidth > 768) {
+					if (window.innerWidth > 992) {
 						dropdownMenu.style.display = 'block';
 					}
 				});
 				
 				dropdown.addEventListener('mouseleave', () => {
-					if (window.innerWidth > 768) {
+					if (window.innerWidth > 992) {
 						dropdownMenu.style.display = 'none';
 					}
 				});
 				
 				// Handle click for mobile
 				toggle.addEventListener('click', (e) => {
-					if (window.innerWidth <= 768) {
+					if (window.innerWidth <= 992) {
 						e.preventDefault();
 						const isOpen = dropdownMenu.style.display === 'block';
 						dropdownMenu.style.display = isOpen ? 'none' : 'block';
+						dropdownArrow.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
 					}
 				});
 			});
@@ -185,7 +197,7 @@ class Test {
 			// Resize Handler
 			window.addEventListener('resize', () => {
 				// Close mobile menu on resize to desktop
-				if (window.innerWidth > 768) {
+				if (window.innerWidth > 992) {
 					navMenu.classList.remove('active');
 					navToggle.classList.remove('active');
 					document.body.style.overflow = 'auto';
@@ -253,4 +265,4 @@ class Test {
 	}
 }
 
-export default new Test ();
+export default new Navbar ();

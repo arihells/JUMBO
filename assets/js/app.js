@@ -4,4 +4,4 @@ import '../sass/styles.scss';
 
 
 // JS
-import './test.js';
+import './layout/Navbar.js';

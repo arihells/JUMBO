@@ -1,0 +1,362 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Header
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    @include transition();
+  
+    &.scrolled {
+        @include glass-effect();
+        box-shadow: 0 8px 32px $shadow-color;
+    }
+
+    // Navbar
+    .navbar {
+        background: $gradient-primary;
+        box-shadow: 0 4px 20px $shadow-color;
+        @include transition();
+
+        .nav-container {
+            @include flex-center();
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+
+            // Logo
+            .nav-logo {
+                a {
+                    @include flex-center();
+                    text-decoration: none;
+                    color: $white;
+                    font-weight: 700;
+                    font-size: 1.5rem;
+                    @include transition();
+                    
+                    &:hover {
+                        transform: scale(1.05);
+                    }
+                }
+                
+                .logo-icon {
+                    font-size: 1.8rem;
+                    margin-right: 0.5rem;
+                    animation: sparkle 2s infinite;
+                }
+                
+                .logo-text {
+                    background: linear-gradient(45deg, $white, $light-purple);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                }
+            }
+            
+            // Menu Principal
+            .nav-menu {
+                @include flex-center();
+                list-style: none;
+                gap: 0.5rem;
+
+                .nav-item,
+                .dropdown {
+                    position: relative;
+
+                    &:hover {
+                        .dropdown-menu {
+                            opacity: 1;
+                            visibility: visible;
+                            transform: translateY(0);
+                        }
+                    }
+
+                    @include max(lg) {
+                        width: 100%;
+                        animation: fadeInDown 0.3s ease forwards;
+                        
+                        @for $i from 1 through 6 {
+                            &:nth-child(#{$i}) {
+                                animation-delay: #{$i * 0.1}s;
+                            }
+                        }
+                    }
+
+                    .nav-link,
+                    .dropdown-toggle {
+                        @include flex-center();
+                        text-decoration: none;
+                        color: $white;
+                        padding: 0.75rem 1.25rem;
+                        border-radius: 25px;
+                        font-weight: 500;
+                        @include transition();
+                        position: relative;
+                        overflow: hidden;
+                        
+                        &::before {
+                            content: '';
+                            position: absolute;
+                            top: 0;
+                            left: -100%;
+                            width: 100%;
+                            height: 100%;
+                            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                            @include transition(left, 0.6s);
+                        }
+                        
+                        &:hover {
+                            background: rgba(255, 255, 255, 0.15);
+                            transform: translateY(-2px);
+                            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+                            
+                            &::before {
+                                left: 100%;
+                            }
+                        }
+                        
+                        &.active {
+                            background: rgba(255, 255, 255, 0.2);
+                            box-shadow: 0 2px 10px rgba(255, 255, 255, 0.3);
+                        }
+                        
+                        .nav-text {
+                            font-size: 0.95rem;
+                            text-transform: uppercase;
+                        }
+
+                        .nav-icon {
+                            margin-right: 0.5rem;
+                            font-size: 1.1rem;
+
+                            @include max(lg) {
+                                display: none;
+                            }
+                        }
+
+                        .dropdown-arrow {
+                            margin-left: 0.5rem;
+                            font-size: 0.8rem;
+                            @include transition(transform);
+
+                            @include min(lg) {
+                                display: none;
+                            }
+                        }
+                    
+                        @include max(lg) {
+                            width: 100%;
+                            padding: 1rem 2rem;
+                            border-radius: 0;
+                            justify-content: flex-start;
+                            ///justify-content: center;
+                            
+                            &:hover {
+                                background: rgba(255, 255, 255, 0.1);
+                                transform: none;
+                                padding-left: 2.5rem;
+                            }
+                        }
+                    }
+
+                    .dropdown-menu {
+                        position: absolute;
+                        top: 100%;
+                        left: 0;
+                        background: $white;
+                        min-width: 200px;
+                        border-radius: 15px;
+                        box-shadow: 0 10px 30px $shadow-color;
+                        opacity: 0;
+                        visibility: hidden;
+                        transform: translateY(-10px);
+                        @include transition();
+                        list-style: none;
+                        padding: 0.5rem 0;
+
+                        .dropdown-link {
+                            display: block;
+                            padding: 0.75rem 1.5rem;
+                            color: $text-dark;
+                            text-decoration: none;
+                            @include transition();
+                            position: relative;
+                            
+                            &:hover {
+                                background: $light-purple;
+                                color: $dark-purple;
+                                padding-left: 2rem;
+                            }
+                              
+                            &::before {
+                                content: '';
+                                position: absolute;
+                                left: 0;
+                                top: 0;
+                                height: 100%;
+                                width: 3px;
+                                background: $accent-purple;
+                                transform: scaleY(0);
+                                @include transition(transform);
+                            }
+                              
+                            &:hover::before {
+                                transform: scaleY(1);
+                            }
+
+                            @include max(lg) {
+                                color: $white;
+                                padding-left: 3rem;
+                                
+                                &:hover {
+                                    background: rgba(255, 255, 255, 0.1);
+                                    padding-left: 3.5rem;
+                                }
+                            }
+                        }
+
+                        @include max(lg) {
+                            display: none;
+                            position: static;
+                            opacity: 1;
+                            visibility: visible;
+                            transform: none;
+                            box-shadow: none;
+                            background: $fancy-purple;
+                            margin-top: 0;
+                            border-radius: 0;
+                        }
+                    }
+                }
+
+                .dropdown {
+                    ///display: none;
+                    display: block;
+                    padding-left: 20px;
+
+                    @include max(lg) {
+                        padding-left: 0;
+                    }
+                }
+
+                @include max(lg) {
+                    position: fixed;
+                    top: 100%;
+                    left: 0;
+                    width: 100%;
+                    background: $gradient-primary;
+                    flex-direction: column;
+                    gap: 0;
+                    opacity: 0;
+                    visibility: hidden;
+                    transform: translateY(-20px);
+                    @include transition();
+                    box-shadow: 0 8px 30px $shadow-color;
+                    
+                    &.active {
+                        opacity: 1;
+                        visibility: visible;
+                        transform: translateY(0);
+                    }
+                }
+
+                // CTA Button
+                .nav-button {
+                    display: none;
+                    ///display: flex;
+                    padding-right: 30px;
+
+                    .nav-cta {
+                        margin: 0px 5px;
+
+                        .cta-button {
+                            @include flex-center();
+                            position: relative;
+                            padding: 1rem 2rem;
+                            background: $gradient-hover;
+                            color: $white;
+                            text-decoration: none;
+                            text-transform: uppercase;
+                            padding: 0.75rem 1.5rem;
+                            border-radius: 25px;
+                            font-weight: 600;
+                            @include transition();
+                            box-shadow: 0 4px 15px rgba(155, 135, 199, 0.4);
+            
+                            &::before {
+                                content: "";
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                width: 100%;
+                                height: 100%;
+                                border-radius: 25px;
+                                border: 2px solid $primary-purple;
+                                box-sizing: border-box;
+                                z-index: 1;
+                                pointer-events: none;
+                                animation: none;
+                            }
+                            
+                            &:hover::before {
+                                box-shadow: 0 6px 20px rgba(155, 135, 199, 0.6);
+                                animation: draw-border .5s forwards;
+                            }
+                        }
+
+                        .login {
+                            background: transparent;
+
+                            &::before {
+                                border: 2px solid $light-purple;
+                            }
+                        }
+                    }
+
+                    @include max(lg) {
+                        padding: 30px 0;
+                    }
+                }
+            }
+
+            // Mobile Toggle
+            .nav-toggle {
+                display: none;
+                flex-direction: column;
+                cursor: pointer;
+                padding: 0.5rem;
+
+                @include max(lg) {
+                    display: flex;
+                }
+                
+                .bar {
+                    width: 25px;
+                    height: 3px;
+                    background: $white;
+                    margin: 3px 0;
+                    border-radius: 2px;
+                    @include transition();
+                }
+                
+                &.active {
+                    .bar:nth-child(1) {
+                        transform: rotate(45deg) translate(6px, 6px);
+                    }
+                    
+                    .bar:nth-child(2) {
+                        opacity: 0;
+                    }
+                    
+                    .bar:nth-child(3) {
+                        transform: rotate(-45deg) translate(6px, -6px);
+                    }
+                }
+            }
+        }
+    }
+}
