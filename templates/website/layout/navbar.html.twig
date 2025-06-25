@@ -1,11 +1,13 @@
+{% from 'utils.html.twig' import ico %}
+
 <header class="header">
     <nav class="navbar">
         <div class="nav-container">
             <!-- Logo -->
             <div class="nav-logo">
                 <a href="#home">
-                    <span class="logo-icon">✨</span>
-                    <span class="logo-text">Purple Menu</span>
+                    <span class="logo-icon">{{ ico('logo-jumbo') }}</span>
+                    <span class="logo-text">Jumbo Express</span>
                 </a>
             </div>
 
@@ -38,7 +40,7 @@
                 </li>
                 <li class="dropdown">
                     <a href="" class="dropdown-toggle">
-                        <span class="nav-icon">👥</span>
+                        <i class="ico-nav">{{ ico('user') }}</i>
                         <span class="nav-text">Minha Conta</span>
                         <span class="dropdown-arrow">▼</span>
                     </a>

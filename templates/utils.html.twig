@@ -1,0 +1,6 @@
+{# === MACROS === #}
+
+{# ÍCONE #}
+{% macro ico(ico, args={}) %}
+	{% include "svg/#{ico}.svg" with args %}
+{% endmacro %}

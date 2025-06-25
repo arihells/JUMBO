@@ -12,13 +12,13 @@
   
     &.scrolled {
         @include glass-effect();
-        box-shadow: 0 8px 32px $shadow-color;
+        box-shadow: 0 8px 32px $shadow-color-purple;
     }
 
     // Navbar
     .navbar {
         background: $gradient-primary;
-        box-shadow: 0 4px 20px $shadow-color;
+        box-shadow: 0 4px 20px $shadow-color-purple;
         @include transition();
 
         .nav-container {
@@ -44,9 +44,14 @@
                 }
                 
                 .logo-icon {
-                    font-size: 1.8rem;
                     margin-right: 0.5rem;
-                    animation: sparkle 2s infinite;
+
+                    svg {
+                        image {
+                            width: 68px;
+                            height: 71px;
+                        }
+                    }
                 }
                 
                 .logo-text {
@@ -129,13 +134,10 @@
                             text-transform: uppercase;
                         }
 
-                        .nav-icon {
-                            margin-right: 0.5rem;
-                            font-size: 1.1rem;
-
-                            @include max(lg) {
-                                display: none;
-                            }
+                        .ico-nav {
+                            margin-right: 10px;
+                            width: 20px;
+                            height: 20px;
                         }
 
                         .dropdown-arrow {
@@ -170,7 +172,7 @@
                         background: $white;
                         min-width: 200px;
                         border-radius: 15px;
-                        box-shadow: 0 10px 30px $shadow-color;
+                        box-shadow: 0 10px 30px $shadow-color-purple;
                         opacity: 0;
                         visibility: hidden;
                         transform: translateY(-10px);
@@ -181,7 +183,7 @@
                         .dropdown-link {
                             display: block;
                             padding: 0.75rem 1.5rem;
-                            color: $text-dark;
+                            color: $text-dark-purple;
                             text-decoration: none;
                             @include transition();
                             position: relative;
@@ -255,7 +257,7 @@
                     visibility: hidden;
                     transform: translateY(-20px);
                     @include transition();
-                    box-shadow: 0 8px 30px $shadow-color;
+                    box-shadow: 0 8px 30px $shadow-color-purple;
                     
                     &.active {
                         opacity: 1;

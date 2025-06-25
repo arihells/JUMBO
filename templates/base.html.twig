@@ -21,6 +21,8 @@
 
 		{% block body %}{% endblock %}
         
-		{% block footer %}{% endblock %}
+		{% block footer %}
+            {% include 'website/layout/footer.html.twig' %}
+        {% endblock %}
     </body>
 </html>

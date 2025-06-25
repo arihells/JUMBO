@@ -35,3 +35,11 @@
 	backdrop-filter: blur(10px);
 	-webkit-backdrop-filter: blur(10px);
 }
+
+@mixin hover-lift {
+    @include transition(transform);
+    
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
