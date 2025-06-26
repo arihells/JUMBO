@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Jumbo Express{% endblock %}
+
+{% block body %}
+	<!-- Conteúdo da Página (para demonstrar o scroll) -->
+	<main>
+		<section id="unity" class="section">
+			<div class="container">
+				<h1>Bem-vindo ao Menu Roxo Pastel</h1>
+				<p>Este é um exemplo de menu fixo responsivo com cores roxo pastel/lavanda.</p>
+			</div>
+		</section>
+
+		<!-- About Section -->
+		<section id="about" class="section about">
+			<div class="container">
+				<h2 class="section-title">O Que É o Kit Jumbo?</h2>
+				<div class="about-content">
+					<div class="about-text">
+						<h3>Conectando Famílias com Amor e Cuidado</h3>
+						<p>O Kit Jumbo é um serviço especializado que facilita o envio de produtos essenciais para pessoas em regime de privação de liberdade. Entendemos a importância de manter os laços familiares e garantir que seus entes queridos recebam itens de higiene, alimentação e cuidados pessoais.</p>
+						<p>Nossa missão é proporcionar dignidade, conforto e a certeza de que o amor da família está sempre presente, mesmo à distância. Trabalhamos com total transparência, seguindo todas as normas e regulamentações necessárias.</p>
+						<p>Com anos de experiência no setor, oferecemos um serviço confiável, seguro e humanizado, porque sabemos que cada kit representa muito mais que produtos - representa amor, cuidado e esperança.</p>
+					</div>
+					<div class="about-image">
+						<img src="/placeholder.svg?height=400&width=500" alt="Família unida" />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		{#<section id="about" class="section">
+			<div class="container">
+				<h2>Sobre Nós</h2>
+				<p>Seção sobre a empresa ou projeto.</p>
+			</div>
+		</section>#}
+
+		<section id="services" class="section">
+			<div class="container">
+				<h2>Nossos Serviços</h2>
+				<p>Conheça todos os nossos serviços disponíveis.</p>
+			</div>
+		</section>
+
+		<section id="works" class="section">
+			<div class="container">
+				<h2>Como Funciona</h2>
+				<p>Veja nossos trabalhos realizados.</p>
+			</div>
+		</section>
+	</main>
+{% endblock %}

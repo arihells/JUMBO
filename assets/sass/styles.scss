@@ -1,6 +1,9 @@
+// PASTAS SASS
 @use "abstracts";
 @use "base";
 @use "components";
 @use "layout";
-@use "home";
 @use "pages";
+
+// TESTE
+@use "./test.scss";
