@@ -31,21 +31,28 @@
             </div>
             <!-- Coluna 2: Links rápidos -->
             <div class="fast-links">
-                <div class="footer-column">
-                    <h4 class="footer-title">Links Rápidos</h4>
-                    <ul class="footer-links">
-                        <li><a href="#home" class="footer-link">Início</a></li>
-                        <li><a href="#about" class="footer-link">Sobre</a></li>
-                        <li><a href="#portfolio" class="footer-link">Portfolio</a></li>
-                        <li><a href="#blog" class="footer-link">Blog</a></li>
-                    </ul>
-                </div>
+                
+                    <div class="footer-column">
+                        <h4 class="footer-title">Links Rápidos</h4>
+                        <ul class="footer-links">
+                            {% if app.request.attributes.get('_route') == 'home' %}
+                                <li><a href="#unity" class="footer-link">Unidades</a></li>
+                                <li><a href="#about" class="footer-link">Sobre</a></li>
+                                <li><a href="#services" class="footer-link">Serviços</a></li>
+                                <li><a href="#works" class="footer-link">Como Funciona</a></li>
+                            {% else %}
+                                <li><a href="/" class="footer-link">Unidades</a></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                
 
                 <div class="footer-column">
-                    <h4 class="footer-title">Serviços</h4>
+                    <h4 class="footer-title">Suporte</h4>
                     <ul class="footer-links">
-                        <li><a href="#" class="footer-link">Contato</a></li>
-                        <li><a href="#" class="footer-link">Central de Ajuda</a></li>
+                        <li><a href="{{ path('documents') }}" class="footer-link">Documentos</a></li>
+                        <li><a href="{{ path('faq') }}" class="footer-link">Dúvidas</a></li>
+                        <li><a href="{{ path('contact') }}" class="footer-link">Contato</a></li>
                         <li><a href="#" class="footer-link">Termos de Uso</a></li>
                         <li><a href="#" class="footer-link">Política de Privacidade</a></li>
                     </ul>

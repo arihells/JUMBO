@@ -20,7 +20,7 @@ abstract class AbstractWebsiteController extends Controller {
 
     public function renderJUMBO($templateName, $module = "website")
     {
-        $response = $this->render("{$module}/{$templateName}");
+        $response = $this->render("{$module}/{$templateName}", $this->data = []);
         
         return $response;
     }

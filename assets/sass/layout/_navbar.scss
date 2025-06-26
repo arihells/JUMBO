@@ -144,7 +144,9 @@
                             margin-left: 0.5rem;
                             font-size: 0.8rem;
                             @include transition(transform);
+                        }
 
+                        .account-arrow {
                             @include min(lg) {
                                 display: none;
                             }
@@ -154,8 +156,8 @@
                             width: 100%;
                             padding: 1rem 2rem;
                             border-radius: 0;
-                            justify-content: flex-start;
-                            ///justify-content: center;
+                            ///justify-content: flex-start;
+                            justify-content: center;
                             
                             &:hover {
                                 background: rgba(255, 255, 255, 0.1);
@@ -165,10 +167,13 @@
                         }
                     }
 
+                    .support-toggle {
+                        cursor: default;
+                    }
+
                     .dropdown-menu {
                         position: absolute;
                         top: 100%;
-                        left: 0;
                         background: $white;
                         min-width: 200px;
                         border-radius: 15px;
@@ -233,11 +238,19 @@
                             border-radius: 0;
                         }
                     }
+
+                    .account-menu {
+                        left: 10px;
+                    }
+
+                    .support-menu {
+                        left: -40px;
+                    }
                 }
 
-                .dropdown {
-                    ///display: none;
-                    display: block;
+                .account-dropdown {
+                    display: none;
+                    ///display: block;
                     padding-left: 20px;
 
                     @include max(lg) {
@@ -268,8 +281,8 @@
 
                 // CTA Button
                 .nav-button {
-                    display: none;
-                    ///display: flex;
+                    ///display: none;
+                    display: flex;
                     padding-right: 30px;
 
                     .nav-cta {

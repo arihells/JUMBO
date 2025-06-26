@@ -1,0 +1,12 @@
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+// Conteúdo Minha Conta
+main {
+    margin-top: 105px;
+
+    .eee {
+        font-size: 10em;
+        background-color: #ddd;
+    }
+}

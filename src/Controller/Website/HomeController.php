@@ -30,6 +30,6 @@ class HomeController extends AbstractWebsiteController
      */
     public function homePage(Request $request)
     {
-        return $this->renderJUMBO('pages/home.html.twig');
+        return $this->renderJUMBO('home/home.html.twig');
     }
 }

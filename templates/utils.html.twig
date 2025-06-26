@@ -4,3 +4,11 @@
 {% macro ico(ico, args={}) %}
 	{% include "svg/#{ico}.svg" with args %}
 {% endmacro %}
+
+{# ROTAS #}
+{% macro nav_link(label, route, currentRoute) %}
+  <a href="{{ path(route) }}"
+     class="nav-link {% if currentRoute == route %}active{% endif %}">
+     <span class="nav-text">{{ label }}</span>
+  </a>
+{% endmacro %}
