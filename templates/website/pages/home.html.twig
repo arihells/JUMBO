@@ -3,9 +3,10 @@
 {% block title %}Jumbo Express{% endblock %}
 
 {% block body %}
-	<!-- Conteúdo da Página (para demonstrar o scroll) -->
+	<!-- Conteúdo da Página -->
 	<main>
-		<section id="unity" class="section">
+		<section id="unity" class="section unity">
+			{% include 'website/util/background.html.twig' %}
 			<div class="container">
 				<h1>Bem-vindo ao Menu Roxo Pastel</h1>
 				<p>Este é um exemplo de menu fixo responsivo com cores roxo pastel/lavanda.</p>
@@ -14,6 +15,7 @@
 
 		<!-- About Section -->
 		<section id="about" class="section about">
+			{% include 'website/util/background.html.twig' %}
 			<div class="container">
 				<h2 class="section-title">O Que É o Kit Jumbo?</h2>
 				<div class="about-content">
@@ -21,7 +23,7 @@
 						<h3>Conectando Famílias com Amor e Cuidado</h3>
 						<p>O Kit Jumbo é um serviço especializado que facilita o envio de produtos essenciais para pessoas em regime de privação de liberdade. Entendemos a importância de manter os laços familiares e garantir que seus entes queridos recebam itens de higiene, alimentação e cuidados pessoais.</p>
 						<p>Nossa missão é proporcionar dignidade, conforto e a certeza de que o amor da família está sempre presente, mesmo à distância. Trabalhamos com total transparência, seguindo todas as normas e regulamentações necessárias.</p>
-						<p>Com anos de experiência no setor, oferecemos um serviço confiável, seguro e humanizado, porque sabemos que cada kit representa muito mais que produtos - representa amor, cuidado e esperança.</p>
+						<p>Oferecemos um serviço confiável, seguro e humanizado, porque sabemos que cada kit representa muito mais que produtos - representa amor, cuidado e esperança.</p>
 					</div>
 					<div class="about-image">
 						<img src="/placeholder.svg?height=400&width=500" alt="Família unida" />
@@ -30,24 +32,73 @@
 			</div>
 		</section>
 
-		{#<section id="about" class="section">
+		<!-- Services Section -->
+		<section id="services" class="section services">
+			{% include 'website/util/background.html.twig' %}
 			<div class="container">
-				<h2>Sobre Nós</h2>
-				<p>Seção sobre a empresa ou projeto.</p>
-			</div>
-		</section>#}
-
-		<section id="services" class="section">
-			<div class="container">
-				<h2>Nossos Serviços</h2>
-				<p>Conheça todos os nossos serviços disponíveis.</p>
+				<h2 class="section-title">Nossos Serviços</h2>
+				<div class="services-grid">
+					<div class="service-card">
+						<div class="service-icon">🧴</div>
+						<h3>Kit Higiene Pessoal</h3>
+						<p>Produtos essenciais de higiene pessoal: sabonetes, shampoos, pasta de dente, desodorantes e muito mais, sempre seguindo as normas estabelecidas.</p>
+					</div>
+					<div class="service-card">
+						<div class="service-icon">🍪</div>
+						<h3>Kit Alimentação</h3>
+						<p>Alimentos não perecíveis permitidos: biscoitos, chocolates, café, açúcar e outros itens que proporcionam conforto e nutrição.</p>
+					</div>
+					<div class="service-card">
+						<div class="service-icon">👕</div>
+						<h3>Kit Vestuário</h3>
+						<p>Roupas íntimas, meias, camisetas e outros itens de vestuário básico, sempre respeitando as regulamentações da unidade prisional.</p>
+					</div>
+					<div class="service-card">
+						<div class="service-icon">📚</div>
+						<h3>Kit Educacional</h3>
+						<p>Materiais de estudo como cadernos, canetas, lápis e livros educativos para apoiar o desenvolvimento pessoal e profissional.</p>
+					</div>
+					<div class="service-card">
+						<div class="service-icon">🏥</div>
+						<h3>Kit Medicamentos</h3>
+						<p>Medicamentos básicos permitidos e produtos de primeiros socorros, sempre com prescrição médica quando necessário.</p>
+					</div>
+					<div class="service-card">
+						<div class="service-icon">🎁</div>
+						<h3>Kit Personalizado</h3>
+						<p>Montamos kits especiais de acordo com suas necessidades específicas, sempre respeitando as normas da unidade prisional.</p>
+					</div>
+				</div>
 			</div>
 		</section>
 
-		<section id="works" class="section">
+		<!-- Works Section -->
+		<section id="works" class="section how-it-works">
+			{% include 'website/util/background.html.twig' %}
 			<div class="container">
-				<h2>Como Funciona</h2>
-				<p>Veja nossos trabalhos realizados.</p>
+				<h2 class="section-title">Como Funciona</h2>
+				<div class="steps">
+					<div class="step">
+						<div class="step-number">1</div>
+						<h3>Unidade e Kit</h3>
+						<p>Selecione a <a href="#unity"><b>unidade prisional</b></a> desejada e monte um kit personalizado com os produtos permitidos pela unidade prisional.</p>
+					</div>
+					<div class="step">
+						<div class="step-number">2</div>
+						<h3>Forneça os Dados</h3>
+						<p>Informe os dados do destinatário e suas informações de contato para acompanhamento do processo.</p>
+					</div>
+					<div class="step">
+						<div class="step-number">3</div>
+						<h3>Realize o Pagamento</h3>
+						<p>Efetue o pagamento de forma segura através de nossas opções disponíveis: cartão, PIX ou boleto bancário.</p>
+					</div>
+					<div class="step">
+						<div class="step-number">4</div>
+						<h3>Acompanhamento</h3>
+						<p>Você recebe atualizações sobre o status do envio e confirmação da entrega através de nossos canais de comunicação.</p>
+					</div>
+				</div>
 			</div>
 		</section>
 	</main>
