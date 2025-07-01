@@ -1,12 +1,14 @@
 {% extends 'base.html.twig' %}
 
+{% from 'utils.html.twig' import ico %}
+
 {% block title %}Jumbo Express{% endblock %}
 
 {% block body %}
 	<!-- Conteúdo da Página -->
 	<main>
 		<section id="unity" class="section unity">
-			{% include 'website/util/background.html.twig' %}
+			{% include 'website/util/background-effect.html.twig' %}
 			<div class="container">
 				<h1>Bem-vindo ao Menu Roxo Pastel</h1>
 				<p>Este é um exemplo de menu fixo responsivo com cores roxo pastel/lavanda.</p>
@@ -15,7 +17,7 @@
 
 		<!-- About Section -->
 		<section id="about" class="section about">
-			{% include 'website/util/background.html.twig' %}
+			{% include 'website/util/background-effect.html.twig' %}
 			<div class="container">
 				<h2 class="section-title">O Que É o Kit Jumbo?</h2>
 				<div class="about-content">
@@ -26,7 +28,7 @@
 						<p>Oferecemos um serviço confiável, seguro e humanizado, porque sabemos que cada kit representa muito mais que produtos - representa amor, cuidado e esperança.</p>
 					</div>
 					<div class="about-image">
-						<img src="/placeholder.svg?height=400&width=500" alt="Família unida" />
+						<img src="{{ asset('build/images/home-about.png') }}" />
 					</div>
 				</div>
 			</div>
@@ -34,7 +36,7 @@
 
 		<!-- Services Section -->
 		<section id="services" class="section services">
-			{% include 'website/util/background.html.twig' %}
+			{% include 'website/util/background-effect.html.twig' %}
 			<div class="container">
 				<h2 class="section-title">Nossos Serviços</h2>
 				<div class="services-grid">
@@ -60,8 +62,8 @@
 					</div>
 					<div class="service-card">
 						<div class="service-icon">🏥</div>
-						<h3>Kit Medicamentos</h3>
-						<p>Medicamentos básicos permitidos e produtos de primeiros socorros, sempre com prescrição médica quando necessário.</p>
+						<h3>Kit Limpeza</h3>
+						<p>Sabão em pó, amaciante, detergente e outras opções para manter um ambiente limpo a agradável.</p>
 					</div>
 					<div class="service-card">
 						<div class="service-icon">🎁</div>
@@ -74,7 +76,7 @@
 
 		<!-- Works Section -->
 		<section id="works" class="section how-it-works">
-			{% include 'website/util/background.html.twig' %}
+			{% include 'website/util/background-effect.html.twig' %}
 			<div class="container">
 				<h2 class="section-title">Como Funciona</h2>
 				<div class="steps">

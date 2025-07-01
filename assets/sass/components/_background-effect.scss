@@ -166,15 +166,6 @@
                 fill: rgba(255, 255, 255, 0.1);
                 animation: waveAnimation 8s ease-in-out infinite;
             }
-            
-            @keyframes waveAnimation {
-                0%, 100% {
-                    transform: translateX(0px);
-                }
-                50% {
-                    transform: translateX(-20px);
-                }
-            }
         }
     }
 }

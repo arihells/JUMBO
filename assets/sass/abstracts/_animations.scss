@@ -88,3 +88,12 @@
         opacity: 0;
     }
 }
+
+@keyframes waveAnimation {
+    0%, 100% {
+        transform: translateX(0px);
+    }
+    50% {
+        transform: translateX(-20px);
+    }
+}

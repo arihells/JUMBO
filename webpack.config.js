@@ -1,8 +1,5 @@
 var Encore = require('@symfony/webpack-encore');
 
-// Enable Source Maps
-const makeSourceMaps = !(Encore.isProduction() || process.argv.includes('--watch'));
-
 // Habilita polling no ambiente Docker
 if (Encore.isDev()) {
     Encore.configureWatchOptions(function(watchOptions) {
@@ -12,6 +9,11 @@ if (Encore.isDev()) {
 }
 
 Encore
+    .copyFiles({
+        from: './assets/images',
+        to: 'images/[path][name].[ext]'
+    })
+
     // directory where compiled assets will be stored
     .setOutputPath('public/build/')
 
@@ -45,7 +47,7 @@ Encore
      */
     .cleanupOutputBeforeBuild()
     .enableBuildNotifications()
-    .enableSourceMaps(makeSourceMaps)
+    .enableSourceMaps(!Encore.isProduction())
     .enableVersioning(Encore.isProduction())
 
     // enables @babel/preset-env polyfills

@@ -4,6 +4,7 @@
         "browser-sync": "^3.0.4",
         "browser-sync-webpack-plugin": "^2.2.2",
         "core-js": "^3.10.1",
+        "file-loader": "^6.2.0",
         "mime-types": "^2.1.35",
         "postcss-loader": "^8.1.1",
         "regenerator-runtime": "^0.13.7",
