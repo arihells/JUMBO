@@ -87,8 +87,8 @@ main {
 
                 img {
                     max-width: 100%;
-                    border-radius: 10px;
-                    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                    border-radius: 50px 50px 108px 108px;
+                    box-shadow: 0 45px 35px -30px rgba(0, 0, 0, 0.1);
                 }
             }
         }
@@ -107,7 +107,8 @@ main {
                 border: 1px solid rgba(255, 255, 255, 0.2);
                 box-shadow: 0 5px 15px rgba(0,0,0,0.1);
                 text-align: center;
-                transition: transform 0.3s;
+                //transition: transform 0.3s;
+                @include transition();
                 animation: fadeInUp 0.6s ease-out;
 
                 p {
@@ -121,8 +122,13 @@ main {
                 }
 
                 .service-icon {
-                    font-size: 3rem;
                     margin-bottom: 1rem;
+
+                    svg {
+                        width: 75px;
+                        height: 75px;
+                        opacity: .6;
+                    }
                 }
             }
         }
@@ -162,6 +168,45 @@ main {
                         text-decoration: solid;
                     }
                 }
+            }
+        }
+
+        .final {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            max-width: 800px;
+            margin: 50px auto;
+
+            @include max(md) {
+                gap: 2rem;
+            }
+
+            .cta-button-final {
+                @include glass-effect-button;
+                font-size: 1.1rem;
+                font-weight: 600;
+                color: $dark-blue;
+                transition: all 0.3s ease;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                text-decoration: none;
+                text-align: center;
+                align-content: center;
+                height: 55px;
+                margin: 0 auto;
+                padding: 0 50px;
+
+                @include max(xs) {
+                    padding: 0.8rem 1.5rem;
+                    font-size: 1rem;
+                }
+              
+                &:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 10px 25px rgba(33, 150, 243, 0.3);
+                    background: rgba(255, 255, 255, 0.2);
+                }
+              
             }
         }
     }

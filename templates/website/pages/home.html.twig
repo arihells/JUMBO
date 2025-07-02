@@ -28,7 +28,7 @@
 						<p>Oferecemos um serviço confiável, seguro e humanizado, porque sabemos que cada kit representa muito mais que produtos - representa amor, cuidado e esperança.</p>
 					</div>
 					<div class="about-image">
-						<img src="{{ asset('build/images/home-about.png') }}" />
+						<img src="{{ asset('build/images/jumbo-about.png') }}" />
 					</div>
 				</div>
 			</div>
@@ -41,34 +41,34 @@
 				<h2 class="section-title">Nossos Serviços</h2>
 				<div class="services-grid">
 					<div class="service-card">
-						<div class="service-icon">🧴</div>
+						<div class="service-icon">{{ ico('home-hygiene') }}</div>
 						<h3>Kit Higiene Pessoal</h3>
 						<p>Produtos essenciais de higiene pessoal: sabonetes, shampoos, pasta de dente, desodorantes e muito mais, sempre seguindo as normas estabelecidas.</p>
 					</div>
 					<div class="service-card">
-						<div class="service-icon">🍪</div>
+						<div class="service-icon">{{ ico('home-food') }}</div>
 						<h3>Kit Alimentação</h3>
 						<p>Alimentos não perecíveis permitidos: biscoitos, chocolates, café, açúcar e outros itens que proporcionam conforto e nutrição.</p>
 					</div>
 					<div class="service-card">
-						<div class="service-icon">👕</div>
+						<div class="service-icon">{{ ico('home-clothing') }}</div>
 						<h3>Kit Vestuário</h3>
 						<p>Roupas íntimas, meias, camisetas e outros itens de vestuário básico, sempre respeitando as regulamentações da unidade prisional.</p>
 					</div>
 					<div class="service-card">
-						<div class="service-icon">📚</div>
+						<div class="service-icon">{{ ico('home-educational') }}</div>
 						<h3>Kit Educacional</h3>
 						<p>Materiais de estudo como cadernos, canetas, lápis e livros educativos para apoiar o desenvolvimento pessoal e profissional.</p>
 					</div>
 					<div class="service-card">
-						<div class="service-icon">🏥</div>
+						<div class="service-icon">{{ ico('home-cleaning') }}</div>
 						<h3>Kit Limpeza</h3>
 						<p>Sabão em pó, amaciante, detergente e outras opções para manter um ambiente limpo a agradável.</p>
 					</div>
 					<div class="service-card">
-						<div class="service-icon">🎁</div>
-						<h3>Kit Personalizado</h3>
-						<p>Montamos kits especiais de acordo com suas necessidades específicas, sempre respeitando as normas da unidade prisional.</p>
+						<div class="service-icon">{{ ico('home-beauty') }}</div>
+						<h3>Kit Beleza</h3>
+						<p>Produtos para unhas, cabelo e outras opções para seus cuidados diários, sempre respeitando as normas da unidade prisional.</p>
 					</div>
 				</div>
 			</div>
@@ -100,6 +100,11 @@
 						<h3>Acompanhamento</h3>
 						<p>Você recebe atualizações sobre o status do envio e confirmação da entrega através de nossos canais de comunicação.</p>
 					</div>
+				</div>
+        		<div class="divider color-contact"></div>
+				<div class="final">
+					<a href="{{ path('contact') }}" class="cta-button-final">Entre em Contato</a>
+					<a href="{{ path('faq') }}" class="cta-button-final">Tire suas Dúvidas</a>
 				</div>
 			</div>
 		</section>
