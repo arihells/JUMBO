@@ -1,5 +1,5 @@
 // Animação do botão CTA
-const effectButtonClick = () => {
+const buttonClickEffect = () => {
 
     const ctaButton = document.querySelector('#searchBtn');
     if (ctaButton) {
@@ -47,4 +47,4 @@ const effectButtonClick = () => {
     document.head.appendChild(style);
 }
 
-export default effectButtonClick;
+export default buttonClickEffect;

@@ -1,7 +1,8 @@
 import $ from 'jquery';
 import observeAnimation from '../util/ObserveAnimation';
 import backgroundEffect from '../util/BackgroundEffect';
-import effectButtonClick from '../util/EffectButtonClick';
+import buttonClickEffect from '../util/ButtonClickEffect';
+import searchHome from '../layout/SearchHome';
 
 class Home {
 
@@ -10,7 +11,8 @@ class Home {
         $(document).ready(() => {
             observeAnimation();
             backgroundEffect();
-            effectButtonClick();
+            searchHome();
+            buttonClickEffect();
         });
 	}
 }
