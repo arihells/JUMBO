@@ -10,8 +10,34 @@
 		<section id="unity" class="section unity">
 			{% include 'website/util/background-effect.html.twig' %}
 			<div class="container">
-				<h1>Bem-vindo ao Menu Roxo Pastel</h1>
-				<p>Este é um exemplo de menu fixo responsivo com cores roxo pastel/lavanda.</p>
+				<h1 class="title-search">Busque a unidade prisional para enviar um kit Jumbo</h1>
+				<div class="search-container">
+					<div class="search-box">
+						<input 
+							type="text" 
+							id="searchInput" 
+							placeholder="Digite o nome da penitenciária..."
+							autocomplete="off"
+						>
+						<button id="searchBtn" type="button">
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+								<circle cx="11" cy="11" r="8"></circle>
+								<path d="m21 21-4.35-4.35"></path>
+							</svg>
+							Buscar
+						</button>
+					</div>
+					
+					<div id="suggestions" class="suggestions"></div>
+				</div>
+				<div class="info-section">
+					<h2>Como usar</h2>
+					<ul>
+						<li>Digite o nome da penitenciária no campo de busca</li>
+						<li>Clique em "Buscar" ou pressione Enter</li>
+						<li>Você será redirecionado para montar o seu Kit Jumbo</li>
+					</ul>
+				</div>
 			</div>
 		</section>
 

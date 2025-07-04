@@ -1,6 +1,7 @@
 import $ from 'jquery';
 import observeAnimation from '../util/ObserveAnimation';
 import backgroundEffect from '../util/BackgroundEffect';
+import effectButtonClick from '../util/EffectButtonClick';
 
 class Home {
 
@@ -9,6 +10,7 @@ class Home {
         $(document).ready(() => {
             observeAnimation();
             backgroundEffect();
+            effectButtonClick();
         });
 	}
 }
