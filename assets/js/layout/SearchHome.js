@@ -1,4 +1,5 @@
-class PenitenciariaSelect {
+class SearchHome {
+
     constructor(selectElement) {
         this.selectElement = selectElement;
         this.trigger = selectElement.querySelector('.select-trigger');
@@ -175,8 +176,7 @@ class PenitenciariaSelect {
             detail: {
                 value: option.dataset.value,
                 name: optionName,
-                location: optionLocation,
-                estado: option.dataset.estado
+                location: optionLocation
             }
         }));
     }
@@ -189,11 +189,9 @@ class PenitenciariaSelect {
         this.options.forEach(option => {
             const name = option.querySelector('.option-name').textContent.toLowerCase();
             const location = option.querySelector('.option-location').textContent.toLowerCase();
-            const estado = option.dataset.estado.toLowerCase();
-            
+
             const matches = name.includes(term) || 
-                          location.includes(term) || 
-                          estado.includes(term);
+                          location.includes(term)
             
             if (matches) {
                 option.classList.remove('hidden');
@@ -242,7 +240,6 @@ class PenitenciariaSelect {
             value: this.selectedOption.dataset.value,
             name: this.selectedOption.querySelector('.option-name').textContent,
             location: this.selectedOption.querySelector('.option-location').textContent,
-            estado: this.selectedOption.dataset.estado
         };
     }
     
@@ -287,7 +284,6 @@ class PenitenciariaSelect {
         const option = document.createElement('div');
         option.className = 'option';
         option.dataset.value = data.value;
-        option.dataset.estado = data.estado;
         
         option.innerHTML = `
             <div class="option-content">
@@ -300,84 +296,4 @@ class PenitenciariaSelect {
     }
 }
 
-// Initialize the select component
-document.addEventListener('DOMContentLoaded', function() {
-    const selectElement = document.getElementById('penitenciariaSelect');
-    const penitenciariaSelect = new PenitenciariaSelect(selectElement);
-    
-    // Example of listening to selection events
-    selectElement.addEventListener('penitenciaria:selected', function(e) {
-        console.log('Penitenciária selecionada:', e.detail);
-        
-        // You can perform additional actions here
-        // For example, load additional data based on selection
-    });
-    
-    // Form submission handler
-    document.querySelector('.form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const selectedData = penitenciariaSelect.getSelectedData();
-        
-        if (!selectedData) {
-            alert('Por favor, selecione uma penitenciária.');
-            return;
-        }
-        
-        console.log('Dados do formulário:', selectedData);
-        
-        // Here you would normally submit the form data to your Symfony backend
-        // Example:
-        // fetch('/submit-penitenciaria', {
-        //     method: 'POST',
-        //     headers: {
-        //         'Content-Type': 'application/json',
-        //     },
-        //     body: JSON.stringify(selectedData)
-        // });
-        
-        alert(`Penitenciária selecionada: ${selectedData.value}`);
-    });
-    
-    // Make the select instance globally available for debugging
-    //window.penitenciariaSelect = penitenciariaSelect;
-});
-
-// Utility functions for Symfony integration
-/*window.PenitenciariaSelectUtils = {
-    // Function to load options from Symfony backend
-    async loadPenitenciarias(url = '/api/penitenciarias') {
-        try {
-            const response = await fetch(url);
-            const data = await response.json();
-            
-            if (window.penitenciariaSelect) {
-                window.penitenciariaSelect.setOptions(data);
-            }
-            
-            return data;
-        } catch (error) {
-            console.error('Erro ao carregar penitenciárias:', error);
-            throw error;
-        }
-    },
-    
-    // Function to submit selection to Symfony
-    async submitSelection(data, url = '/api/penitenciarias/select') {
-        try {
-            const response = await fetch(url, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-Requested-With': 'XMLHttpRequest'
-                },
-                body: JSON.stringify(data)
-            });
-            
-            return await response.json();
-        } catch (error) {
-            console.error('Erro ao enviar seleção:', error);
-            throw error;
-        }
-    }
-};*/
+export default SearchHome;

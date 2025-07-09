@@ -12,26 +12,6 @@
 			{% include 'website/util/background-effect.html.twig' %}
 			<div class="container">
 				<h1 class="title-search">Busque a unidade prisional para enviar um kit Jumbo</h1>
-				<div class="search-container">
-					<div class="search-box">
-						<input 
-							type="text" 
-							id="searchInput" 
-							placeholder="Digite o nome da penitenciária..."
-							autocomplete="off"
-						>
-						<button id="searchBtn" type="button">
-							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-								<circle cx="11" cy="11" r="8"></circle>
-								<path d="m21 21-4.35-4.35"></path>
-							</svg>
-							Buscar
-						</button>
-					</div>
-					
-					<div id="suggestions" class="suggestions"></div>
-				</div>
-				
 				<form class="form">
 					<div class="form-group">
 						<div class="custom-select" id="penitenciariaSelect">
@@ -47,62 +27,18 @@
 							<div class="select-dropdown">
 								<div class="search-container">
 									<input type="text" class="search-input" placeholder="Pesquisar penitenciária..." autocomplete="off">
-									<div class="search-icon">
-										<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-											<path d="M7.333 12.667A5.333 5.333 0 1 0 7.333 2a5.333 5.333 0 0 0 0 10.667ZM14 14l-2.9-2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-										</svg>
-									</div>
 								</div>
 								
 								<div class="options-container">
-									<div class="option" data-value="1" data-estado="SP">
-										<div class="option-content">
-											<span class="option-name">Penitenciária do Estado I - Franco da Rocha</span>
-											<span class="option-location">Franco da Rocha, SP</span>
+									{% for penitentiary in penitentiaries %}
+										{% set link = path('products', { slug: penitentiary.slug }) %}
+										<div class="option" data-value="{{ link }}">
+											<div class="option-content">
+												<span class="option-name">{{ penitentiary.name }}</span>
+												<span class="option-location">{{ penitentiary.city }}, SP</span>
+											</div>
 										</div>
-									</div>
-									<div class="option" data-value="2" data-estado="RJ">
-										<div class="option-content">
-											<span class="option-name">Complexo Penitenciário de Gericinó</span>
-											<span class="option-location">Rio de Janeiro, RJ</span>
-										</div>
-									</div>
-									<div class="option" data-value="3" data-estado="MG">
-										<div class="option-content">
-											<span class="option-name">Penitenciária Nelson Hungria</span>
-											<span class="option-location">Contagem, MG</span>
-										</div>
-									</div>
-									<div class="option" data-value="4" data-estado="RS">
-										<div class="option-content">
-											<span class="option-name">Penitenciária Estadual do Jacuí</span>
-											<span class="option-location">Charqueadas, RS</span>
-										</div>
-									</div>
-									<div class="option" data-value="5" data-estado="PR">
-										<div class="option-content">
-											<span class="option-name">Penitenciária Central do Estado</span>
-											<span class="option-location">Piraquara, PR</span>
-										</div>
-									</div>
-									<div class="option" data-value="6" data-estado="BA">
-										<div class="option-content">
-											<span class="option-name">Conjunto Penal de Salvador</span>
-											<span class="option-location">Salvador, BA</span>
-										</div>
-									</div>
-									<div class="option" data-value="7" data-estado="CE">
-										<div class="option-content">
-											<span class="option-name">Penitenciária Industrial Regional do Cariri</span>
-											<span class="option-location">Juazeiro do Norte, CE</span>
-										</div>
-									</div>
-									<div class="option" data-value="8" data-estado="GO">
-										<div class="option-content">
-											<span class="option-name">Penitenciária de Aparecida de Goiânia</span>
-											<span class="option-location">Aparecida de Goiânia, GO</span>
-										</div>
-									</div>
+									{% endfor %}
 								</div>
 								
 								<div class="no-results" style="display: none;">
@@ -110,7 +46,9 @@
 								</div>
 							</div>
 						</div>
-						<button type="submit" class="submit-btn">Confirmar Seleção</button>
+						<button type="submit" class="submit-btn">
+							{{ ico('search') }} Buscar
+						</button>
 						
 						<!-- Hidden input for form submission -->
 						<input type="hidden" name="penitenciaria_id" id="penitenciariaId">

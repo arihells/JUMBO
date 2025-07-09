@@ -1,8 +1,7 @@
 import $ from 'jquery';
 import observeAnimation from '../util/ObserveAnimation';
 import backgroundEffect from '../util/BackgroundEffect';
-import buttonClickEffect from '../util/ButtonClickEffect';
-import searchHome from '../layout/SearchHome';
+import SearchHome from '../layout/SearchHome';
 
 class Home {
 
@@ -11,8 +10,28 @@ class Home {
         $(document).ready(() => {
             observeAnimation();
             backgroundEffect();
-            searchHome();
-            buttonClickEffect();
+        });
+
+        // Initialize the select component
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectElement = document.getElementById('penitenciariaSelect');
+            const penitenciariaSelect = new SearchHome(selectElement);
+     
+            // Form submission handler
+            document.querySelector('.form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const selectedData = penitenciariaSelect.getSelectedData();
+                
+                if (!selectedData) {
+                    alert('Por favor, selecione uma penitenciária.');
+                    return;
+                }
+
+                window.location.href = selectedData.value;
+                
+                //alert(`Penitenciária selecionada: ${selectedData.value}`);
+            });
         });
 	}
 }

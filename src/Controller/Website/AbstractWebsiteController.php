@@ -12,6 +12,11 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 abstract class AbstractWebsiteController extends Controller {
 
     /**
+     * @var array
+     */
+    protected $data = [];
+
+    /**
      * Constructor
      */
     public function __construct(){
@@ -20,7 +25,7 @@ abstract class AbstractWebsiteController extends Controller {
 
     public function renderJUMBO($templateName, $module = "website")
     {
-        $response = $this->render("{$module}/{$templateName}", $this->data = []);
+        $response = $this->render("{$module}/{$templateName}", $this->data);
         
         return $response;
     }

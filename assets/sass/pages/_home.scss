@@ -71,14 +71,14 @@ main {
         }
 
         // Search
-        .search-container {
+        .form {
             width: 100%;
             max-width: 600px;
             margin-bottom: 40px;
             position: relative;
-            margin: 0 auto;
+            margin: 3em auto;
 
-            .search-box {
+            .form-group {
                 display: flex;
                 background: white;
                 border-radius: 50px;
@@ -98,18 +98,176 @@ main {
                     transform: translateY(-2px) !important;
                     box-shadow: 0 15px 40px rgba(0,0,0,0.3);
                 }
+            
+                // Custom Select Component
+                .custom-select {
+                    position: relative;
+                    width: 100%;
+                
+                    .select-trigger {
+                        @include flex-between;
+                        width: 100%;
+                        padding: 0.75rem 1rem;
+                        border-radius: 50px;
+                        cursor: pointer;
+                        @include transition(all, 0.2s, ease-in-out);
+                        min-height: 48px;
+                    
+                        .select-placeholder {
+                            color: $text-muted;
+                            font-size: 1rem;
+                            white-space: nowrap;
+                            overflow: hidden;   
+                            text-overflow: ellipsis;
+                            max-width: 25em;
+                    
+                            &.has-value {
+                                color: $text-search-color;
+                                font-weight: 500;
+                            }
+                        }
+                    
+                        .select-arrow {
+                            color: $text-muted;
+                            @include transition(all, 0.2s, ease-in-out);
+                            transform: rotate(0deg);
+                    
+                            &.rotated {
+                                transform: rotate(180deg);
+                            }
+                        }
+                    }
+                
+                    .select-dropdown {
+                        position: absolute;
+                        top: 100%;
+                        left: 0;
+                        right: -8em;
+                        background: $white;
+                        border-radius: 10px;
+                        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+                        z-index: 1000;
+                        max-height: 300px;
+                        overflow: hidden;
+                        opacity: 0;
+                        visibility: hidden;
+                        transform: translateY(-10px);
+                        @include transition(all, 0.2s, ease-in-out);
+                        margin-top: 20px;
 
-                #searchInput {
-                    flex: 1;
-                    border: none;
-                    outline: none;
-                    padding: 15px 20px;
-                    font-size: 1rem;
-                    border-radius: 50px;
-                    background: transparent;
+                        @include max(md) {
+                            right: 0;
+                            margin-top: 90px;
+                        }
+                    
+                        &.active {
+                            opacity: 1;
+                            visibility: visible;
+                            transform: translateY(0);
+                        }
+                    }
+                
+                    // Search container
+                    .search-container {
+                        position: relative;
+                        padding: 0.15rem 0.15em 0.25em 0.15em;
+                        border-bottom: 1px solid #e5e7eb;
+                    
+                        .search-input {
+                            @include input-reset;
+                            width: 100%;
+                            padding: 0.75rem;
+                            border-radius: 6px;
+                            font-size: 0.875rem;
+                            @include transition(all, 0.2s, ease-in-out);
+                     
+                            &::placeholder {
+                                color: $text-muted;
+                            }
+                        }
+                    
+                        .search-icon {
+                            position: absolute;
+                            right: 1.5rem;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            color: $text-muted;
+                            pointer-events: none;
+                        }
+                    }
+                
+                    // Options container
+                    .options-container {
+                        max-height: 200px;
+                        overflow-y: auto;
+                    
+                        &::-webkit-scrollbar {
+                            width: 6px;
+                        }
+                    
+                        &::-webkit-scrollbar-track {
+                            background: #f1f5f9;
+                        }
+                    
+                        &::-webkit-scrollbar-thumb {
+                            background: #cbd5e1;
+                            border-radius: 3px;
+                    
+                            &:hover {
+                                background: #94a3b8;
+                            }
+                        }
+                    }
+                
+                    .option {
+                        padding: 0.75rem;
+                        cursor: pointer;
+                        @include transition(all, 0.2s, ease-in-out);
+                        border-bottom: 1px solid #f1f5f9;
+                    
+                        &:last-child {
+                            border-bottom: none;
+                        }
+                    
+                        &:hover {
+                            background-color: $light-blue;
+                        }
+                    
+                        &.selected {
+                            background-color: rgba(37, 99, 235, 0.1);
+                            color: $dark-purple;
+                        }
+                    
+                        &.hidden {
+                            display: none;
+                        }
+                    
+                        .option-content {
+                            .option-name {
+                                display: block;
+                                font-weight: 500;
+                                font-size: 0.875rem;
+                                margin-bottom: 0.25rem;
+                            }
+                    
+                            .option-location {
+                                display: block;
+                                font-size: 0.75rem;
+                                color: $text-muted;
+                            }
+                        }
+                    }
+                
+                    .no-results {
+                        padding: 2rem;
+                        text-align: center;
+                        color: $text-muted;
+                        font-size: 0.875rem;
+                    }
                 }
 
-                #searchBtn {
+                // Submit button
+                .submit-btn {
                     background: linear-gradient(45deg, $accent-btn-search-color, $primary-btn-search-color);
                     color: $white;
                     border: none;
@@ -120,10 +278,9 @@ main {
                     display: flex;
                     align-items: center;
                     gap: 8px;
-                    transition: all 0.3s ease;
+                    transition: background 0.3s ease;
                     animation: fadeInUp 2s ease-out 0.6s both;
-                    opacity: 1;
-
+                    
                     @include max(md) {
                         border-radius: 10px;
                         justify-content: center;
@@ -132,9 +289,16 @@ main {
                     &:hover {
                         background: linear-gradient(
                             45deg,
-                            color.adjust($accent-btn-search-color, $lightness: 10%),
-                            color.adjust($primary-btn-search-color, $lightness: 10%)
+                            color.adjust($primary-btn-search-color, $lightness: 5%),
+                            color.adjust($accent-btn-search-color, $lightness: 5%)
                         );
+                    }
+
+                    &:disabled {
+                        //background: $secondary-color;
+                        cursor: not-allowed;
+                        transform: none;
+                        box-shadow: none;
                     }
                 }
             }
@@ -292,6 +456,6 @@ main {
 
     // Unidade
     .unity {
-        min-height: 90vh;
+        min-height: 85vh;
     }
 }
