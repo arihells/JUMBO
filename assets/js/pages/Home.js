@@ -8,14 +8,11 @@ class Home {
 	constructor() {
 
         $(document).ready(() => {
-            observeAnimation();
-            backgroundEffect();
+            new observeAnimation();
+            new backgroundEffect();
             
             const selectElement = document.getElementById('penitenciariaSelect');
-
-            console.log(selectElement);
-
-            if(selectElement){
+            if (selectElement) {
                 const penitenciariaSelect = new SearchHome(selectElement);
 
                 // Form submission handler
@@ -28,7 +25,7 @@ class Home {
                         alert('Por favor, selecione uma penitenciária.');
                         return;
                     }
-    
+
                     window.location.href = selectedData.value;
                     
                     //alert(`Penitenciária selecionada: ${selectedData.value}`);

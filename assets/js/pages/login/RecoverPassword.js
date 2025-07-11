@@ -1,89 +1,88 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const forgotPasswordForm = document.getElementById('forgotPasswordForm');
-    const successMessage = document.getElementById('successMessage');
-    
-    forgotPasswordForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // Limpar mensagens de erro anteriores
-        clearErrors();
-        
-        // Obter valor do campo
-        const email = document.getElementById('email').value.trim();
-        
-        // Validar campo
-        let isValid = true;
-        
-        if (!email) {
-            showError('emailError', 'E-mail é obrigatório');
-            isValid = false;
-        } else if (!isValidEmail(email)) {
-            showError('emailError', 'E-mail inválido');
-            isValid = false;
-        }
-        
-        if (isValid) {
-            // Simular envio de e-mail
-            simulateForgotPassword(email);
-        }
-    });
-    
-    function simulateForgotPassword(email) {
-        // Mostrar loading no botão
-        const submitBtn = forgotPasswordForm.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Enviando...';
-        submitBtn.disabled = true;
-        
-        // Simular delay de requisição
-        setTimeout(() => {
-            // Aqui você faria o envio real do e-mail
-            
-            // Esconder formulário e mostrar mensagem de sucesso
-            forgotPasswordForm.style.display = 'none';
-            successMessage.style.display = 'block';
-            
-            // Adicionar animação de entrada
-            successMessage.style.opacity = '0';
-            successMessage.style.transform = 'translateY(20px)';
-            
-            setTimeout(() => {
-                successMessage.style.transition = 'all 0.5s ease';
-                successMessage.style.opacity = '1';
-                successMessage.style.transform = 'translateY(0)';
-            }, 100);
-            
-        }, 1500);
-    }
-    
-    function showError(elementId, message) {
-        const errorElement = document.getElementById(elementId);
-        errorElement.textContent = message;
-        errorElement.style.display = 'block';
-    }
-    
-    function clearErrors() {
-        const errorElements = document.querySelectorAll('.error-message');
-        errorElements.forEach(element => {
-            element.textContent = '';
-            element.style.display = 'none';
-        });
-    }
-    
-    function isValidEmail(email) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return emailRegex.test(email);
-    }
-    
-    // Adicionar efeitos visuais aos campos
-    const inputs = document.querySelectorAll('input');
-    inputs.forEach(input => {
-        input.addEventListener('focus', function() {
-            this.parentElement.classList.add('focused');
-        });
-        
-        input.addEventListener('blur', function() {
-            this.parentElement.classList.remove('focused');
-        });
-    });
-});
+class RecoverPassword {
+	constructor() {
+		document.addEventListener('DOMContentLoaded', this.init.bind(this));
+	}
+
+	init() {
+		const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+		const successMessage = document.getElementById('successMessage');
+
+		if (!forgotPasswordForm || !successMessage) return;
+
+		forgotPasswordForm.addEventListener('submit', (e) => {
+			e.preventDefault();
+			this.clearErrors();
+
+			const email = document.getElementById('email').value.trim();
+			let isValid = true;
+
+			if (!email) {
+				this.showError('emailError', 'E-mail é obrigatório');
+				isValid = false;
+			} else if (!this.isValidEmail(email)) {
+				this.showError('emailError', 'E-mail inválido');
+				isValid = false;
+			}
+
+			if (isValid) {
+				this.simulateForgotPassword(email, forgotPasswordForm, successMessage);
+			}
+		});
+
+		this.initInputFocusEffects();
+	}
+
+	simulateForgotPassword(email, form, messageContainer) {
+		const submitBtn = form.querySelector('button[type="submit"]');
+		const originalText = submitBtn.textContent;
+
+		submitBtn.textContent = 'Enviando...';
+		submitBtn.disabled = true;
+
+		setTimeout(() => {
+			form.style.display = 'none';
+			messageContainer.style.display = 'block';
+			messageContainer.style.opacity = '0';
+			messageContainer.style.transform = 'translateY(20px)';
+
+			setTimeout(() => {
+				messageContainer.style.transition = 'all 0.5s ease';
+				messageContainer.style.opacity = '1';
+				messageContainer.style.transform = 'translateY(0)';
+			}, 100);
+		}, 1500);
+	}
+
+	showError(elementId, message) {
+		const el = document.getElementById(elementId);
+		if (el) {
+			el.textContent = message;
+			el.style.display = 'block';
+		}
+	}
+
+	clearErrors() {
+		document.querySelectorAll('.error-message').forEach(el => {
+			el.textContent = '';
+			el.style.display = 'none';
+		});
+	}
+
+	isValidEmail(email) {
+		const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+		return regex.test(email);
+	}
+
+	initInputFocusEffects() {
+		document.querySelectorAll('input').forEach(input => {
+			input.addEventListener('focus', () => {
+				input.parentElement.classList.add('focused');
+			});
+			input.addEventListener('blur', () => {
+				input.parentElement.classList.remove('focused');
+			});
+		});
+	}
+}
+
+export default new RecoverPassword();
