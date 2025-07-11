@@ -1,0 +1,144 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Login e cadastro
+.login-main {
+    background: linear-gradient(135deg, $light-blue 0%, $primary-purple-clean 100%);
+
+    .login-container {
+        width: 100%;
+        max-width: 450px;
+        padding: 50px 0 0 0;
+
+        .auth-card {
+            background: $white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+    
+            @include max(xs) {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+    
+            .auth-header {
+                text-align: center;
+                margin-bottom: 30px;
+                
+                h1 {
+                    color: $gray-dark;
+                    font-size: 28px;
+                    font-weight: 700;
+                    margin-bottom: 8px;
+                }
+                
+                p {
+                    color: $gray-medium;
+                    font-size: 16px;
+                }
+            }
+    
+            .auth-form {
+                .form-group {
+                    margin-bottom: 20px;
+                    
+                    label {
+                        display: block;
+                        color: $gray-dark;
+                        font-weight: 600;
+                        margin-bottom: 8px;
+                        font-size: 14px;
+                    }
+                    
+                    input {
+                        width: 100%;
+                        padding: 15px;
+                        border: 2px solid #e9ecef;
+                        border-radius: 12px;
+                        font-size: 16px;
+                        transition: all 0.3s ease;
+                        background: $gray-light;
+                        
+                        &:focus {
+                            outline: none;
+                            border-color: $dark-blue;
+                            background: $white;
+                            box-shadow: 0 0 0 3px rgba(92, 124, 250, 0.1);
+                        }
+                        
+                        &:invalid {
+                            border-color: $error-color;
+                        }
+                    }
+    
+                    .error-message {
+                        color: $error-color;
+                        font-size: 12px;
+                        margin-top: 5px;
+                        display: block;
+                    }
+                }
+    
+                .btn-primary {
+                    width: 100%;
+                    padding: 15px;
+                    background: linear-gradient(135deg, $dark-blue 0%, $dark-purple-clean 100%);
+                    color: $white;
+                    border: none;
+                    border-radius: 12px;
+                    font-size: 16px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    margin-bottom: 20px;
+                    
+                    &:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 10px 20px rgba(92, 124, 250, 0.3);
+                    }
+                    
+                    &:active {
+                        transform: translateY(0);
+                    }
+                }
+    
+                .auth-links {
+                    text-align: center;
+                    margin-bottom: 20px;
+                    
+                    .forgot-password {
+                        color: $dark-purple-clean;
+                        text-decoration: none;
+                        font-weight: 500;
+                        
+                        &:hover {
+                            text-decoration: underline;
+                        }
+                    }
+                }
+    
+                .auth-footer {
+                    text-align: center;
+                    padding-top: 20px;
+                    border-top: 1px solid #e9ecef;
+                    
+                    p {
+                        color: $gray-medium;
+                        
+                        a {
+                            color: $dark-blue;
+                            text-decoration: none;
+                            font-weight: 600;
+                            
+                            &:hover {
+                                text-decoration: underline;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

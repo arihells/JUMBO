@@ -4,7 +4,8 @@
     app.request.attributes.get('_route') == 'documents' or
     app.request.attributes.get('_route') == 'faq' or
     app.request.attributes.get('_route') == 'contact' or 
-    app.request.attributes.get('_route') == 'account' 
+    app.request.attributes.get('_route') == 'account' or 
+    app.request.attributes.get('_route') == 'login'
 %}
     <li class="nav-item">
         <a href="/" class="nav-link">
@@ -30,7 +31,8 @@
 
 {% if 
     app.request.attributes.get('_route') == 'home' or 
-    app.request.attributes.get('_route') == 'account' 
+    app.request.attributes.get('_route') == 'account' or 
+    app.request.attributes.get('_route') == 'login'
 %}
     {% if app.request.attributes.get('_route') == 'home' %}
         <li class="nav-item">

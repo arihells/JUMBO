@@ -10,6 +10,7 @@ import './layout/Navbar.js';
 import './layout/Footer.js';
 
 import './pages/Home.js';
+import './pages/login/Login.js';
 
 
 // TESTE

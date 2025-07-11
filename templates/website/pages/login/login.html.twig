@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Entrar{% endblock %}
+
+{% block body %}
+<main class="login-main">
+        <div class="container login-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>Bem-vindo de volta!</h1>
+                    <p>Conecte-se para enviar carinho em forma de kit</p>
+                </div>
+                
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <input type="password" id="password" name="password" required>
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Entrar</button>
+                    
+                    <div class="auth-links">
+                        <a href="forgot-password.html" class="forgot-password">Esqueci minha senha</a>
+                    </div>
+                    
+                    <div class="auth-footer">
+                        <p>Não tem uma conta? <a href="signup.html">Cadastre-se aqui</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    <main>
+{% endblock %}
