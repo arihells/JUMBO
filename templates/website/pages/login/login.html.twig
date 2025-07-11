@@ -27,11 +27,11 @@
                     <button type="submit" class="btn-primary">Entrar</button>
                     
                     <div class="auth-links">
-                        <a href="forgot-password.html" class="forgot-password">Esqueci minha senha</a>
+                        <a href="{{ path('recoverPassword') }}" class="forgot-password">Esqueci minha senha</a>
                     </div>
                     
                     <div class="auth-footer">
-                        <p>Não tem uma conta? <a href="signup.html">Cadastre-se aqui</a></p>
+                        <p>Não tem uma conta? <a href="{{ path('register') }}">Cadastre-se aqui</a></p>
                     </div>
                 </form>
             </div>

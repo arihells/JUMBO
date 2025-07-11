@@ -32,4 +32,16 @@ class LoginController extends AbstractWebsiteController
     {
         return $this->renderJUMBO('pages/login/login.html.twig');
     }
+
+    /**
+     * @Route(
+     *      path          = "/recover/password",
+     *      name          = "recoverPassword",
+     *      methods       = {"GET"}
+     * )
+     */
+    public function recoverPassword(Request $request)
+    {
+        return $this->renderJUMBO('pages/login/recover-password.html.twig');
+    }
 }

@@ -72,12 +72,71 @@
                             border-color: $error-color;
                         }
                     }
-    
-                    .error-message {
-                        color: $error-color;
-                        font-size: 12px;
-                        margin-top: 5px;
-                        display: block;
+                }
+
+                .terms-group {
+                    margin-bottom: 25px;
+
+                    .checkbox-container {
+                        display: flex;
+                        align-items: flex-start;
+                        cursor: pointer;
+                        font-size: 14px;
+                        line-height: 1.4;
+                        
+                        input[type="checkbox"] {
+                            display: none;
+                        }
+                        
+                        .checkmark {
+                            width: 20px;
+                            height: 20px;
+                            background: $gray-light;
+                            border: 2px solid #e9ecef;
+                            border-radius: 4px;
+                            margin-right: 12px;
+                            margin-top: 2px;
+                            flex-shrink: 0;
+                            position: relative;
+                            transition: all 0.3s ease;
+                            
+                            &:after {
+                                content: '';
+                                position: absolute;
+                                left: 6px;
+                                top: 2px;
+                                width: 6px;
+                                height: 10px;
+                                border: solid $white;
+                                border-width: 0 2px 2px 0;
+                                transform: rotate(45deg);
+                                opacity: 0;
+                                transition: opacity 0.3s ease;
+                            }
+                        }
+                        
+                        input[type="checkbox"]:checked + .checkmark {
+                            background: $dark-blue;
+                            border-color: $dark-blue;
+                            
+                            &:after {
+                                opacity: 1;
+                            }
+                        }
+                        
+                        .terms-text {
+                            color: $gray-medium;
+                            
+                            .terms-link {
+                                color: $dark-blue;
+                                text-decoration: none;
+                                font-weight: 600;
+                                
+                                &:hover {
+                                    text-decoration: underline;
+                                }
+                            }
+                        }
                     }
                 }
     
@@ -136,6 +195,41 @@
                                 text-decoration: underline;
                             }
                         }
+                    }
+                }
+
+                .error-message {
+                    color: $error-color;
+                    font-size: 12px;
+                    margin-top: 5px;
+                    display: block;
+                }
+
+                .success-message {
+                    text-align: center;
+                    
+                    .success-icon {
+                        width: 60px;
+                        height: 60px;
+                        background: $success-color;
+                        color: $white;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 24px;
+                        font-weight: bold;
+                        margin: 0 auto 20px;
+                    }
+                    
+                    h3 {
+                        color: $gray-dark;
+                        margin-bottom: 10px;
+                    }
+                    
+                    p {
+                        color: $gray-medium;
+                        margin-bottom: 20px;
                     }
                 }
             }

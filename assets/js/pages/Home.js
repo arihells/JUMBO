@@ -10,28 +10,30 @@ class Home {
         $(document).ready(() => {
             observeAnimation();
             backgroundEffect();
-        });
-
-        // Initialize the select component
-        document.addEventListener('DOMContentLoaded', function() {
+            
             const selectElement = document.getElementById('penitenciariaSelect');
-            const penitenciariaSelect = new SearchHome(selectElement);
-     
-            // Form submission handler
-            document.querySelector('.form').addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                const selectedData = penitenciariaSelect.getSelectedData();
-                
-                if (!selectedData) {
-                    alert('Por favor, selecione uma penitenciária.');
-                    return;
-                }
 
-                window.location.href = selectedData.value;
-                
-                //alert(`Penitenciária selecionada: ${selectedData.value}`);
-            });
+            console.log(selectElement);
+
+            if(selectElement){
+                const penitenciariaSelect = new SearchHome(selectElement);
+
+                // Form submission handler
+                document.querySelector('.form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const selectedData = penitenciariaSelect.getSelectedData();
+                    
+                    if (!selectedData) {
+                        alert('Por favor, selecione uma penitenciária.');
+                        return;
+                    }
+    
+                    window.location.href = selectedData.value;
+                    
+                    //alert(`Penitenciária selecionada: ${selectedData.value}`);
+                });
+            }
         });
 	}
 }
