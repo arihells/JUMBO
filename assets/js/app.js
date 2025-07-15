@@ -4,7 +4,7 @@ import '../sass/styles.scss';
 
 
 // JS
-//import './util/ObserveAnimation.js';
+import './util/Modal.js';
 
 import './layout/Navbar.js';
 import './layout/Footer.js';

@@ -30,6 +30,6 @@ class AccountController extends AbstractWebsiteController
      */
     public function account(Request $request)
     {
-        return $this->renderJUMBO('pages/account/index.html.twig');
+        return $this->renderJUMBO('pages/account/account.html.twig');
     }
 }
