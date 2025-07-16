@@ -2,191 +2,127 @@
 @use "../abstracts/mixins" as *;
 
 // Login e cadastro
-.login-main {
-    background: linear-gradient(135deg, $light-blue 0%, $primary-purple-clean 100%);
-
-    .login-container {
-        width: 100%;
+main {
+    .auth-card {
+        background: $white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        padding: 40px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
         max-width: 450px;
-        padding: 50px 0 0 0;
+        margin: 12em auto 8em auto;
 
-        .auth-card {
-            background: $white;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            padding: 40px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-    
-            @include max(xs) {
-                padding: 30px 20px;
-                margin: 10px;
+        @include max(xs) {
+            padding: 30px 20px;
+            margin: 10px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+            
+            h1 {
+                color: $gray-dark;
+                font-size: 28px;
+                font-weight: 700;
+                margin-bottom: 8px;
             }
-    
-            .auth-header {
-                text-align: center;
-                margin-bottom: 30px;
+            
+            p {
+                color: $gray-medium;
+                font-size: 16px;
+            }
+        }
+
+        .auth-form {
+            .form-group {
+                margin-bottom: 20px;
                 
-                h1 {
+                label {
+                    display: block;
                     color: $gray-dark;
-                    font-size: 28px;
-                    font-weight: 700;
+                    font-weight: 600;
                     margin-bottom: 8px;
+                    font-size: 14px;
                 }
                 
-                p {
-                    color: $gray-medium;
-                    font-size: 16px;
-                }
-            }
-    
-            .auth-form {
-                .form-group {
-                    margin-bottom: 20px;
-                    
-                    label {
-                        display: block;
-                        color: $gray-dark;
-                        font-weight: 600;
-                        margin-bottom: 8px;
-                        font-size: 14px;
-                    }
-                    
-                    input {
-                        width: 100%;
-                        padding: 15px;
-                        border: 2px solid #e9ecef;
-                        border-radius: 12px;
-                        font-size: 16px;
-                        transition: all 0.3s ease;
-                        background: $gray-light;
-                        
-                        &:focus {
-                            outline: none;
-                            border-color: $dark-blue;
-                            background: $white;
-                            box-shadow: 0 0 0 3px rgba(92, 124, 250, 0.1);
-                        }
-                        
-                        &:invalid {
-                            border-color: $error-color;
-                        }
-                    }
-                }
-
-                .terms-group {
-                    margin-bottom: 25px;
-
-                    .checkbox-container {
-                        display: flex;
-                        align-items: flex-start;
-                        cursor: pointer;
-                        font-size: 14px;
-                        line-height: 1.4;
-                        
-                        input[type="checkbox"] {
-                            display: none;
-                        }
-                        
-                        .checkmark {
-                            width: 20px;
-                            height: 20px;
-                            background: $gray-light;
-                            border: 2px solid #e9ecef;
-                            border-radius: 4px;
-                            margin-right: 12px;
-                            margin-top: 2px;
-                            flex-shrink: 0;
-                            position: relative;
-                            transition: all 0.3s ease;
-                            
-                            &:after {
-                                content: '';
-                                position: absolute;
-                                left: 6px;
-                                top: 2px;
-                                width: 6px;
-                                height: 10px;
-                                border: solid $white;
-                                border-width: 0 2px 2px 0;
-                                transform: rotate(45deg);
-                                opacity: 0;
-                                transition: opacity 0.3s ease;
-                            }
-                        }
-                        
-                        input[type="checkbox"]:checked + .checkmark {
-                            background: $dark-blue;
-                            border-color: $dark-blue;
-                            
-                            &:after {
-                                opacity: 1;
-                            }
-                        }
-                        
-                        .terms-text {
-                            color: $gray-medium;
-                            
-                            .terms-link {
-                                color: $dark-blue;
-                                text-decoration: none;
-                                font-weight: 600;
-                                
-                                &:hover {
-                                    text-decoration: underline;
-                                }
-                            }
-                        }
-                    }
-                }
-    
-                .btn-primary {
+                input {
                     width: 100%;
                     padding: 15px;
-                    background: linear-gradient(135deg, $dark-blue 0%, $dark-purple-clean 100%);
-                    color: $white;
-                    border: none;
+                    border: 2px solid #e9ecef;
                     border-radius: 12px;
                     font-size: 16px;
-                    font-weight: 600;
-                    cursor: pointer;
                     transition: all 0.3s ease;
-                    margin-bottom: 20px;
+                    background: $gray-light;
                     
-                    &:hover {
-                        transform: translateY(-2px);
-                        box-shadow: 0 10px 20px rgba(92, 124, 250, 0.3);
+                    &:focus {
+                        outline: none;
+                        border-color: $dark-blue;
+                        background: $white;
+                        box-shadow: 0 0 0 3px rgba(92, 124, 250, 0.1);
                     }
                     
-                    &:active {
-                        transform: translateY(0);
+                    &:invalid {
+                        border-color: $error-color;
                     }
                 }
-    
-                .auth-links {
-                    text-align: center;
-                    margin-bottom: 20px;
+            }
+
+            .terms-group {
+                margin-bottom: 25px;
+
+                .checkbox-container {
+                    display: flex;
+                    align-items: flex-start;
+                    cursor: pointer;
+                    font-size: 14px;
+                    line-height: 1.4;
                     
-                    .forgot-password {
-                        color: $dark-purple-clean;
-                        text-decoration: none;
-                        font-weight: 500;
+                    input[type="checkbox"] {
+                        display: none;
+                    }
+                    
+                    .checkmark {
+                        width: 20px;
+                        height: 20px;
+                        background: $gray-light;
+                        border: 2px solid #e9ecef;
+                        border-radius: 4px;
+                        margin-right: 12px;
+                        margin-top: 2px;
+                        flex-shrink: 0;
+                        position: relative;
+                        transition: all 0.3s ease;
                         
-                        &:hover {
-                            text-decoration: underline;
+                        &:after {
+                            content: '';
+                            position: absolute;
+                            left: 6px;
+                            top: 2px;
+                            width: 6px;
+                            height: 10px;
+                            border: solid $white;
+                            border-width: 0 2px 2px 0;
+                            transform: rotate(45deg);
+                            opacity: 0;
+                            transition: opacity 0.3s ease;
                         }
                     }
-                }
-    
-                .auth-footer {
-                    text-align: center;
-                    padding-top: 20px;
-                    border-top: 1px solid #e9ecef;
                     
-                    p {
+                    input[type="checkbox"]:checked + .checkmark {
+                        background: $dark-blue;
+                        border-color: $dark-blue;
+                        
+                        &:after {
+                            opacity: 1;
+                        }
+                    }
+                    
+                    .terms-text {
                         color: $gray-medium;
                         
-                        a {
+                        .terms-link {
                             color: $dark-blue;
                             text-decoration: none;
                             font-weight: 600;
@@ -197,40 +133,98 @@
                         }
                     }
                 }
+            }
 
-                .error-message {
-                    color: $error-color;
-                    font-size: 12px;
-                    margin-top: 5px;
-                    display: block;
+            .btn-primary {
+                width: 100%;
+                padding: 15px;
+                background: linear-gradient(135deg, $dark-blue 0%, $dark-purple-clean 100%);
+                color: $white;
+                border: none;
+                border-radius: 12px;
+                font-size: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                margin-bottom: 20px;
+                
+                &:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 10px 20px rgba(92, 124, 250, 0.3);
                 }
+                
+                &:active {
+                    transform: translateY(0);
+                }
+            }
 
-                .success-message {
-                    text-align: center;
+            .auth-links {
+                text-align: center;
+                margin-bottom: 20px;
+                
+                .forgot-password {
+                    color: $dark-purple-clean;
+                    text-decoration: none;
+                    font-weight: 500;
                     
-                    .success-icon {
-                        width: 60px;
-                        height: 60px;
-                        background: $success-color;
-                        color: $white;
-                        border-radius: 50%;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        font-size: 24px;
-                        font-weight: bold;
-                        margin: 0 auto 20px;
+                    &:hover {
+                        text-decoration: underline;
                     }
+                }
+            }
+
+            .auth-footer {
+                text-align: center;
+                padding-top: 20px;
+                border-top: 1px solid #e9ecef;
+                
+                p {
+                    color: $gray-medium;
                     
-                    h3 {
-                        color: $gray-dark;
-                        margin-bottom: 10px;
+                    a {
+                        color: $dark-blue;
+                        text-decoration: none;
+                        font-weight: 600;
+                        
+                        &:hover {
+                            text-decoration: underline;
+                        }
                     }
-                    
-                    p {
-                        color: $gray-medium;
-                        margin-bottom: 20px;
-                    }
+                }
+            }
+
+            .error-message {
+                color: $error-color;
+                font-size: 12px;
+                margin-top: 5px;
+                display: block;
+            }
+
+            .success-message {
+                text-align: center;
+                
+                .success-icon {
+                    width: 60px;
+                    height: 60px;
+                    background: $success-color;
+                    color: $white;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 24px;
+                    font-weight: bold;
+                    margin: 0 auto 20px;
+                }
+                
+                h3 {
+                    color: $gray-dark;
+                    margin-bottom: 10px;
+                }
+                
+                p {
+                    color: $gray-medium;
+                    margin-bottom: 20px;
                 }
             }
         }

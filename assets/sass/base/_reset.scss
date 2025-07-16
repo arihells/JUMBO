@@ -12,12 +12,21 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     color: $text-dark-purple;
-    background: linear-gradient(135deg, #f8f6ff, #f0ebff);
+    background: linear-gradient(135deg, $light-blue 0%, $primary-purple-clean 100%);
     min-height: 100vh;
 }
 
-.container {
+main {
+    margin-top: 105px;
+}
+
+.container,
+.container-home {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+}
+
+.container {
+    min-height: calc(100vh - 72px);
 }
