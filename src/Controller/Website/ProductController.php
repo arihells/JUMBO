@@ -77,62 +77,62 @@ class ProductController extends AbstractWebsiteController
             [
                 'slug' => 'penit-aevp-cristiano-oliveira',
                 'name' => 'Penit. “AEVP Cristiano Oliveira”',
-                'address' => '',
-                'number' => '',
-                'neighborhood' => '',
-                'zipcode' => '',
+                'address' => 'Estrada Vicinal Kiichiro Hatori',
+                'number' => 'Km 6',
+                'neighborhood' => 'Agrelo',
+                'zipcode' => '17830-000',
                 'city' => 'Flórida Paulista',
-                'phone' => ''
+                'phone' => '(18) 3581-9030'
             ],
             [
                 'slug' => 'penit-i-prsa-pc',
                 'name' => 'Penit. I + PRSA + PC',
-                'address' => '',
-                'number' => '',
-                'neighborhood' => '',
-                'zipcode' => '',
+                'address' => 'SP-331',
+                'number' => 'Km 168',
+                'neighborhood' => 'Sentido Norte',
+                'zipcode' => '17450-900',
                 'city' => 'Gália',
-                'phone' => ''
+                'phone' => '(14) 3274-9060'
             ],
             [
                 'slug' => 'penit-ii-odete-leite-de-campos-critter-rsa',
                 'name' => 'Penit. II “Odete Leite de Campos Critter” RSA',
-                'address' => '',
-                'number' => '',
-                'neighborhood' => '',
-                'zipcode' => '',
+                'address' => 'Rod. Jornalista Francisco Aguirre Proença',
+                'number' => 'Km 5',
+                'neighborhood' => 'Jardim Novo Ângulo',
+                'zipcode' => '13185-901',
                 'city' => 'Hortolândia',
-                'phone' => ''
+                'phone' => '(19) 3282-3900'
             ],
             [
                 'slug' => 'penit-orlando-brando-filinto-app',
                 'name' => 'Penit. “Orlando Brando Filinto” + APP',
-                'address' => '',
-                'number' => '',
-                'neighborhood' => '',
-                'zipcode' => '',
+                'address' => 'Rodovia Municipal Dr. Jair Gilberto Campanati',
+                'number' => 'Km 4',
+                'neighborhood' => 'Zona Rural',
+                'zipcode' => '18775-900',
                 'city' => 'Iaras',
-                'phone' => ''
+                'phone' => '(14) 3764-1240'
             ],
             [
                 'slug' => 'penit-i-vereador-frederico-geometti',
                 'name' => 'Penit. I “Vereador Frederico Geometti”',
-                'address' => '',
-                'number' => '',
-                'neighborhood' => '',
-                'zipcode' => '',
+                'address' => 'Estrada Municipal Manoel Caetano',
+                'number' => 'Km 3',
+                'neighborhood' => 'Perobal',
+                'zipcode' => '16850-901',
                 'city' => 'Lavínia',
-                'phone' => ''
+                'phone' => '(18) 3698-1501'
             ],
             [
                 'slug' => 'penit-compacta-joao-augustinho-panucci',
                 'name' => 'Penit. Compacta “João Augustinho Panucci”',
-                'address' => '',
-                'number' => '',
-                'neighborhood' => '',
-                'zipcode' => '',
+                'address' => 'Rodovia General Euclides Figueiredo',
+                'number' => 'SP 563',
+                'neighborhood' => 'Km 50,7',
+                'zipcode' => '19430-900',
                 'city' => 'Marabá Paulista',
-                'phone' => ''
+                'phone' => '(18) 3996-8500'
             ],
         ];
 

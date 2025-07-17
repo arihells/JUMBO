@@ -15,7 +15,9 @@
                             {{ ico('map-pin') }}
                             <span>
                                 {{ address }}, {{ number }} 
-                                {% if neighborhood is not empty %}- {{ neighborhood }} {% endif %}
+                                {% if neighborhood is not empty %}
+                                    - {{ neighborhood }} 
+                                {% endif %}
                                 - {{ city }}/SP - CEP: {{ zipcode }}
                             </span>
                         </div>
