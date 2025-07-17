@@ -1,0 +1,50 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Penitenciária selecionada e lista de produtos
+main {
+    // Header
+    .prison-header {
+        color: $primary-purple;
+        padding-top: 2rem;
+
+        .prison-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .contact-info {
+            font-size: 1rem;
+            font-weight: 600;
+
+            .address, .phone {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                justify-content: center;
+
+                @include max(sm) {
+                    justify-content: flex-start;
+                }
+
+                svg {
+                    width: 20px;
+                    height: 20px;
+
+                    @include max(xs) {
+                        display: none;
+                    }
+                }
+            }
+
+            .phone {
+                svg {
+                    margin-top: 4px;
+                }
+            }
+        }
+    }
+}

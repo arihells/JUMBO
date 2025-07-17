@@ -1,3 +1,5 @@
+@use "../abstracts/variables" as *;
+
 // Divisor
 .divider {
     height: 1px;
@@ -10,4 +12,8 @@
 
 .color-contact {
     background: linear-gradient(90deg, transparent, rgba(163, 64, 255, 0.3), transparent);
+}
+
+.color-product {
+    background: linear-gradient(90deg, rgba(177, 156, 217, 0.3), $dark-purple-clean, rgba(177, 156, 217, 0.3));
 }

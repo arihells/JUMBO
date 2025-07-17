@@ -1,11 +1,32 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Minha Conta{% endblock %}
+{% from 'utils.html.twig' import ico %}
+
+{% block title %}{{ name }}{% endblock %}
 
 {% block body %}
     <main>
-        <div class="eee">Penitenciárias</div>
-        <p>{{ name }}</p>
-        <p>{{ city }}</p>
+        <div class="container">
+            <div class="prison-header">
+                <div class="prison-info">
+                    <h1 class="prison-name">{{ name }}</h1>
+                    <div class="contact-info">
+                        <div class="address">
+                            {{ ico('map-pin') }}
+                            <span>
+                                {{ address }}, {{ number }} 
+                                {% if neighborhood is not empty %}- {{ neighborhood }} {% endif %}
+                                - {{ city }}/SP - CEP: {{ zipcode }}
+                            </span>
+                        </div>
+                        <div class="phone">
+                            {{ ico('phone') }}
+                            <span>{{ phone }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="divider color-product"></div>
+        </div>
     </main>
 {% endblock %}

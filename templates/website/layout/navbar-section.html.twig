@@ -1,4 +1,4 @@
-{% from 'utils.html.twig' import nav_link, verify_link %}
+{% from 'utils.html.twig' import ico, nav_link, verify_link %}
 
 {% if 
     app.request.attributes.get('_route') == 'documents' or
@@ -67,7 +67,9 @@
     <li class="dropdown support-dropdown">
         <div class="dropdown-toggle support-toggle">
             <span class="nav-text">Suporte</span>
-            <span class="dropdown-arrow support-arrow">▼</span>
+            <span class="dropdown-arrow support-arrow">
+                {{ ico('arrow-down') }}
+            </span>
         </div>
         <ul class="dropdown-menu support-menu">
             <li><a href="{{ path('documents') }}" class="dropdown-link">Documentos</a></li>

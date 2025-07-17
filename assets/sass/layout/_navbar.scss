@@ -73,6 +73,10 @@
                     position: relative;
 
                     &:hover {
+                        .dropdown-arrow {
+                            transform: rotate(180deg);
+                        }
+
                         .dropdown-menu {
                             opacity: 1;
                             visibility: visible;
