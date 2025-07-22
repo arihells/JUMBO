@@ -1,0 +1,247 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Penitenciária selecionada e lista de produtos
+main {
+    // Header
+    .prison-header {
+        color: $primary-purple;
+        padding-top: 2rem;
+
+        .prison-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.3);
+            text-align: center;
+            color: $dark-blue;
+        }
+
+        .contact-info {
+            font-size: 1rem;
+            font-weight: 600;
+
+            .address, .phone {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                justify-content: center;
+
+                @include max(sm) {
+                    justify-content: flex-start;
+                }
+
+                svg {
+                    width: 20px;
+                    height: 20px;
+
+                    @include max(xs) {
+                        display: none;
+                    }
+                }
+            }
+
+            .phone {
+                svg {
+                    margin-top: 4px;
+                }
+            }
+        }
+    }
+
+    // Tabs Styles
+    .tabs-container {
+        background: $white;
+        border-radius: 15px;
+        box-shadow: $shadow;
+        overflow: hidden;
+        margin-bottom: 2rem;
+
+        @include max(xs) {
+            margin: 0 0.5rem 1rem;
+        }
+
+        .tabs-nav {
+            display: flex;
+            background: $gray-light;
+            //background: linear-gradient(135deg, $primary-blue 0%, $primary-purple-clean 100%);
+            border-bottom: 1px solid #e9ecef;
+
+            @include max(md) {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                flex: 1;
+                padding: 1rem 1.5rem;
+                border: none;
+                background: transparent;
+                color: $gray-medium;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                position: relative;
+
+                @include max(md) {
+                    width: 100%;
+                    text-align: center;
+                }
+            
+                &:hover {
+                    background: rgba($primary-blue, 0.1);
+                    color: $dark-blue;
+                }
+                
+                &.active {
+                    color: $white;
+                    background: linear-gradient(135deg, $primary-blue 0%, $primary-purple-clean 100%);
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        bottom: 0;
+                        left: 0;
+                        right: 0;
+                        height: 3px;
+                        @include gradient-bg($primary-blue, $primary-purple);
+                    }
+                }
+            }
+        }
+
+        .tab-content {
+
+            .tab-panel {
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(10px);
+                max-height: 0;
+                overflow: hidden;
+                transition: all 0.3s ease;
+
+                @include max(md) {
+                    border-top: 1px solid #eee;
+                }
+                
+                &.active {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                    max-height: 500px;
+                    animation: fadeIn 0.3s ease-in-out;
+                    padding: 2rem;
+
+                    @include max(md) {
+                        padding: 1rem;
+                    }
+                }
+
+                // FAQ Accordion
+                .faq-section {
+
+                    .accordion {
+                        .accordion-item {
+                            border: 1px solid #e9ecef;
+                            border-radius: 8px;
+                            margin-bottom: 1rem;
+                            overflow: hidden;
+                            
+                            .accordion-header {
+                                width: 100%;
+                                padding: 1.25rem;
+                                background: $gray-light;
+                                border: none;
+                                text-align: left;
+                                cursor: pointer;
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: center;
+                                font-weight: 600;
+                                color: $gray-dark;
+                                transition: all 0.3s ease;
+                                
+                                &:hover {
+                                    background: rgba($primary-blue, 0.1);
+                                }
+                                
+                                .accordion-icon {
+                                    font-size: 1.5rem;
+                                    font-weight: bold;
+                                    color: $primary-blue;
+                                    transition: transform 0.3s ease;
+                                }
+                                
+                                &.active .accordion-icon {
+                                    transform: rotate(45deg);
+                                }
+                            }
+                            
+                            .accordion-content {
+                                max-height: 0;
+                                overflow: hidden;
+                                transition: max-height 0.3s ease;
+                                background: $white;
+                                
+                                &.active {
+                                    max-height: 500px;
+                                }
+                                
+                                p, ul, ol {
+                                    padding: 1.25rem;
+                                    margin: 0;
+                                    color: $gray-medium;
+                                    line-height: 1.8;
+                                }
+                                
+                                ul, ol {
+                                    padding-left: 2.5rem;
+                                
+                                    li {
+                                        margin-bottom: 0.5rem;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Advantages Grid
+                .advantages-section {
+
+                    .advantages-grid {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                        gap: 1.5rem;
+
+                        @include max(md) {
+                            grid-template-columns: 1fr;
+                        }
+
+                        .advantage-card {
+                            @include card-style;
+                            text-align: center;
+                            
+                            .advantage-icon {
+                                font-size: 2.5rem;
+                                margin-bottom: 1rem;
+                            }
+                            
+                            h3 {
+                                color: $dark-purple;
+                                margin-bottom: 0.75rem;
+                                font-size: 1.2rem;
+                            }
+                            
+                            p {
+                                color: $gray-medium;
+                                font-size: 0.95rem;
+                                line-height: 1.6;
+                            }
+                        }
+                    }
+                }
+                
+            }
+        }
+    }
+}

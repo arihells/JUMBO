@@ -7,6 +7,7 @@
 {% block body %}
     <main>
         <div class="container">
+            <!-- Penitenciárias -->
             <div class="prison-header">
                 <div class="prison-info">
                     <h1 class="prison-name">{{ name }}</h1>
@@ -29,6 +30,8 @@
                 </div>
             </div>
             <div class="divider color-product"></div>
+            <!-- Tabs Navigation -->
+            {% include 'website/pages/product/tabs-navigation.html.twig' %}
         </div>
     </main>
 {% endblock %}

@@ -13,6 +13,7 @@ import './pages/Home.js';
 import './pages/login/Login.js';
 import './pages/login/Register.js';
 import './pages/login/RecoverPassword.js';
+import './pages/product/TabNavigation.js';
 
 
 // TESTE

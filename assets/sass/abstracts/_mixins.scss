@@ -1,4 +1,5 @@
 @use "./functions" as *;
+@use "./variables" as *;
 
 /* BREAKPOINTS */
 @mixin max($breakpoint) {
@@ -63,4 +64,21 @@
     outline: none;
     font-family: inherit;
     font-size: inherit;
+}
+
+@mixin gradient-bg($color1, $color2) {
+	background: linear-gradient(135deg, $color1 0%, $color2 100%);
+}
+
+@mixin card-style {
+	background: $white;
+	border-radius: 12px;
+	box-shadow: $shadow;
+	padding: 1.5rem;
+	transition: all 0.3s ease;
+	
+	&:hover {
+		box-shadow: $shadow-hover;
+		transform: translateY(-2px);
+	}
 }
