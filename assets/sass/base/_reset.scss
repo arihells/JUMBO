@@ -21,12 +21,18 @@ main {
 }
 
 .container,
+.container-home,
+.container-product {
+    margin: 0 auto;
+}
+
+.container,
 .container-home {
     max-width: 1200px;
-    margin: 0 auto;
     padding: 0 20px;
 }
 
-.container {
+.container,
+.container-product {
     min-height: calc(100vh - 72px);
 }

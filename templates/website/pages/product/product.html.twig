@@ -6,32 +6,47 @@
 
 {% block body %}
     <main>
-        <div class="container">
-            <!-- Penitenciárias -->
-            <div class="prison-header">
-                <div class="prison-info">
-                    <h1 class="prison-name">{{ name }}</h1>
-                    <div class="contact-info">
-                        <div class="address">
-                            {{ ico('map-pin') }}
-                            <span>
-                                {{ address }}, {{ number }} 
-                                {% if neighborhood is not empty %}
-                                    - {{ neighborhood }} 
-                                {% endif %}
-                                - {{ city }}/SP - CEP: {{ zipcode }}
-                            </span>
-                        </div>
-                        <div class="phone">
-                            {{ ico('phone') }}
-                            <span>{{ phone }}</span>
+        <div class="container-product">
+            <div class="info">
+                <!-- Penitenciárias -->
+                <div class="prison-header">
+                    <div class="prison-info">
+                        <h1 class="prison-name">{{ name }}</h1>
+                        <div class="contact-info">
+                            <div class="address">
+                                {{ ico('map-pin') }}
+                                <span>
+                                    {{ address }}, {{ number }} 
+                                    {% if neighborhood is not empty %}
+                                        - {{ neighborhood }} 
+                                    {% endif %}
+                                    - {{ city }}/SP - CEP: {{ zipcode }}
+                                </span>
+                            </div>
+                            <div class="phone">
+                                {{ ico('phone') }}
+                                <span>{{ phone }}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
+                <div class="divider color-product"></div>
+                
+                <!-- Tabs Navigation -->
+                {% include 'website/pages/product/tabs-navigation.html.twig' %}
             </div>
-            <div class="divider color-product"></div>
-            <!-- Tabs Navigation -->
-            {% include 'website/pages/product/tabs-navigation.html.twig' %}
+
+            <!-- Carrinho de compras -->
+            <div id="cart-navbar" class="cart-navbar">
+                <div class="cart-summary">
+                    <div class="cart-info">
+                        <span class="cart-items">Itens: <span id="cart-count">0</span></span>
+                        <span class="cart-weight">Peso: <span id="cart-weight">0</span>kg / <span class="weight-limit">5kg</span></span>
+                        <span class="cart-total">Total: R$ <span id="cart-total">0,00</span></span>
+                    </div>
+                    <button class="cart-toggle" id="cart-toggle">Ver Carrinho</button>
+                </div>
+            </div>
         </div>
     </main>
 {% endblock %}

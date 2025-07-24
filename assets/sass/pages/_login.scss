@@ -64,7 +64,7 @@ main {
                     }
                     
                     &:invalid {
-                        border-color: $error-color;
+                        border-color: $danger;
                     }
                 }
             }
@@ -194,7 +194,7 @@ main {
             }
 
             .error-message {
-                color: $error-color;
+                color: $danger;
                 font-size: 12px;
                 margin-top: 5px;
                 display: block;
@@ -206,7 +206,7 @@ main {
                 .success-icon {
                     width: 60px;
                     height: 60px;
-                    background: $success-color;
+                    background: $success;
                     color: $white;
                     border-radius: 50%;
                     display: flex;

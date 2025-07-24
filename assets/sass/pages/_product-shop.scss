@@ -1,0 +1,71 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Loja de Produtos
+main {
+    // Cart Summary
+    .cart-navbar {
+        background: linear-gradient(135deg, $light-blue 0%, $light-purple-clean 100%);
+        padding: 1rem 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: center;
+        z-index: 1000;
+
+        &.sticky-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, $light-blue 0%, $light-purple-clean 100%);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.3s ease;
+        }
+
+        @include max(md) {
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .cart-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 1400px;
+
+            .cart-info {
+                display: flex;
+                gap: 2rem;
+                font-weight: 600;
+                color: $dark-blue;
+    
+                @include max(md) {
+                    flex-direction: column;
+                    gap: 0.5rem;
+                }
+    
+                .weight-limit {
+                    color: $danger;
+                }
+            }
+    
+            .cart-toggle {
+                background: linear-gradient(135deg, $primary-blue 0%, $primary-purple-clean 100%);
+                color: $white;
+                border: none;
+                padding: 0.75rem 1.5rem;
+                border-radius: 25px;
+                cursor: pointer;
+                font-weight: 600;
+                transition: all 0.3s ease;
+    
+                &:hover {
+                    background: linear-gradient(135deg, $dark-blue 0%, $dark-purple-hard 100%);
+                    transform: translateY(-2px);
+                }
+            }
+        }
+    }
+}

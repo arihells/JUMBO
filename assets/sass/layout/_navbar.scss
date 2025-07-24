@@ -379,3 +379,9 @@
         }
     }
 }
+
+.navbar-product-page {
+    @include min(md) {
+        position: absolute;
+    }
+}

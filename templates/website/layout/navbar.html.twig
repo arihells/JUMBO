@@ -1,6 +1,8 @@
 {% from 'utils.html.twig' import ico %}
 
-<header class="header">
+{% set navbarProductPage = app.request.attributes.get('_route') == 'products' ? ' navbar-product-page' %}
+
+<header class="header{{ navbarProductPage }}">
     <nav class="navbar">
         <div class="nav-container">
             <!-- Logo -->
