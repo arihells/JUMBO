@@ -11,7 +11,10 @@ main {
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         display: flex;
         justify-content: center;
-        z-index: 1000;
+        z-index: 998;
+        margin: 0px auto 2em;
+        max-width: 1100px;
+        border-radius: 10px;
 
         &.sticky-top {
             position: fixed;
@@ -21,6 +24,9 @@ main {
             background: linear-gradient(135deg, $light-blue 0%, $light-purple-clean 100%);
             box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
             animation: slideDown 0.3s ease;
+            margin: 0 auto;
+            max-width: 100%;
+            border-radius: 0;
         }
 
         @include max(md) {
@@ -34,6 +40,10 @@ main {
             justify-content: space-between;
             align-items: center;
             width: 1400px;
+
+            @include max(md) {
+                width: 100%;
+            }
 
             .cart-info {
                 display: flex;
@@ -64,6 +74,147 @@ main {
                 &:hover {
                     background: linear-gradient(135deg, $dark-blue 0%, $dark-purple-hard 100%);
                     transform: translateY(-2px);
+                }
+            }
+        }
+    }
+
+    // Tabs
+    .tabs-product-list {
+        padding: 25px 50px 100px 50px !important;
+        max-width: 1200px !important;
+        margin: 0 auto !important;
+
+        .tab-buttons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+
+            .tab-button {
+                background: $gray-light;
+                border: 2px solid transparent;
+                padding: 1rem 2rem;
+                border-radius: 25px;
+                cursor: pointer;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                color: $gray-medium;
+
+                @include max(md) {
+                    padding: 0.75rem 1rem;
+                    font-size: 0.9rem;
+                }
+
+                &:hover {
+                    background: $light-blue;
+                    color: $dark-blue;
+                }
+
+                &.active {
+                    background: linear-gradient(135deg, $primary-blue 0%, $primary-purple-clean 100%);
+                    color: $white;
+                    border-color: $dark-purple-hard;
+                }
+            }
+        }
+
+        .tab-content-all {
+            background: $gray-light;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+            .tab-content {
+                opacity: 0;
+                display: none;
+                transform: translateY(10px);
+                transition: all 0.3s ease;
+    
+                &.active {
+                    opacity: 1;
+                    display: block;
+                    transform: translateY(0);
+                    animation: fadeIn 0.3s ease-in-out;
+                }
+    
+                // Products Grid
+                .products-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                    gap: 2rem;
+    
+                    @include max(md) {
+                        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                        gap: 1rem;
+                    }
+    
+                    @include max(xs) {
+                        grid-template-columns: 1fr;
+                    }
+    
+                    .product-card {
+                        background: $white;
+                        padding: 1.5rem;
+                        text-align: center;
+                        transition: all 0.3s ease;
+                        border: 2px solid #e0e0e0;
+                        border-radius: 8px;
+    
+                        &:hover {
+                            transform: translateY(-5px);
+                            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+                            border-color: $dark-purple-hard;
+                        }
+    
+                        .product-image {
+                            font-size: 3rem;
+                            margin-bottom: 1rem;
+                        }
+    
+                        h4 {
+                            font-size: 1.3rem;
+                            margin-bottom: 0.5rem;
+                            color: $dark-blue;
+                        }
+    
+                        .product-weight {
+                            color: $gray-medium;
+                            font-size: 0.9rem;
+                            margin-bottom: 0.5rem;
+                        }
+    
+                        .product-price {
+                            font-size: 1.2rem;
+                            font-weight: 700;
+                            color: $dark-purple-hard;
+                            margin-bottom: 1rem;
+                        }
+    
+                        .add-to-cart {
+                            background: linear-gradient(135deg, $primary-blue 0%, $primary-purple-clean 100%);
+                            color: $white;
+                            border: none;
+                            padding: 0.75rem 1.5rem;
+                            border-radius: 25px;
+                            cursor: pointer;
+                            font-weight: 600;
+                            transition: all 0.3s ease;
+                            width: 100%;
+    
+                            &:hover {
+                                background: linear-gradient(135deg, $dark-blue 0%, $dark-purple-hard 100%);
+                                transform: translateY(-2px);
+                            }
+    
+                            &:disabled {
+                                background: $gray-medium;
+                                cursor: not-allowed;
+                                transform: none;
+                            }
+                        }
+                    }
                 }
             }
         }

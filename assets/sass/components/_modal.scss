@@ -23,6 +23,7 @@
         max-height: 80vh;
         overflow-y: auto;
         box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        animation: modalSlideIn 0.3s ease;
 
         @include max(xs) {
             margin: 10% auto;
@@ -30,11 +31,13 @@
         }
 
         .modal-header {
-            padding: 30px 30px 20px;
-            border-bottom: 1px solid #e9ecef;
+            background: linear-gradient(135deg, $primary-blue 0%, $primary-purple-clean 100%);
+            color: $white;
+            padding: 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-radius: 15px 15px 0 0;
             
             h2 {
                 color: $gray-dark;
@@ -42,13 +45,22 @@
             }
             
             .close {
-                color: $gray-medium;
-                font-size: 28px;
-                font-weight: bold;
+                background: none;
+                border: none;
+                color: $white;
+                font-size: 2rem;
                 cursor: pointer;
-                
+                padding-bottom: 8px;
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                transition: background 0.3s ease;
+
                 &:hover {
-                    color: $gray-dark;
+                    background: rgba(255, 255, 255, 0.2);
                 }
             }
         }
@@ -74,22 +86,24 @@
         }
         
         .modal-footer {
-            padding: 20px 30px 30px;
-            text-align: right;
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
 
             .btn-secondary {
-                display: inline-block;
-                padding: 12px 24px;
-                background: transparent;
-                color: $dark-blue;
-                border: 2px solid $dark-blue;
-                border-radius: 12px;
-                text-decoration: none;
+                background: $gray-light;
+                color: $gray-dark;
+                border: 2px solid $gray-medium;
+                padding: 0.75rem 1.5rem;
+                border-radius: 25px;
+                cursor: pointer;
                 font-weight: 600;
                 transition: all 0.3s ease;
-                
+            
                 &:hover {
-                    background: $dark-blue;
+                    background: $gray-medium;
                     color: $white;
                 }
             }

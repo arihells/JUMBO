@@ -4,7 +4,7 @@
 // Penitenciária selecionada e lista de produtos
 main {
     .info {
-        padding: 0 50px !important;
+        padding: 0px 50px 50px 50px !important;
         max-width: 1200px !important;
         margin: 0 auto !important;
 
@@ -58,15 +58,10 @@ main {
         .tabs-container {
             border-radius: 15px;
             overflow: hidden;
-            margin-bottom: 2rem;
 
             @include max(md) {
                 background: $white;
                 box-shadow: $shadow;
-            }
-
-            @include max(xs) {
-                margin: 0 0.5rem 1rem;
             }
 
             .tabs-nav {

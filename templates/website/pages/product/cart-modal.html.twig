@@ -1,0 +1,37 @@
+<!-- Overlay da modal -->
+<div class="modal-overlay" id="modalOverlay"></div>
+
+<div class="cart-modal" id="cartModal">
+    <div class="modal-header">
+        <h2>Seu Carrinho</h2>
+        <button class="close-button" id="closeCartBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="modal-content">
+    </div>
+
+    <div class="modal-footer">
+        <div class="cart-summary">
+            <div class="summary-row">
+                <div class="weight-bar">
+                    <div class="weight-progress" id="weight-progress"></div>
+                </div>
+            </div>
+            <div class="summary-row weight">
+                <span>Peso Total:</span>
+                <span><span id="modal-weight">0</span>kg / 5kg</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total:</span>
+                <span>R$ 0,00</span>
+            </div>
+        </div>
+        <button class="checkout-button">
+            Finalizar Compra
+        </button>
+    </div>
+</div>

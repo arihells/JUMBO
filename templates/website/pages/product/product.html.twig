@@ -44,9 +44,15 @@
                         <span class="cart-weight">Peso: <span id="cart-weight">0</span>kg / <span class="weight-limit">5kg</span></span>
                         <span class="cart-total">Total: R$ <span id="cart-total">0,00</span></span>
                     </div>
-                    <button class="cart-toggle" id="cart-toggle">Ver Carrinho</button>
+                    <button class="cart-toggle" id="openCartBtn">Ver Carrinho</button>
                 </div>
             </div>
+
+            <!-- Lista de produtos -->
+            {% include 'website/pages/product/product-list.html.twig' %}
         </div>
+
+        <!-- Modal Carrinho -->
+        {% include 'website/pages/product/cart-modal.html.twig' %}
     </main>
 {% endblock %}

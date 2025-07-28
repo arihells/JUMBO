@@ -34,6 +34,9 @@ class NavbarCart {
 			this.navbar.style.position = 'fixed';
 			this.navbar.style.top = '0';
 			this.navbar.style.transform = 'none';
+			this.navbar.style.margin = '0 auto';
+			this.navbar.style.maxWidth = '100%';
+			this.navbar.style.borderRadius = '0';
 			document.body.style.paddingTop = this.navbar.offsetHeight + 'px';
 		}
 	
@@ -41,6 +44,9 @@ class NavbarCart {
 		if (window.pageYOffset <= this.initialPageOffset) {
 			this.navbar.classList.remove('sticky-top');
 			this.navbar.style.position = 'relative';
+			this.navbar.style.margin = '0 auto 2em auto';
+			this.navbar.style.maxWidth = '1100px';
+			this.navbar.style.borderRadius = '10px';
 			document.body.style.paddingTop = '0';
 		}
 	}	

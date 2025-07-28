@@ -52,32 +52,38 @@
                 </form>
             </div>
         </div>
+
+        {# MODAL -- TERMOS DE USO #}
+        {% embed "website/util/modal.html.twig" with {'id': 'termsModal', 'title': 'Termos de Uso'} %}
+            {% block content %}
+                <h3>1. Aceitação dos Termos</h3>
+                <p>Ao utilizar nossos serviços, você concorda com estes termos de uso.</p>
+                
+                <h3>2. Uso do Serviço</h3>
+                <p>Você se compromete a usar o serviço de forma responsável e em conformidade com a lei.</p>
+                
+                <h3>3. Privacidade</h3>
+                <p>Respeitamos sua privacidade e protegemos seus dados pessoais conforme nossa Política de Privacidade.</p>
+                
+                <h3>4. Responsabilidades</h3>
+                <p>Você é responsável por manter a confidencialidade de sua conta e senha.</p>
+                
+                <h3>5. Modificações</h3>
+                <p>Reservamos o direito de modificar estes termos a qualquer momento.</p>
+            {% endblock %}
+            {% block footer %}
+                <button class="btn-secondary js--modal-close-footer">Fechar</button>
+            {% endblock %}
+        {% endembed %}
+
+        {% embed "website/util/modal.html.twig" with {'id': 'privacyModal', 'title': 'Política de Privacidade'} %}
+            {% block content %}
+                <h3>Privacidade</h3>
+                <p>Ao utilizar nossos serviços, você concorda com estes termos de uso.</p>
+            {% endblock %}
+            {% block footer %}
+                <button class="btn-secondary js--modal-close-footer">Fechar</button>
+            {% endblock %}
+        {% endembed %}
     <main>
-
-    {# MODAL -- TERMOS DE USO #}
-    {% embed "website/util/modal.html.twig" with {'id': 'termsModal', 'title': 'Termos de Uso'} %}
-        {% block content %}
-            <h3>1. Aceitação dos Termos</h3>
-            <p>Ao utilizar nossos serviços, você concorda com estes termos de uso.</p>
-            
-            <h3>2. Uso do Serviço</h3>
-            <p>Você se compromete a usar o serviço de forma responsável e em conformidade com a lei.</p>
-            
-            <h3>3. Privacidade</h3>
-            <p>Respeitamos sua privacidade e protegemos seus dados pessoais conforme nossa Política de Privacidade.</p>
-            
-            <h3>4. Responsabilidades</h3>
-            <p>Você é responsável por manter a confidencialidade de sua conta e senha.</p>
-            
-            <h3>5. Modificações</h3>
-            <p>Reservamos o direito de modificar estes termos a qualquer momento.</p>
-        {% endblock %}
-    {% endembed %}
-
-    {% embed "website/util/modal.html.twig" with {'id': 'privacyModal', 'title': 'Política de Privacidade'} %}
-        {% block content %}
-            <h3>Privacidade</h3>
-            <p>Ao utilizar nossos serviços, você concorda com estes termos de uso.</p>
-        {% endblock %}
-    {% endembed %}
 {% endblock %}

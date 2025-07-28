@@ -1,0 +1,155 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Modal overlay
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+// Estados ativos
+.modal-overlay.active ~ .container-product {
+    transform: translateX(-20px);
+}
+
+// Modal do carrinho
+.cart-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 450px;
+    height: 100vh;
+    background: $white;
+    box-shadow: -4px 0 20px $shadow-color-strong;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+
+    &.active {
+        transform: translateX(0);
+    }
+
+    @include max(md) {
+        width: 100%;
+    }
+
+    .modal-header {
+        @include flex-between;
+        padding: 1.5rem;
+        border-bottom: 2px solid $gray-medium-diff;
+        background: linear-gradient(45deg, $light-blue, $light-purple-clean);
+      
+        h2 {
+            color: $dark-blue;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+      
+        .close-button {
+            @include button-style;
+            @include flex-center;
+            width: 40px;
+            height: 40px;
+            background: $white;
+            color: $dark-purple-clean;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px $shadow-color;
+        }
+    }
+
+    .modal-content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem;
+        
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        &::-webkit-scrollbar-track {
+            background: $gray-light-diff;
+            border-radius: 3px;
+        }
+        
+        &::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, $primary-blue, $primary-purple-clean);
+            border-radius: 3px;
+        }
+    }
+
+    .modal-footer {
+        padding: 1.5rem;
+        border-top: 2px solid $gray-medium-diff;
+        background: $gray-light-diff;
+
+        .cart-summary {
+            margin-bottom: 1.5rem;
+        
+            .summary-row {
+                @include flex-between;
+                margin-bottom: 0.5rem;
+                font-size: 1rem;
+
+                &.weight {
+                    margin-bottom: 1em;
+                }
+            
+                &.total {
+                    font-size: 1.25rem;
+                    font-weight: 700;
+                    color: $dark-purple-clean;
+                    padding-top: 0.5rem;
+                    border-top: 2px solid $gray-medium-diff;
+                }
+
+                // Weight Bar
+                .weight-bar {
+                    width: 100%;
+                    height: 10px;
+                    background: #eee;
+                    border-radius: 5px;
+                    overflow: hidden;
+
+                    .weight-progress {
+                        height: 100%;
+                        background: linear-gradient(90deg, $success 0%, $warning 70%, $danger 100%);
+                        transition: width 0.3s ease;
+                        border-radius: 5px;
+                    }
+                }
+            }
+        }
+
+        .checkout-button {
+            @include button-style;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, $dark-blue, $dark-purple-clean);
+            color: $white;
+            font-size: 1.125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          
+            &:hover {
+                background: linear-gradient(45deg, $dark-purple-clean, $dark-blue);
+            }
+        }
+    }
+}
