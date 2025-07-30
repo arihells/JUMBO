@@ -16,7 +16,7 @@ import './pages/login/RecoverPassword.js';
 import './pages/product/TabNavigation.js';
 import './pages/product/NavbarCart.js';
 import './pages/product/TabCategory.js';
-import './pages/product/CartModal.js';
+import './pages/cart/MainCart.js';
 
 
 // TESTE

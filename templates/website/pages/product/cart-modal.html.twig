@@ -11,7 +11,9 @@
         </button>
     </div>
 
-    <div class="modal-content">
+    <div id="cart-modal-content" class="modal-content">
+        <div id="cart-items"></div>
+        <button class="btn-clear" id="clear-cart">Limpar Carrinho</button>
     </div>
 
     <div class="modal-footer">
@@ -27,7 +29,7 @@
             </div>
             <div class="summary-row total">
                 <span>Total:</span>
-                <span>R$ 0,00</span>
+                <span>R$ <span id="modal-total">0,00</span></span>
             </div>
         </div>
         <button class="checkout-button">

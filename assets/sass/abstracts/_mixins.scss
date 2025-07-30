@@ -95,3 +95,19 @@
         box-shadow: 0 4px 12px $shadow;
     }
 }
+
+@mixin button-secondary {
+    background: $gray-light;
+	color: $gray-dark;
+	border: 2px solid $gray-medium;
+	padding: 0.75rem 1.5rem;
+	border-radius: 25px;
+	cursor: pointer;
+	font-weight: 600;
+	transition: all 0.3s ease;
+
+	&:hover {
+		background: $gray-medium;
+		color: $white;
+	}
+}
