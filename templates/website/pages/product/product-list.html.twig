@@ -10,61 +10,56 @@
 
     <!-- Conteúdo das tabs -->
     <div class="tab-content-all">
-        <div class="filter-menu">
-            {#<div class="search-container">
-                <input type="text" id="searchInput" placeholder="Pesquisar produto..." class="search-input">
-                <button class="search-btn" id="searchBtn">🔍</button>
-            </div>#}
-
-            <div class="filter-controls">
-                <div class="filter-group">
-                    <label for="categoryFilter">Categoria:</label>
-                    <select id="categoryFilter" class="filter-select">
-                        <option value="">Todas as categorias</option>
-                        {% for subCategory in subCategories %}
-                            <option value="{{ subCategory.slug }}">{{ subCategory.name }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
-
-                <div class="filter-group">
-                    <label for="sortBy">Ordenar por:</label>
-                    <select id="sortBy" class="filter-select">
-                        {#<option value="">Selecione...</option>#}
-                        <option value="price-asc">Menor Preço</option>
-                        <option value="price-desc">Maior Preço</option>
-                        <option value="weight-asc">Menor Peso</option>
-                        <option value="weight-desc">Maior Peso</option>
-                        <option value="name-asc">Ordem Alfabética (A-Z)</option>
-                        <option value="name-desc">Ordem Alfabética (Z-A)</option>
-                    </select>
-                </div>
-
-                <button class="clear-filters" id="clearFilters">Limpar Filtros</button>
-            </div>
-        </div>
-
         {% for category in categories %}
-            {% set active = (category.slug == 'higiene'? ' active' : '') %}
+            {% set active = (category.slug == 'higiene' ? ' active' : '') %}
             <div class="tab-content{{ active }}" id="{{ category.slug }}">
+                
+                <div class="filter-menu">
+                    <div class="filter-controls">
+                        <div class="filter-group">
+                            <label for="categoryFilter_{{ category.slug }}">Subcategoria:</label>
+                            <select id="categoryFilter_{{ category.slug }}" class="filter-select category-filter" data-category="{{ category.slug }}">
+                                <option value="">Todas as subcategorias</option>
+                                {% for subCategory in subCategories %}
+                                    {% if subCategory.category == category.slug %}
+                                        <option value="{{ subCategory.slug }}">{{ subCategory.name }}</option>
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="sortBy_{{ category.slug }}">Ordenar por:</label>
+                            <select id="sortBy_{{ category.slug }}" class="filter-select sort-filter" data-category="{{ category.slug }}">
+                                <option value="price-asc">Menor Preço</option>
+                                <option value="price-desc">Maior Preço</option>
+                                <option value="weight-asc">Menor Peso</option>
+                                <option value="weight-desc">Maior Peso</option>
+                                <option value="name-asc">A-Z</option>
+                                <option value="name-desc">Z-A</option>
+                            </select>
+                        </div>
+
+                        <button class="clear-filters" data-category="{{ category.slug }}">Limpar Filtros</button>
+                    </div>
+                </div>
+
                 <div class="products-grid">
                     {% for product in products %}
                         {% if product.category == category.slug %}
-                            
-                                <div class="product-card" 
-                                    data-id="{{ product.id }}" 
-                                    data-name="{{ product.name }}" 
-                                    data-price="{{ product.price }}" 
-                                    data-weight="{{ product.weight }}"
-                                    data-sub-category="{{ product.subCategory }}"
-                                >
-                                    <div class="product-image">{{ product.image }}</div>
-                                    <h4>{{ product.name }}</h4>
-                                    <p class="product-weight">Peso: {{ product.weight }}kg</p>
-                                    <p class="product-price">R$ {{ product.priceDisplay }}</p>
-                                    <button class="add-to-cart">Adicionar</button>
-                                </div>
-                            
+                            <div class="product-card" 
+                                data-id="{{ product.id }}" 
+                                data-name="{{ product.name }}" 
+                                data-price="{{ product.price }}" 
+                                data-weight="{{ product.weight }}"
+                                data-sub-category="{{ product.subCategory }}"
+                            >
+                                <div class="product-image">{{ product.image }}</div>
+                                <h4>{{ product.name }}</h4>
+                                <p class="product-weight">Peso: {{ product.weight }}kg</p>
+                                <p class="product-price">R$ {{ product.priceDisplay }}</p>
+                                <button class="add-to-cart">Adicionar</button>
+                            </div>
                         {% endif %}
                     {% endfor %}
                 </div>

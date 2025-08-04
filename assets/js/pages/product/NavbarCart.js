@@ -45,7 +45,7 @@ class NavbarCart {
 			this.navbar.classList.remove('sticky-top');
 			this.navbar.style.position = 'relative';
 			this.navbar.style.margin = '0 auto 2em auto';
-			this.navbar.style.maxWidth = '1100px';
+			this.navbar.style.maxWidth = '1500px';
 			this.navbar.style.borderRadius = '10px';
 			document.body.style.paddingTop = '0';
 		}

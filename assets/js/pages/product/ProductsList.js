@@ -1,4 +1,4 @@
-class TabCategory {
+class ProductsList {
 	constructor() {
 		document.addEventListener('DOMContentLoaded', this.init.bind(this));
 	}
@@ -6,17 +6,12 @@ class TabCategory {
 	init() {
 		this.tabButtons = document.querySelectorAll('.tab-button');
 		this.tabContents = document.querySelectorAll('.tab-content');
-		this.categoryFilter = document.getElementById('categoryFilter');
-		this.sortBy = document.getElementById('sortBy');
-		this.clearFilters = document.getElementById('clearFilters');
-
 		this.currentTab = document.querySelector('.tab-button.active')?.dataset.tab || '';
 
 		if (!this.tabButtons.length || !this.tabContents.length) return;
 
 		this.bindEvents();
-		this.sortBy.value = 'price-asc';
-		this.applyFiltersAndSorting(false); // inicia mostrando tudo
+		this.applyFiltersAndSorting(false); // mostrar tudo inicialmente
 	}
 
 	bindEvents() {
@@ -31,27 +26,48 @@ class TabCategory {
 				event.currentTarget.classList.add('active');
 				document.getElementById(targetTab).classList.add('active');
 
-				this.categoryFilter.value = '';
-				this.sortBy.value = 'price-asc';
-				this.applyFiltersAndSorting(false); // reseta filtros ao trocar aba
+				const filter = this.getCategoryFilter();
+				const sort = this.getSortBy();
+
+				if (filter) filter.value = '';
+				if (sort) sort.value = 'price-asc';
+
+				this.applyFiltersAndSorting(false);
 			});
 		});
 
-		if (this.categoryFilter) {
-			this.categoryFilter.addEventListener('change', () => this.applyFiltersAndSorting());
-		}
+		// Eventos para filtros e ordenação de cada aba
+		this.tabContents.forEach(tab => {
+			const category = tab.id;
 
-		if (this.sortBy) {
-			this.sortBy.addEventListener('change', () => this.applyFiltersAndSorting());
-		}
+			const filterSelect = tab.querySelector(`.category-filter[data-category="${category}"]`);
+			const sortSelect = tab.querySelector(`.sort-filter[data-category="${category}"]`);
+			const clearBtn = tab.querySelector(`.clear-filters[data-category="${category}"]`);
 
-		if (this.clearFilters) {
-			this.clearFilters.addEventListener('click', () => {
-				this.categoryFilter.value = '';
-				this.sortBy.value = 'price-asc';
-				this.applyFiltersAndSorting(false);
-			});
-		}
+			if (filterSelect) {
+				filterSelect.addEventListener('change', () => this.applyFiltersAndSorting());
+			}
+
+			if (sortSelect) {
+				sortSelect.addEventListener('change', () => this.applyFiltersAndSorting());
+			}
+
+			if (clearBtn) {
+				clearBtn.addEventListener('click', () => {
+					if (filterSelect) filterSelect.value = '';
+					if (sortSelect) sortSelect.value = 'price-asc';
+					this.applyFiltersAndSorting(false);
+				});
+			}
+		});
+	}
+
+	getCategoryFilter() {
+		return document.querySelector(`#${this.currentTab} .category-filter[data-category="${this.currentTab}"]`);
+	}
+
+	getSortBy() {
+		return document.querySelector(`#${this.currentTab} .sort-filter[data-category="${this.currentTab}"]`);
 	}
 
 	applyFiltersAndSorting(clear = false) {
@@ -65,26 +81,26 @@ class TabCategory {
 
 		const allCards = Array.from(grid.querySelectorAll('.product-card'));
 
-		// Filtragem
+		// Obter os filtros da aba atual
+		const filter = this.getCategoryFilter();
+		const sortBy = this.getSortBy();
+
+		// Filtragem por subcategoria
 		let filteredCards = allCards;
-		if (!clear && this.categoryFilter?.value) {
-			const selected = this.categoryFilter.value;
+		if (!clear && filter?.value) {
+			const selected = filter.value;
 			filteredCards = allCards.filter(card => card.dataset.subCategory === selected);
 		}
 
-		// Oculta todos
-		allCards.forEach(card => (card.style.display = 'none'));
+		// Ocultar todos
+		allCards.forEach(card => card.style.display = 'none');
 
-		// Mostra apenas os filtrados
-		filteredCards.forEach(card => (card.style.display = ''));
-
-		console.log(this.sortBy.value);
+		// Mostrar apenas os filtrados
+		filteredCards.forEach(card => card.style.display = '');
 
 		// Ordenação
-		if (!clear && this.sortBy.value) {
-			const sortOption = this.sortBy.value;
-
-			console.log(sortOption);
+		if (!clear && sortBy?.value) {
+			const sortOption = sortBy.value;
 
 			filteredCards.sort((a, b) => {
 				const getValue = (card, key) =>
@@ -97,14 +113,14 @@ class TabCategory {
 					case 'weight-desc': return getValue(b, 'weight') - getValue(a, 'weight');
 					case 'name-asc': return getValue(a, 'name') > getValue(b, 'name') ? 1 : -1;
 					case 'name-desc': return getValue(a, 'name') < getValue(b, 'name') ? 1 : -1;
-					default: return getValue(b, 'price') - getValue(a, 'price');
+					default: return 0;
 				}
 			});
 
-			// Reordena no DOM
+			// Reordenar no DOM
 			filteredCards.forEach(card => grid.appendChild(card));
 		}
 	}
 }
 
-export default new TabCategory();
+export default new ProductsList();

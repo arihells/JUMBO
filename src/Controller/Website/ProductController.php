@@ -175,22 +175,22 @@ class ProductController extends AbstractWebsiteController
         $this->data['categories'] = $categories;
 
         $subCategories = [
-            [ 'name' => 'Sabonetes', 'slug' => 'sabonetes' ],
-            [ 'name' => 'Shampoos', 'slug' => 'shampoos' ],
-            [ 'name' => 'Pasta de Dente', 'slug' => 'pasta-de-dente' ],
-            [ 'name' => 'Desodorantes', 'slug' => 'desodorantes' ],
-            [ 'name' => 'Biscoitos', 'slug' => 'biscoitos' ],
-            [ 'name' => 'Chocolates', 'slug' => 'chocolates' ],
-            [ 'name' => 'Café Solúvel', 'slug' => 'cafe-soluvel' ],
-            [ 'name' => 'Açúcar', 'slug' => 'acucar' ],
-            [ 'name' => 'Camisetac', 'slug' => 'camisetac' ],
-            [ 'name' => 'Cuecas', 'slug' => 'cuecas' ],
-            [ 'name' => 'Meias', 'slug' => 'meias' ],
-            [ 'name' => 'Bermudas', 'slug' => 'bermudas' ],
-            [ 'name' => 'Cadernos', 'slug' => 'cadernos' ],
-            [ 'name' => 'Canetas', 'slug' => 'canetas' ],
-            [ 'name' => 'Toalhas', 'slug' => 'toalhas' ],
-            [ 'name' => 'Chinelos', 'slug' => 'chinelos' ]
+            [ 'name' => 'Sabonetes', 'slug' => 'sabonetes', 'category' => 'higiene' ],
+            [ 'name' => 'Shampoos', 'slug' => 'shampoos', 'category' => 'higiene' ],
+            [ 'name' => 'Pasta de Dente', 'slug' => 'pasta-de-dente', 'category' => 'higiene' ],
+            [ 'name' => 'Desodorantes', 'slug' => 'desodorantes', 'category' => 'higiene' ],
+            [ 'name' => 'Biscoitos', 'slug' => 'biscoitos', 'category' => 'alimentacao' ],
+            [ 'name' => 'Chocolates', 'slug' => 'chocolates', 'category' => 'alimentacao' ],
+            [ 'name' => 'Café Solúvel', 'slug' => 'cafe-soluvel', 'category' => 'alimentacao' ],
+            [ 'name' => 'Açúcar', 'slug' => 'acucar', 'category' => 'alimentacao' ],
+            [ 'name' => 'Camisetas', 'slug' => 'camisetas', 'category' => 'roupas' ],
+            [ 'name' => 'Cuecas', 'slug' => 'cuecas', 'category' => 'roupas' ],
+            [ 'name' => 'Meias', 'slug' => 'meias', 'category' => 'roupas' ],
+            [ 'name' => 'Bermudas', 'slug' => 'bermudas', 'category' => 'roupas' ],
+            [ 'name' => 'Cadernos', 'slug' => 'cadernos', 'category' => 'diversos' ],
+            [ 'name' => 'Canetas', 'slug' => 'canetas', 'category' => 'diversos' ],
+            [ 'name' => 'Toalhas', 'slug' => 'toalhas', 'category' => 'diversos' ],
+            [ 'name' => 'Chinelos', 'slug' => 'chinelos', 'category' => 'diversos' ]
         ];        
 
         $this->data['subCategories'] = $subCategories;
@@ -281,7 +281,7 @@ class ProductController extends AbstractWebsiteController
                 'image' => '👕',
                 'name' => 'Camiseta',
                 'category' => 'roupas',
-                'subCategory' => 'camisetac',
+                'subCategory' => 'camisetas',
                 'price' => '15.9',
                 'priceDisplay' => '15,9',
                 'weight' => '0.3'
