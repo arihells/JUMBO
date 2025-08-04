@@ -165,6 +165,201 @@ class ProductController extends AbstractWebsiteController
         $this->data['city'] = $city;
         $this->data['phone'] = $phone;
 
+        $categories = [
+            ['category' => 'Higiene', 'slug' => 'higiene'],
+            ['category' => 'Alimentação', 'slug' => 'alimentacao'],
+            ['category' => 'Roupas', 'slug' => 'roupas'],
+            ['category' => 'Diversos', 'slug' => 'diversos']
+        ];
+
+        $this->data['categories'] = $categories;
+
+        $subCategories = [
+            [ 'name' => 'Sabonetes', 'slug' => 'sabonetes' ],
+            [ 'name' => 'Shampoos', 'slug' => 'shampoos' ],
+            [ 'name' => 'Pasta de Dente', 'slug' => 'pasta-de-dente' ],
+            [ 'name' => 'Desodorantes', 'slug' => 'desodorantes' ],
+            [ 'name' => 'Biscoitos', 'slug' => 'biscoitos' ],
+            [ 'name' => 'Chocolates', 'slug' => 'chocolates' ],
+            [ 'name' => 'Café Solúvel', 'slug' => 'cafe-soluvel' ],
+            [ 'name' => 'Açúcar', 'slug' => 'acucar' ],
+            [ 'name' => 'Camisetac', 'slug' => 'camisetac' ],
+            [ 'name' => 'Cuecas', 'slug' => 'cuecas' ],
+            [ 'name' => 'Meias', 'slug' => 'meias' ],
+            [ 'name' => 'Bermudas', 'slug' => 'bermudas' ],
+            [ 'name' => 'Cadernos', 'slug' => 'cadernos' ],
+            [ 'name' => 'Canetas', 'slug' => 'canetas' ],
+            [ 'name' => 'Toalhas', 'slug' => 'toalhas' ],
+            [ 'name' => 'Chinelos', 'slug' => 'chinelos' ]
+        ];        
+
+        $this->data['subCategories'] = $subCategories;
+
+        $products = [
+            [
+                'id' => '1',
+                'image' => '🧼',
+                'name' => 'Sabonete',
+                'category' => 'higiene',
+                'subCategory' => 'sabonetes',
+                'price' => '3.5',
+                'priceDisplay' => '3,5',
+                'weight' => '0.1'
+            ],
+            [
+                'id' => '2',
+                'image' => '🧴',
+                'name' => 'Shampoo',
+                'category' => 'higiene',
+                'subCategory' => 'shampoos',
+                'price' => '8.9',
+                'priceDisplay' => '8,9',
+                'weight' => '0.3'
+            ],
+            [
+                'id' => '3',
+                'image' => '🪥',
+                'name' => 'Pasta de Dente',
+                'category' => 'higiene',
+                'subCategory' => 'pasta-de-dente',
+                'price' => '4.2',
+                'priceDisplay' => '4,2',
+                'weight' => '0.15'
+            ],
+            [
+                'id' => '4',
+                'image' => '🧴',
+                'name' => 'Desodorante',
+                'category' => 'higiene',
+                'subCategory' => 'desodorantes',
+                'price' => '6.8',
+                'priceDisplay' => '6,8',
+                'weight' => '0.2'
+            ],
+            [
+                'id' => '5',
+                'image' => '🍪',
+                'name' => 'Biscoito',
+                'category' => 'alimentacao',
+                'subCategory' => 'biscoitos',
+                'price' => '2.5',
+                'priceDisplay' => '2,5',
+                'weight' => '0.2'
+            ],
+            [
+                'id' => '6',
+                'image' => '🍫',
+                'name' => 'Chocolate',
+                'category' => 'alimentacao',
+                'subCategory' => 'chocolates',
+                'price' => '4.9',
+                'priceDisplay' => '4,9',
+                'weight' => '0.1'
+            ],
+            [
+                'id' => '7',
+                'image' => '☕',
+                'name' => 'Café Solúvel',
+                'category' => 'alimentacao',
+                'subCategory' => 'cafe-soluvel',
+                'price' => '7.8',
+                'priceDisplay' => '7,8',
+                'weight' => '0.15'
+            ],
+            [
+                'id' => '8',
+                'image' => '🍚',
+                'name' => 'Açúcar',
+                'category' => 'alimentacao',
+                'subCategory' => 'acucar',
+                'price' => '3.2',
+                'priceDisplay' => '3,2',
+                'weight' => '0.5'
+            ],
+            [
+                'id' => '9',
+                'image' => '👕',
+                'name' => 'Camiseta',
+                'category' => 'roupas',
+                'subCategory' => 'camisetac',
+                'price' => '15.9',
+                'priceDisplay' => '15,9',
+                'weight' => '0.3'
+            ],
+            [
+                'id' => '10',
+                'image' => '🩲',
+                'name' => 'Cueca',
+                'category' => 'roupas',
+                'subCategory' => 'cuecas',
+                'price' => '8.5',
+                'priceDisplay' => '8,5',
+                'weight' => '0.1'
+            ],
+            [
+                'id' => '11',
+                'image' => '🧦',
+                'name' => 'Meia',
+                'category' => 'roupas',
+                'subCategory' => 'meias',
+                'price' => '5.2',
+                'priceDisplay' => '5,2',
+                'weight' => '0.05'
+            ],
+            [
+                'id' => '12',
+                'image' => '🩳',
+                'name' => 'Bermuda',
+                'category' => 'roupas',
+                'subCategory' => 'bermudas',
+                'price' => '22.9',
+                'priceDisplay' => '22,9',
+                'weight' => '0.4'
+            ],
+            [
+                'id' => '13',
+                'image' => '📓',
+                'name' => 'Caderno',
+                'category' => 'diversos',
+                'subCategory' => 'cadernos',
+                'price' => '6.5',
+                'priceDisplay' => '6,5',
+                'weight' => '0.2'
+            ],
+            [
+                'id' => '14',
+                'image' => '🖊️',
+                'name' => 'Caneta',
+                'category' => 'diversos',
+                'subCategory' => 'canetas',
+                'price' => '1.8',
+                'priceDisplay' => '1,8',
+                'weight' => '0.02'
+            ],
+            [
+                'id' => '15',
+                'image' => '🛁',
+                'name' => 'Toalha',
+                'category' => 'diversos',
+                'subCategory' => 'toalhas',
+                'price' => '12.9',
+                'priceDisplay' => '12,9',
+                'weight' => '0.5'
+            ],
+            [
+                'id' => '16',
+                'image' => '🩴',
+                'name' => 'Chinelo',
+                'category' => 'diversos',
+                'subCategory' => 'chinelos',
+                'price' => '9.9',
+                'priceDisplay' => '9,9',
+                'weight' => '0.3'
+            ],
+        ];        
+        
+        $this->data['products'] = $products;
+
         return $this->renderJUMBO('pages/product/product.html.twig');
     }
 }

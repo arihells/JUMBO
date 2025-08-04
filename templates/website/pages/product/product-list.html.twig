@@ -1,143 +1,74 @@
 <div class="tabs-product-list">
     <div class="tab-buttons">
-        <button class="tab-button active" data-tab="higiene">Higiene</button>
-        <button class="tab-button" data-tab="alimentacao">Alimentação</button>
-        <button class="tab-button" data-tab="roupas">Roupas</button>
-        <button class="tab-button" data-tab="diversos">Diversos</button>
+        {% for category in categories %}
+            {% set active = (category.slug == 'higiene'? ' active' : '') %}
+            <button class="tab-button{{ active }}" data-tab="{{ category.slug }}">
+                {{ category.category }}
+            </button>
+        {% endfor %}
     </div>
 
     <!-- Conteúdo das tabs -->
     <div class="tab-content-all">
-        <div class="tab-content active" id="higiene">
-            <div class="products-grid">
-                <div class="product-card" data-id="1" data-name="Sabonete" data-price="3.50" data-weight="0.1">
-                    <div class="product-image">🧼</div>
-                    <h4>Sabonete</h4>
-                    <p class="product-weight">Peso: 0.1kg</p>
-                    <p class="product-price">R$ 3,50</p>
-                    <button class="add-to-cart">Adicionar</button>
+        <div class="filter-menu">
+            {#<div class="search-container">
+                <input type="text" id="searchInput" placeholder="Pesquisar produto..." class="search-input">
+                <button class="search-btn" id="searchBtn">🔍</button>
+            </div>#}
+
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="categoryFilter">Categoria:</label>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">Todas as categorias</option>
+                        {% for subCategory in subCategories %}
+                            <option value="{{ subCategory.slug }}">{{ subCategory.name }}</option>
+                        {% endfor %}
+                    </select>
                 </div>
-                <div class="product-card" data-id="2" data-name="Shampoo" data-price="8.90" data-weight="0.3">
-                    <div class="product-image">🧴</div>
-                    <h4>Shampoo</h4>
-                    <p class="product-weight">Peso: 0.3kg</p>
-                    <p class="product-price">R$ 8,90</p>
-                    <button class="add-to-cart">Adicionar</button>
+
+                <div class="filter-group">
+                    <label for="sortBy">Ordenar por:</label>
+                    <select id="sortBy" class="filter-select">
+                        {#<option value="">Selecione...</option>#}
+                        <option value="price-asc">Menor Preço</option>
+                        <option value="price-desc">Maior Preço</option>
+                        <option value="weight-asc">Menor Peso</option>
+                        <option value="weight-desc">Maior Peso</option>
+                        <option value="name-asc">Ordem Alfabética (A-Z)</option>
+                        <option value="name-desc">Ordem Alfabética (Z-A)</option>
+                    </select>
                 </div>
-                <div class="product-card" data-id="3" data-name="Pasta de Dente" data-price="4.20" data-weight="0.15">
-                    <div class="product-image">🦷</div>
-                    <h4>Pasta de Dente</h4>
-                    <p class="product-weight">Peso: 0.15kg</p>
-                    <p class="product-price">R$ 4,20</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
-                <div class="product-card" data-id="4" data-name="Desodorante" data-price="6.80" data-weight="0.2">
-                    <div class="product-image">💨</div>
-                    <h4>Desodorante</h4>
-                    <p class="product-weight">Peso: 0.2kg</p>
-                    <p class="product-price">R$ 6,80</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
+
+                <button class="clear-filters" id="clearFilters">Limpar Filtros</button>
             </div>
         </div>
 
-        <div class="tab-content" id="alimentacao">
-            <div class="products-grid">
-                <div class="product-card" data-id="5" data-name="Biscoito" data-price="2.50" data-weight="0.2">
-                    <div class="product-image">🍪</div>
-                    <h4>Biscoito</h4>
-                    <p class="product-weight">Peso: 0.2kg</p>
-                    <p class="product-price">R$ 2,50</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
-                <div class="product-card" data-id="6" data-name="Chocolate" data-price="4.90" data-weight="0.1">
-                    <div class="product-image">🍫</div>
-                    <h4>Chocolate</h4>
-                    <p class="product-weight">Peso: 0.1kg</p>
-                    <p class="product-price">R$ 4,90</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
-                <div class="product-card" data-id="7" data-name="Café Solúvel" data-price="7.80" data-weight="0.15">
-                    <div class="product-image">☕</div>
-                    <h4>Café Solúvel</h4>
-                    <p class="product-weight">Peso: 0.15kg</p>
-                    <p class="product-price">R$ 7,80</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
-                <div class="product-card" data-id="8" data-name="Açúcar" data-price="3.20" data-weight="0.5">
-                    <div class="product-image">🍯</div>
-                    <h4>Açúcar</h4>
-                    <p class="product-weight">Peso: 0.5kg</p>
-                    <p class="product-price">R$ 3,20</p>
-                    <button class="add-to-cart">Adicionar</button>
+        {% for category in categories %}
+            {% set active = (category.slug == 'higiene'? ' active' : '') %}
+            <div class="tab-content{{ active }}" id="{{ category.slug }}">
+                <div class="products-grid">
+                    {% for product in products %}
+                        {% if product.category == category.slug %}
+                            
+                                <div class="product-card" 
+                                    data-id="{{ product.id }}" 
+                                    data-name="{{ product.name }}" 
+                                    data-price="{{ product.price }}" 
+                                    data-weight="{{ product.weight }}"
+                                    data-sub-category="{{ product.subCategory }}"
+                                >
+                                    <div class="product-image">{{ product.image }}</div>
+                                    <h4>{{ product.name }}</h4>
+                                    <p class="product-weight">Peso: {{ product.weight }}kg</p>
+                                    <p class="product-price">R$ {{ product.priceDisplay }}</p>
+                                    <button class="add-to-cart">Adicionar</button>
+                                </div>
+                            
+                        {% endif %}
+                    {% endfor %}
                 </div>
             </div>
-        </div>
-
-        <div class="tab-content" id="roupas">
-            <div class="products-grid">
-                <div class="product-card" data-id="9" data-name="Camiseta" data-price="15.90" data-weight="0.3">
-                    <div class="product-image">👕</div>
-                    <h4>Camiseta</h4>
-                    <p class="product-weight">Peso: 0.3kg</p>
-                    <p class="product-price">R$ 15,90</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
-                <div class="product-card" data-id="10" data-name="Cueca" data-price="8.50" data-weight="0.1">
-                    <div class="product-image">🩲</div>
-                    <h4>Cueca</h4>
-                    <p class="product-weight">Peso: 0.1kg</p>
-                    <p class="product-price">R$ 8,50</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
-                <div class="product-card" data-id="11" data-name="Meia" data-price="5.20" data-weight="0.05">
-                    <div class="product-image">🧦</div>
-                    <h4>Meia</h4>
-                    <p class="product-weight">Peso: 0.05kg</p>
-                    <p class="product-price">R$ 5,20</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
-                <div class="product-card" data-id="12" data-name="Bermuda" data-price="22.90" data-weight="0.4">
-                    <div class="product-image">🩳</div>
-                    <h4>Bermuda</h4>
-                    <p class="product-weight">Peso: 0.4kg</p>
-                    <p class="product-price">R$ 22,90</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="tab-content" id="diversos">
-            <div class="products-grid">
-                <div class="product-card" data-id="13" data-name="Caderno" data-price="6.50" data-weight="0.2">
-                    <div class="product-image">📓</div>
-                    <h4>Caderno</h4>
-                    <p class="product-weight">Peso: 0.2kg</p>
-                    <p class="product-price">R$ 6,50</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
-                <div class="product-card" data-id="14" data-name="Caneta" data-price="1.80" data-weight="0.02">
-                    <div class="product-image">🖊️</div>
-                    <h4>Caneta</h4>
-                    <p class="product-weight">Peso: 0.02kg</p>
-                    <p class="product-price">R$ 1,80</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
-                <div class="product-card" data-id="15" data-name="Toalha" data-price="12.90" data-weight="0.5">
-                    <div class="product-image">🏖️</div>
-                    <h4>Toalha</h4>
-                    <p class="product-weight">Peso: 0.5kg</p>
-                    <p class="product-price">R$ 12,90</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
-                <div class="product-card" data-id="16" data-name="Chinelo" data-price="9.90" data-weight="0.3">
-                    <div class="product-image">🩴</div>
-                    <h4>Chinelo</h4>
-                    <p class="product-weight">Peso: 0.3kg</p>
-                    <p class="product-price">R$ 9,90</p>
-                    <button class="add-to-cart">Adicionar</button>
-                </div>
-            </div>
-        </div>
+        {% endfor %}
     </div>
 </div>
