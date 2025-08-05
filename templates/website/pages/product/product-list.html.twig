@@ -1,3 +1,5 @@
+{% from 'utils.html.twig' import ico %}
+
 <div class="tabs-product-list">
     <div class="tab-buttons">
         {% for category in categories %}
@@ -15,29 +17,45 @@
             <div class="tab-content{{ active }}" id="{{ category.slug }}">
                 
                 <div class="filter-menu">
+                    <div class="search-container">
+                        <input id="search-input-{{ category.slug }}"
+                            type="text"
+                            class="search-input"
+                            placeholder="Pesquisar produto..."
+                            data-category="{{ category.slug }}">
+                    </div>
+
                     <div class="filter-controls">
                         <div class="filter-group">
-                            <label for="categoryFilter_{{ category.slug }}">Subcategoria:</label>
-                            <select id="categoryFilter_{{ category.slug }}" class="filter-select category-filter" data-category="{{ category.slug }}">
-                                <option value="">Todas as subcategorias</option>
-                                {% for subCategory in subCategories %}
-                                    {% if subCategory.category == category.slug %}
-                                        <option value="{{ subCategory.slug }}">{{ subCategory.name }}</option>
-                                    {% endif %}
-                                {% endfor %}
-                            </select>
+                            <label>Categoria:</label>
+                            <div class="custom-select category-filter" data-category="{{ category.slug }}">
+                                <div class="selected">Todas as categorias</div>
+                                <div class="select-arrow"> {{ ico('arrow-down') }}</div>
+                                <div class="options">
+                                    <div data-value="">Todas as categorias</div>
+                                    {% for subCategory in subCategories %}
+                                        {% if subCategory.category == category.slug %}
+                                            <div data-value="{{ subCategory.slug }}">{{ subCategory.name }}</div>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
                         </div>
 
                         <div class="filter-group">
-                            <label for="sortBy_{{ category.slug }}">Ordenar por:</label>
-                            <select id="sortBy_{{ category.slug }}" class="filter-select sort-filter" data-category="{{ category.slug }}">
-                                <option value="price-asc">Menor Preço</option>
-                                <option value="price-desc">Maior Preço</option>
-                                <option value="weight-asc">Menor Peso</option>
-                                <option value="weight-desc">Maior Peso</option>
-                                <option value="name-asc">A-Z</option>
-                                <option value="name-desc">Z-A</option>
-                            </select>
+                            <label>Ordenar por:</label>
+                            <div class="custom-select sort-filter" data-category="{{ category.slug }}">
+                                <div class="selected">Menor Preço</div>
+                                <div class="select-arrow"> {{ ico('arrow-down') }}</div>
+                                <div class="options">
+                                    <div data-value="price-asc">Menor Preço</div>
+                                    <div data-value="price-desc">Maior Preço</div>
+                                    <div data-value="weight-asc">Menor Peso</div>
+                                    <div data-value="weight-desc">Maior Peso</div>
+                                    <div data-value="name-asc">A-Z</div>
+                                    <div data-value="name-desc">Z-A</div>
+                                </div>
+                            </div>
                         </div>
 
                         <button class="clear-filters" data-category="{{ category.slug }}">Limpar Filtros</button>

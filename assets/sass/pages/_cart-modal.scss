@@ -46,7 +46,7 @@
     }
 
     @include max(md) {
-        width: 100%;
+        width: min(400px, 80vw);
     }
 
     .modal-header {

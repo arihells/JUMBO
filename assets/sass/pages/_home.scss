@@ -202,18 +202,15 @@ main {
                         &::-webkit-scrollbar {
                             width: 6px;
                         }
-                    
+                        
                         &::-webkit-scrollbar-track {
-                            background: #f1f5f9;
-                        }
-                    
-                        &::-webkit-scrollbar-thumb {
-                            background: #cbd5e1;
+                            background: $gray-light-diff;
                             border-radius: 3px;
-                    
-                            &:hover {
-                                background: #94a3b8;
-                            }
+                        }
+                        
+                        &::-webkit-scrollbar-thumb {
+                            background: linear-gradient(45deg, $primary-blue, $primary-purple-clean);
+                            border-radius: 3px;
                         }
                     }
                 

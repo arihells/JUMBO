@@ -13,5 +13,5 @@ export function showAlert(message, type = 'info') {
     setTimeout(() => {
         alert.style.animation = 'slideOutRight 0.3s ease';
         setTimeout(() => alert.remove(), 300);
-    }, 4000);
+    }, 1000);
 }
