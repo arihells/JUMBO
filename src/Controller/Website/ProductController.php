@@ -198,7 +198,7 @@ class ProductController extends AbstractWebsiteController
         $products = [
             [
                 'id' => '1',
-                'image' => '🧼',
+                'image' => 'sabonetes.png',
                 'name' => 'Sabonete',
                 'category' => 'higiene',
                 'subCategory' => 'sabonetes',
@@ -208,7 +208,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '2',
-                'image' => '🧴',
+                'image' => 'shampoos.png',
                 'name' => 'Shampoo',
                 'category' => 'higiene',
                 'subCategory' => 'shampoos',
@@ -218,7 +218,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '3',
-                'image' => '🪥',
+                'image' => 'pasta-de-dente.png',
                 'name' => 'Pasta de Dente',
                 'category' => 'higiene',
                 'subCategory' => 'pasta-de-dente',
@@ -228,7 +228,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '4',
-                'image' => '🧴',
+                'image' => 'desodorantes.png',
                 'name' => 'Desodorante',
                 'category' => 'higiene',
                 'subCategory' => 'desodorantes',
@@ -238,7 +238,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '5',
-                'image' => '🍪',
+                'image' => 'biscoitos.png',
                 'name' => 'Biscoito',
                 'category' => 'alimentacao',
                 'subCategory' => 'biscoitos',
@@ -248,7 +248,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '6',
-                'image' => '🍫',
+                'image' => 'chocolates.png',
                 'name' => 'Chocolate',
                 'category' => 'alimentacao',
                 'subCategory' => 'chocolates',
@@ -258,7 +258,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '7',
-                'image' => '☕',
+                'image' => 'cafe-soluvel.png',
                 'name' => 'Café Solúvel',
                 'category' => 'alimentacao',
                 'subCategory' => 'cafe-soluvel',
@@ -268,7 +268,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '8',
-                'image' => '🍚',
+                'image' => 'acucar.png',
                 'name' => 'Açúcar',
                 'category' => 'alimentacao',
                 'subCategory' => 'acucar',
@@ -278,7 +278,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '9',
-                'image' => '👕',
+                'image' => 'camisetas.png',
                 'name' => 'Camiseta',
                 'category' => 'roupas',
                 'subCategory' => 'camisetas',
@@ -288,7 +288,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '10',
-                'image' => '🩲',
+                'image' => 'cuecas.png',
                 'name' => 'Cueca',
                 'category' => 'roupas',
                 'subCategory' => 'cuecas',
@@ -298,7 +298,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '11',
-                'image' => '🧦',
+                'image' => 'meias.png',
                 'name' => 'Meia',
                 'category' => 'roupas',
                 'subCategory' => 'meias',
@@ -308,7 +308,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '12',
-                'image' => '🩳',
+                'image' => 'bermudas.png',
                 'name' => 'Bermuda',
                 'category' => 'roupas',
                 'subCategory' => 'bermudas',
@@ -318,7 +318,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '13',
-                'image' => '📓',
+                'image' => 'cadernos.png',
                 'name' => 'Caderno',
                 'category' => 'diversos',
                 'subCategory' => 'cadernos',
@@ -328,7 +328,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '14',
-                'image' => '🖊️',
+                'image' => 'canetas.png',
                 'name' => 'Caneta',
                 'category' => 'diversos',
                 'subCategory' => 'canetas',
@@ -338,7 +338,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '15',
-                'image' => '🛁',
+                'image' => 'toalhas.png',
                 'name' => 'Toalha',
                 'category' => 'diversos',
                 'subCategory' => 'toalhas',
@@ -348,7 +348,7 @@ class ProductController extends AbstractWebsiteController
             ],
             [
                 'id' => '16',
-                'image' => '🩴',
+                'image' => 'chinelos.png',
                 'name' => 'Chinelo',
                 'category' => 'diversos',
                 'subCategory' => 'chinelos',
@@ -356,7 +356,7 @@ class ProductController extends AbstractWebsiteController
                 'priceDisplay' => '9,9',
                 'weight' => '0.3'
             ],
-        ];        
+        ];            
         
         $this->data['products'] = $products;
 

@@ -22,17 +22,34 @@ main {
 
 .container,
 .container-home,
-.container-product {
+.container-product,
+.container-support {
     margin: 0 auto;
 }
 
 .container,
-.container-home {
+.container-home,
+.container-support {
     max-width: 1200px;
     padding: 0 20px;
 }
 
 .container,
-.container-product {
+.container-product,
+.container-support {
     min-height: calc(100vh - 72px);
+}
+
+.container-support {
+    .header-title {
+        padding: 50px 0;
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.3);
+            text-align: center;
+            color: $dark-blue;
+        }
+    }
 }

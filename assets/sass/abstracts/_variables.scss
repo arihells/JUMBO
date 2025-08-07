@@ -1,9 +1,9 @@
 /* CORES -- PURPLE */
 $primary-purple: #394b91;
-$primary-purple-clean: #c8a8e9;
+$primary-purple-clean: #c8a8e9; //$primary-purple
 $secondary-purple: #8b96e4;
 $light-purple: #b0b2e8;
-$light-purple-clean: #f3e5f5;
+$light-purple-clean: #f3e5f5; //$light-purple
 $dark-purple-hard: #8a4fae;
 $dark-purple: #1a2b61;
 $dark-purple-clean: #9c88ff;
@@ -16,13 +16,13 @@ $gradient-primary: linear-gradient(135deg, $primary-purple, $secondary-purple);
 $gradient-hover: linear-gradient(135deg, $accent-purple, $primary-purple);
 
 /* CORES -- BLUE */
-$primary-blue: #a8d8ea;
+$primary-blue: #a8d8ea; 
 $secondary-blue: #b8e6f0;
-$accent-blue: #7fb3d3;
+$accent-blue: #7fb3d3; //$secondary-blue
 $dark-blue: #5a9fd4;
-$light-blue: #e1f5fe;
-$text-dark-blue: #2c3e50;
-$text-muted-blue: #6c757d;
+$light-blue: #e1f5fe; //$light-blue
+$text-dark-blue: #2c3e50; //$text-dark
+$text-muted-blue: #5a6c7d; //$text-medium
 $border-color: #e0e6ed;
 
 /* CORES -- UTIL */
@@ -40,6 +40,8 @@ $shadow-color-strong: rgba(0, 0, 0, 0.3);
 $success: #28a745;
 $warning: #ffc107;
 $danger: #dc3545;
+$warning-bg: #fff3cd;
+$warning-border: #ffeaa7;
 
 /* CORES -- BACKGROUND */
 $background-color-one: #667eea;

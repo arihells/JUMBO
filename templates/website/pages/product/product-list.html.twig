@@ -30,7 +30,7 @@
                             <label>Categoria:</label>
                             <div class="custom-select category-filter" data-category="{{ category.slug }}">
                                 <div class="selected">Todas as categorias</div>
-                                <div class="select-arrow"> {{ ico('arrow-down') }}</div>
+                                <div class="select-arrow">{{ ico('arrow-down') }}</div>
                                 <div class="options">
                                     <div data-value="">Todas as categorias</div>
                                     {% for subCategory in subCategories %}
@@ -72,7 +72,9 @@
                                 data-weight="{{ product.weight }}"
                                 data-sub-category="{{ product.subCategory }}"
                             >
-                                <div class="product-image">{{ product.image }}</div>
+                                <div class="product-image">
+                                    <img src="{{ asset('build/images/products/' ~ product.image) }}" alt="{{ product.name }}">
+                                </div>
                                 <h4>{{ product.name }}</h4>
                                 <p class="product-weight">Peso: {{ product.weight }}kg</p>
                                 <p class="product-price">R$ {{ product.priceDisplay }}</p>

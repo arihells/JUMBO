@@ -16,11 +16,14 @@ class TabNavigation {
     
         if (!tabButtons.length || !tabPanels.length) return;
     
-        const isMobile = () => window.innerWidth <= 768;
-    
         // Fecha todos
         const closeAll = () => {
-            tabButtons.forEach(btn => btn.classList.remove('active'));
+            tabButtons.forEach(btn => {
+                btn.classList.remove('active')
+
+                const arrow = btn.querySelector('.select-arrow');
+                arrow.classList.remove('rotated');
+            });
             tabPanels.forEach(panel => {
                 panel.classList.remove('active');
                 panel.style.maxHeight = '0';
@@ -44,23 +47,25 @@ class TabNavigation {
                 if (!panel) return;
     
                 const isActive = panel.classList.contains('active');
+
+                const arrow = button.querySelector('.select-arrow');
     
-                if (isMobile()) {
-                    // Accordion behavior
-                    closeAll();
-                    if (!isActive) {
-                        button.classList.add('active');
-                        panel.classList.add('active');
-                        panel.style.maxHeight = 'max-content';
-                    }
-                } else {
-                    // Tabs behavior
-                    tabButtons.forEach(btn => btn.classList.remove('active'));
-                    tabPanels.forEach(p => {
-                        p.classList.remove('active');
-                        p.style.maxHeight = '0';
-                    });
+                // Tabs behavior
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    arrow.classList.remove('rotated');
+                });
+                
+                tabPanels.forEach(p => {
+                    p.classList.remove('active');
+                    p.style.maxHeight = '0';
+                });
+
+                // Accordion behavior
+                closeAll();
+                if (!isActive) {
                     button.classList.add('active');
+                    arrow.classList.add('rotated');
                     panel.classList.add('active');
                     panel.style.maxHeight = 'max-content';
                 }

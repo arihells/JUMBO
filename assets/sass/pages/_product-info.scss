@@ -31,25 +31,26 @@ main {
                     align-items: center;
                     gap: 0.5rem;
                     justify-content: center;
+                    margin: 5px 0;
 
-                    @include max(sm) {
-                        justify-content: flex-start;
-                    }
+                    span {
+                        text-align: center;
 
-                    svg {
-                        width: 20px;
-                        height: 20px;
-
-                        @include max(xs) {
-                            display: none;
+                        svg {
+                            width: 20px;
+                            height: 20px;
+                            margin: 2px 0 0 -24px;
+                            position: absolute;
                         }
                     }
                 }
 
                 .phone {
-                    svg {
-                        margin-top: 4px;
-                    }
+                    span {
+                        svg {
+                            margin: 4px 0 0 -24px;
+                        }
+                    } 
                 }
             }
         }
@@ -83,6 +84,9 @@ main {
                     cursor: pointer;
                     transition: all 0.3s ease;
                     position: relative;
+                    line-height: inherit;
+                    display: flex;
+                    justify-content: center;
 
                     @include max(md) {
                         width: 100%;
@@ -92,12 +96,20 @@ main {
                     &:hover {
                         background: rgba($primary-blue, 0.1);
                         color: $dark-blue;
+
+                        .select-arrow {
+                            color: $dark-blue;
+                        }
                     }
                     
                     &.active {
                         color: $white;
                         background: linear-gradient(135deg, $primary-blue 0%, $primary-purple-clean 100%);
                         border-radius: 15px 15px 0 0;
+
+                        .select-arrow {
+                            color: $white;
+                        }
 
                         @include max(md) {
                             border-radius: 0;
@@ -111,6 +123,22 @@ main {
                             right: 0;
                             height: 3px;
                             @include gradient-bg($primary-blue, $primary-purple);
+                        }
+                    }
+
+                    .select-arrow {
+                        color: $gray-medium;
+                        @include transition(all, 0.2s, ease-in-out);
+                        transform: rotate(0deg);
+                        margin-left: 15px;
+    
+                        @include max(md) {
+                            position: relative;
+                            left: 0;
+                        }
+                
+                        &.rotated {
+                            transform: rotate(180deg);
                         }
                     }
                 }
@@ -192,14 +220,26 @@ main {
                                     background: $white;
                                     
                                     &.active {
-                                        max-height: 500px;
+                                        max-height: 855px;
                                     }
                                     
-                                    p, ul, ol {
+                                    h2, h3, h4, p, ul, ol {
                                         padding: 1.25rem;
                                         margin: 0;
                                         color: $gray-medium;
                                         line-height: 1.8;
+                                    }
+
+                                    p {
+                                        padding: .5em 1.25rem;
+                                    }
+
+                                    h2 {
+                                        padding: 1.25rem;
+                                    }
+
+                                    h3, h4 {
+                                        padding: 1.25rem 1.25rem 0 1.25rem;
                                     }
                                     
                                     ul, ol {
@@ -209,47 +249,56 @@ main {
                                             margin-bottom: 0.5rem;
                                         }
                                     }
+
+                                    // Advantages Grid
+                                    .advantages-section {
+
+                                        padding: 20px;
+
+                                        .advantages-grid {
+                                            display: grid;
+                                            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                                            gap: 1.5rem;
+
+                                            @include max(md) {
+                                                grid-template-columns: 1fr;
+                                            }
+
+                                            .advantage-card {
+                                                @include card-style;
+                                                text-align: center;
+                                                
+                                                .advantage-icon {
+                                                    font-size: 2.5rem;
+                                                    margin-bottom: 1rem;
+                                                }
+                                                
+                                                h3 {
+                                                    color: $dark-purple;
+                                                    margin-bottom: 0.75rem;
+                                                    font-size: 1.2rem;
+                                                }
+                                                
+                                                p {
+                                                    color: $gray-medium;
+                                                    font-size: 0.95rem;
+                                                    line-height: 1.6;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                .advantages {
+                                    background: transparent;
+
+                                    &.active {
+                                        max-height: 2300px;
+                                    }
                                 }
                             }
                         }
                     }
-
-                    // Advantages Grid
-                    .advantages-section {
-
-                        .advantages-grid {
-                            display: grid;
-                            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-                            gap: 1.5rem;
-
-                            @include max(md) {
-                                grid-template-columns: 1fr;
-                            }
-
-                            .advantage-card {
-                                @include card-style;
-                                text-align: center;
-                                
-                                .advantage-icon {
-                                    font-size: 2.5rem;
-                                    margin-bottom: 1rem;
-                                }
-                                
-                                h3 {
-                                    color: $dark-purple;
-                                    margin-bottom: 0.75rem;
-                                    font-size: 1.2rem;
-                                }
-                                
-                                p {
-                                    color: $gray-medium;
-                                    font-size: 0.95rem;
-                                    line-height: 1.6;
-                                }
-                            }
-                        }
-                    }
-                    
                 }
             }
         }

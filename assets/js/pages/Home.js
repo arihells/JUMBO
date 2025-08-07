@@ -8,7 +8,7 @@ class Home {
 	constructor() {
 
         $(document).ready(() => {
-            new observeAnimation();
+            new observeAnimation('.cta-button-final, .step, .service-card, .about-image, .about-text');
             new backgroundEffect();
             
             const selectElement = document.getElementById('penitenciariaSelect');

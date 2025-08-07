@@ -1,0 +1,26 @@
+@use "../abstracts/variables" as *;
+
+// Warning box
+.warning-box {
+    background: $warning-bg;
+    border: 2px solid $warning-border;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    .warning-icon {
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    p {
+        color: #856404;
+        margin: 0;
+        
+        strong {
+            font-weight: 600;
+        }
+    }
+}

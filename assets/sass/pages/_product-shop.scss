@@ -238,7 +238,6 @@ main {
                                 position: relative;
                                 user-select: none;
                                 border: 1px solid #ccc;
-                                padding: 8px 14px;
                                 border-radius: 4px;
                                 background-color: #fff;
                                 cursor: pointer;
@@ -255,6 +254,7 @@ main {
                                     font-weight: 600;
                                     color: $dark-purple-hard;
                                     font-size: 1rem;
+                                    padding: 8px 14px;
                                 }
 
                                 .select-arrow {
@@ -263,6 +263,7 @@ main {
                                     color: $dark-purple-hard;
                                     @include transition(all, 0.2s, ease-in-out);
                                     transform: rotate(0deg);
+                                    top: 8px;
 
                                     @include max(md) {
                                         position: relative;
@@ -372,8 +373,15 @@ main {
                         }
     
                         .product-image {
-                            font-size: 3rem;
+                            //font-size: 3rem;
                             margin-bottom: 1rem;
+                            img {
+                                max-width: 100%;
+                                height: auto;
+                                object-fit: contain;
+                                display: block;
+                                margin: 0 auto;
+                            }
                         }
     
                         h4 {
