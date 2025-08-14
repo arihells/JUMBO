@@ -1,3 +1,5 @@
+import SetupAccordion from '../../util/SetupAccordion.js';
+
 class TabNavigation {
 	constructor() {
 		document.addEventListener('DOMContentLoaded', this.init.bind(this));
@@ -5,7 +7,7 @@ class TabNavigation {
 
 	init() {
 		this.setupTabs();
-		this.setupAccordion();
+        new SetupAccordion('.accordion-product');
 		this.setupCardAnimations();
 		this.setupRippleEffect();
 	}
@@ -77,32 +79,6 @@ class TabNavigation {
             closeAll();
         });
     }    
-
-	setupAccordion() {
-		const accordionHeaders = document.querySelectorAll('.accordion-header');
-		if (!accordionHeaders.length) return;
-
-		accordionHeaders.forEach(header => {
-			header.addEventListener('click', () => {
-				const accordionItem = header.parentElement;
-				const accordionContent = accordionItem?.querySelector('.accordion-content');
-				if (!accordionContent) return;
-
-				const isActive = header.classList.contains('active');
-
-				accordionHeaders.forEach(h => {
-					h.classList.remove('active');
-					const content = h.parentElement?.querySelector('.accordion-content');
-					if (content) content.classList.remove('active');
-				});
-
-				if (!isActive) {
-					header.classList.add('active');
-					accordionContent.classList.add('active');
-				}
-			});
-		});
-	}
 
 	setupCardAnimations() {
         const cards = document.querySelectorAll('.advantage-card');
