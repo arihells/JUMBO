@@ -13,9 +13,10 @@ main {
         max-width: 450px;
         margin: 12em auto 8em auto;
 
-        @include max(xs) {
+        @include max(md) {
             padding: 30px 20px;
-            margin: 10px;
+            margin: 9em auto 8em auto;
+            max-width: 100%;
         }
 
         .auth-header {
@@ -23,7 +24,7 @@ main {
             margin-bottom: 30px;
             
             h1 {
-                color: $gray-dark;
+                color: $accent-blue;
                 font-size: 28px;
                 font-weight: 700;
                 margin-bottom: 8px;
@@ -37,20 +38,12 @@ main {
 
         .auth-form {
             .form-group {
-                margin-bottom: 20px;
-                
-                label {
-                    display: block;
-                    color: $gray-dark;
-                    font-weight: 600;
-                    margin-bottom: 8px;
-                    font-size: 14px;
-                }
+                margin-bottom: 1.5rem;
                 
                 input {
                     width: 100%;
                     padding: 15px;
-                    border: 2px solid #e9ecef;
+                    border: 2px solid #E0E0E0;
                     border-radius: 12px;
                     font-size: 16px;
                     transition: all 0.3s ease;

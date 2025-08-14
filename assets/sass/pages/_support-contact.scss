@@ -1,0 +1,227 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Pagina contato
+main {
+    .contact {
+        display: flex;
+        justify-content: center;
+        padding-top: 50px;
+        padding-bottom: 100px;
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: $white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 1000px;
+            animation: fadeInUp 0.6s ease-out;
+            
+    
+            @include max(md) {
+                display: block;
+                padding: 30px 20px;
+            }
+    
+            // Contact Info Section
+            .contact-info {
+                @include max(md) {
+                    text-align: center;
+                }
+                
+                .main-title {
+                    font-size: 2rem;
+                    font-weight: 600;
+                    color: $accent-blue;
+                    margin-bottom: 2rem;
+                    text-align: center;
+    
+                    @include max(md) {
+                        font-size: 1.5rem;
+                    }
+                }
+    
+                .info-section {
+                    margin-bottom: 2.5rem;
+    
+                    .description, .schedule {
+                        font-size: 1rem;
+                        color: $gray-medium;
+                        margin-bottom: 1rem;
+                        line-height: 1.7;
+                    }
+                }
+    
+                .contact-details {
+                    .contact-item {
+                        display: flex;
+                        align-items: center;
+                        gap: 1rem;
+                        margin-bottom: 1rem;
+
+                        @include max(md) {
+                            justify-content: center;
+                        }
+    
+                        .email, .whatsapp {
+                            font-size: 1.1rem;
+                            font-weight: 500;
+                            color: $dark-purple-clean;
+                            text-decoration: none;
+                            @include transition;
+    
+                            &:hover {
+                                color: $accent-blue;
+                            }
+                        }
+                    }
+    
+                    .contact-icon {
+                        font-size: 1.2rem;
+                        color: $accent-blue;
+                        width: 20px;
+                        text-align: center;
+                        padding-top: 6px;
+                    }
+                }
+            }
+    
+            // Form Section
+            .contact-form-container {
+                @include max(md) {
+                    padding: 1.5em 0;
+                }
+                .contact-form {
+                    .form-group {
+                        position: relative;
+                        margin-bottom: 1.5rem;
+    
+                        input, select, textarea {
+                            width: 100%;
+                            padding: 1rem;
+                            border: 2px solid #E0E0E0;
+                            border-radius: 8px;
+                            font-size: 1rem;
+                            color: $gray-dark;
+                            background: $white;
+                            @include transition;
+    
+                            &:focus {
+                                outline: none;
+                                border-color: $dark-purple-clean;
+                                box-shadow: 0 0 0 3px rgba(139, 126, 200, 0.1);
+                            }
+    
+                            &::placeholder {
+                                color: #999;
+                            }
+    
+                            &:invalid {
+                                border-color: $danger;
+                            }
+                        }
+    
+                        select {
+                            appearance: none;
+                            cursor: pointer;
+                            padding-right: 3rem;
+    
+                            &:focus + .select-arrow {
+                                color: $dark-purple-clean;
+                            }
+                        }
+    
+                        .select-arrow {
+                            position: absolute;
+                            right: 1rem;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            color: #999;
+                            pointer-events: none;
+                            @include transition;
+                        }
+    
+                        textarea {
+                            resize: vertical;
+                            min-height: 120px;
+                            font-family: inherit;
+                        }
+                    }
+    
+                    .submit-btn {
+                        width: 100%;
+                        padding: 1rem 2rem;
+                        background: linear-gradient(135deg, $accent-blue 0%, $dark-purple-clean 100%);
+                        color: $white;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 1.1rem;
+                        font-weight: 600;
+                        cursor: pointer;
+                        @include transition;
+                        text-transform: uppercase;
+                        letter-spacing: 0.5px;
+    
+                        &:hover {
+                            transform: translateY(-2px);
+                            box-shadow: 0 10px 20px rgba(92, 124, 250, 0.3);
+                        }
+    
+                        &:active {
+                            transform: translateY(0);
+                        }
+    
+                        &:disabled {
+                            opacity: 0.6;
+                            cursor: not-allowed;
+                            transform: none;
+                        }
+                    }
+                }
+            }
+    
+            // Form validation styles
+            .form-group {
+                &.error {
+                    input, select, textarea {
+                        border-color: $danger;
+                        background-color: #fff5f5;
+                    }
+                }
+    
+                &.success {
+                    input, select, textarea {
+                        border-color: $success;
+                        background-color: #f8fff9;
+                    }
+                }
+            }
+    
+            // Loading state
+            .loading {
+                .submit-btn {
+                    position: relative;
+                    color: transparent;
+    
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        width: 20px;
+                        height: 20px;
+                        border: 2px solid transparent;
+                        border-top: 2px solid $white;
+                        border-radius: 50%;
+                        animation: spin 1s linear infinite;
+                    }
+                }
+            }
+        }
+    }
+}

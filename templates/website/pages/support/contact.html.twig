@@ -1,12 +1,102 @@
 {% extends 'base.html.twig' %}
 
+{% from 'utils.html.twig' import ico %}
+
 {% block title %}Contato{% endblock %}
 
 {% block body %}
     <main>
         <div class="container-support">
-            <div class="header-title">
-                <h1>Contato</h1>
+            <div class="contact">
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h1 class="main-title">Entre em Contato com a Jumbo CDP</h1>
+                        
+                        <div class="info-section">
+                            <p class="description">
+                                Em caso de dúvidas, entre em contato com nossa equipe de 
+                                atendimento que iremos te atender da melhor maneira.
+                            </p>
+                            
+                            <p class="schedule">
+                                Nosso horário de atendimento é das 8h às 17h, de segunda a 
+                                sexta.
+                            </p>
+                        </div>
+
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <i class="contact-icon">{{ ico('envelope-email') }}</i>
+                                <span class="email">sac@jumbocdp.com.br</span>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <i class="contact-icon">{{ ico('whatsapp') }}</i>
+                                <span class="whatsapp">11 97378-3623</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-container">
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-group">
+                                <input 
+                                    type="text" 
+                                    id="fullName" 
+                                    name="fullName" 
+                                    placeholder="Nome completo*" 
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <select id="contactReason" name="contactReason" required>
+                                    <option value="">Motivo do contato*</option>
+                                    <option value="duvida">Dúvida</option>
+                                    <option value="suporte">Suporte Técnico</option>
+                                    <option value="comercial">Comercial</option>
+                                    <option value="reclamacao">Reclamação</option>
+                                    <option value="sugestao">Sugestão</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-arrow"></i>
+                            </div>
+
+                            <div class="form-group">
+                                <input 
+                                    type="text" 
+                                    id="subject" 
+                                    name="subject" 
+                                    placeholder="Assunto*" 
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    placeholder="E-mail*" 
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <textarea 
+                                    id="message" 
+                                    name="message" 
+                                    placeholder="Digite aqui sua mensagem*" 
+                                    rows="5" 
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <button type="submit" class="submit-btn">
+                                ENVIAR MENSAGEM
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
