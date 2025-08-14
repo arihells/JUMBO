@@ -1,0 +1,109 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+        font-weight: 600;
+        color: $gray-dark;
+        font-size: 14px;
+    }
+    
+    .custom-select,
+    .custom-select-contact {
+        position: relative;
+        user-select: none;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background-color: #fff;
+        cursor: pointer;
+        width: 200px;
+        display: flex;
+        justify-content: space-between;
+
+        @include max(sm) {
+            width: 100%;
+        }
+    
+        .selected {
+            width: 100%;
+            font-weight: 600;
+            color: $dark-purple-hard;
+            font-size: 1rem;
+            padding: 8px 14px;
+        }
+
+        .select-arrow {
+            position: absolute;
+            left: 168px;
+            color: $dark-purple-hard;
+            @include transition(all, 0.2s, ease-in-out);
+            transform: rotate(0deg);
+            top: 8px;
+
+            @include max(md) {
+                position: relative;
+                left: 0;
+            }
+    
+            &.rotated {
+                transform: rotate(180deg);
+            }
+        }
+    
+        .options {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            display: none;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            z-index: 10;
+            max-height: 200px;
+            overflow-y: auto;
+
+            &::-webkit-scrollbar {
+                width: 6px;
+            }
+            
+            &::-webkit-scrollbar-track {
+                background: $gray-light-diff;
+                border-radius: 3px;
+            }
+            
+            &::-webkit-scrollbar-thumb {
+                background: linear-gradient(45deg, $primary-blue, $primary-purple-clean);
+                border-radius: 3px;
+            }
+    
+            div {
+                padding: 8px 14px;
+                cursor: pointer;
+                font-weight: 600;
+                color: $text-muted;
+                font-size: 1rem;
+                @include transition-smooth;
+        
+                &:hover {
+                    color: $dark-purple-hard;
+                    background: linear-gradient(90deg, $light-purple-clean 0%, $light-blue 100%);
+                }
+            }
+        }
+    
+        &.open {
+            .options {
+                display: block;
+            }
+        }
+    }
+
+    .custom-select-contact {
+        width: 100%;
+        margin-bottom: 1.5rem;
+    }
+}
