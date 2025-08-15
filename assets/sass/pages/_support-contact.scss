@@ -75,6 +75,7 @@ main {
                             @include transition;
     
                             &:hover {
+                                cursor: pointer;
                                 color: $accent-blue;
                             }
                         }

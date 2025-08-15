@@ -1,4 +1,4 @@
-export function showAlert(message, type = 'info') {
+export function showAlert(message, type = 'info', time = 1000) {
     // Remove alertas existentes
     const existingAlerts = document.querySelectorAll('.alert');
     existingAlerts.forEach(alert => alert.remove());
@@ -13,5 +13,5 @@ export function showAlert(message, type = 'info') {
     setTimeout(() => {
         alert.style.animation = 'slideOutRight 0.3s ease';
         setTimeout(() => alert.remove(), 300);
-    }, 1000);
+    }, time);
 }

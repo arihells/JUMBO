@@ -1,6 +1,5 @@
-import OnLoadAnimation from '../util/OnLoadAnimation.js';
-import SetupAccordion from '../util/SetupAccordion.js';
-import CustomSelect from '../util/CustomSelect.js';
+import OnLoadAnimation from '../../util/OnLoadAnimation.js';
+import SetupAccordion from '../../util/SetupAccordion.js';
 
 class Support {
 	constructor() {
@@ -10,7 +9,6 @@ class Support {
 	init() {
 		new OnLoadAnimation('.header-info-support, .main-section-support');
 		new SetupAccordion('.accordion-faq');
-		new CustomSelect('.contact-form');
 		this.addHoverEffects();
 	}
 

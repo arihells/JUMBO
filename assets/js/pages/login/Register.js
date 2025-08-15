@@ -1,3 +1,5 @@
+import { phoneMask, isValidEmail } from '../../util/ValidForm.js';
+
 class Register {
 	constructor() {
 		document.addEventListener('DOMContentLoaded', this.init.bind(this));
@@ -5,23 +7,11 @@ class Register {
 
 	init() {
 		this.signupForm = document.getElementById('signupForm');
-		const phoneInput = document.getElementById('phone');
 
-		if (!this.signupForm || !phoneInput) return;
+		if (!this.signupForm) return;
 
 		// Máscara para telefone
-		phoneInput.addEventListener('input', function (e) {
-			let value = e.target.value.replace(/\D/g, '');
-
-			if (value.length <= 11) {
-				value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
-				if (value.length < 14) {
-					value = value.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
-				}
-			}
-
-			e.target.value = value;
-		});
+		phoneMask();
 
 		this.signupForm.addEventListener('submit', function (e) {
 			e.preventDefault();
@@ -46,7 +36,7 @@ class Register {
 			if (!email) {
 				this.showError('emailError', 'E-mail é obrigatório');
 				isValid = false;
-			} else if (!this.isValidEmail(email)) {
+			} else if (!isValidEmail(email)) {
 				this.showError('emailError', 'E-mail inválido');
 				isValid = false;
 			}
@@ -78,7 +68,7 @@ class Register {
 
 		setTimeout(() => {
 			alert(`Conta criada com sucesso!\nNome: ${name}\nE-mail: ${email}\nTelefone: ${phone}`);
-			window.location.href = 'login.html';
+			window.location.href = 'login';
 		}, 2000);
 	}
 
@@ -94,11 +84,6 @@ class Register {
 			element.textContent = '';
 			element.style.display = 'none';
 		});
-	}
-
-	isValidEmail(email) {
-		const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-		return emailRegex.test(email);
 	}
 
 	isValidPhone(phone) {
