@@ -1,5 +1,7 @@
 const SetupAccordion = (tag) => {
     const accordion = document.querySelector(tag);
+    if (!accordion) return;
+
     const accordionHeaders = accordion.querySelectorAll('.accordion-header');
     if (!accordionHeaders.length) return;
 

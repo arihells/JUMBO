@@ -1,3 +1,5 @@
+import CustomSelect from '../../util/CustomSelect.js';
+
 class ProductsList {
 	constructor() {
 		document.addEventListener('DOMContentLoaded', this.init.bind(this));
@@ -13,59 +15,8 @@ class ProductsList {
 
 		this.bindEvents();
 		this.bindSearchEvents();
-		this.initCustomSelects();
+		new CustomSelect('.filter-controls');
 		this.applyFiltersAndSorting(false);
-	}
-
-	initCustomSelects() {
-		const closeAllSelects = (except = null) => {
-			document.querySelectorAll('.custom-select').forEach(select => {
-				const arrow = select.querySelector('.select-arrow');
-
-				if (select !== except){
-					select.classList.remove('open');
-					arrow.classList.remove('rotated');
-				} 
-			});
-		};
-
-		document.querySelectorAll('.custom-select').forEach(select => {
-			const selected = select.querySelector('.selected');
-			const options = select.querySelector('.options');
-			const arrow = select.querySelector('.select-arrow');
-
-			selected.addEventListener('click', (e) => {
-				e.stopPropagation();
-				const isOpen = select.classList.contains('open');
-				closeAllSelects();
-				if (!isOpen){
-					select.classList.add('open');
-					arrow.classList.add('rotated');
-				}
-			});
-
-			options.querySelectorAll('div').forEach(option => {
-				option.addEventListener('click', () => {
-					const value = option.getAttribute('data-value');
-					const text = option.textContent;
-
-					selected.textContent = text;
-					select.dataset.value = value;
-					select.classList.remove('open');
-
-					const event = new CustomEvent('custom-select', {
-						detail: {
-							category: select.dataset.category,
-							value: value,
-							type: select.classList.contains('category-filter') ? 'category' : 'sort'
-						}
-					});
-					document.dispatchEvent(event);
-				});
-			});
-		});
-
-		document.addEventListener('click', () => closeAllSelects());
 	}
 
 	bindEvents() {
@@ -73,34 +24,37 @@ class ProductsList {
 			button.addEventListener('click', (event) => {
 				const targetTab = event.currentTarget.getAttribute('data-tab');
 				this.currentTab = targetTab;
-
+			
 				this.tabButtons.forEach(btn => btn.classList.remove('active'));
 				this.tabContents.forEach(content => content.classList.remove('active'));
-
+			
 				event.currentTarget.classList.add('active');
 				document.getElementById(targetTab).classList.add('active');
-
+			
 				// Resetar filtros
 				const filter = this.getCategoryFilter();
 				const sort = this.getSortBy();
 				const searchInput = document.querySelector(`.search-input[data-category="${this.currentTab}"]`);
-
+			
 				if (filter) {
 					filter.querySelector('.selected').textContent = 'Todas as categorias';
 					filter.dataset.value = '';
 				}
-
+			
 				if (sort) {
 					sort.querySelector('.selected').textContent = 'Menor Preço';
 					sort.dataset.value = 'price-asc';
 				}
-
+			
 				if (searchInput) {
 					searchInput.value = '';
 				}
-
+			
+				// Reinstanciar selects da aba ativa
+				new CustomSelect(`#${targetTab} .filter-controls`);
+			
 				this.applyFiltersAndSorting(false);
-			});
+			});			
 		});
 
 		document.addEventListener('custom-select', (e) => {

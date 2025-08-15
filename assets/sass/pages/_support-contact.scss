@@ -124,31 +124,39 @@ main {
                                 border-color: $danger;
                             }
                         }
-    
-                        select {
-                            appearance: none;
-                            cursor: pointer;
-                            padding-right: 3rem;
-    
-                            &:focus + .select-arrow {
-                                color: $dark-purple-clean;
-                            }
-                        }
-    
-                        .select-arrow {
-                            position: absolute;
-                            right: 1rem;
-                            top: 50%;
-                            transform: translateY(-50%);
-                            color: #999;
-                            pointer-events: none;
-                            @include transition;
-                        }
-    
+
                         textarea {
                             resize: vertical;
                             min-height: 120px;
                             font-family: inherit;
+                        }
+                    }
+
+                    .filter-group {
+                        .custom-select {
+                            width: 100%;
+                            margin-bottom: 1.5rem;
+                            border: 2px solid $danger;
+                    
+                            .selected {
+                                font-weight: normal;
+                                padding: .8rem;
+                                border-radius: 8px;
+                                color: $gray-dark;
+                                font-family: sans-serif;
+                    
+                                &:invalid {
+                                    border-color: $danger;
+                                }
+                            }
+                    
+                            .select-arrow {
+                                position: relative;
+                                color: $gray-dark;
+                                align-self: center;
+                                left: -14px;
+                                top: 0;
+                            }
                         }
                     }
     

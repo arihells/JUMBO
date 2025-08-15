@@ -12,8 +12,7 @@
         font-size: 14px;
     }
     
-    .custom-select,
-    .custom-select-contact {
+    .custom-select {
         position: relative;
         user-select: none;
         border: 1px solid #ccc;
@@ -44,9 +43,11 @@
             transform: rotate(0deg);
             top: 8px;
 
-            @include max(md) {
+            @include max(sm) {
                 position: relative;
-                left: 0;
+                left: -14px;
+                align-self: center;
+                top: 0;
             }
     
             &.rotated {
@@ -100,10 +101,5 @@
                 display: block;
             }
         }
-    }
-
-    .custom-select-contact {
-        width: 100%;
-        margin-bottom: 1.5rem;
     }
 }
