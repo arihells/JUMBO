@@ -2,7 +2,7 @@ import CustomSelect from '../../util/CustomSelect.js';
 import { showAlert } from '../../util/Alert.js';
 import FormValidator from '../../util/FormValidator.js';
 import { setLoadingState } from '../../util/Loading.js';
-import { customSelectReset } from '../../util/CustomSelectReset.js';
+import { customReset } from '../../util/FormCustomReset.js';
 
 class ContactForm {
 	constructor() {
@@ -41,7 +41,7 @@ class ContactForm {
 		);
 
 		new CustomSelect('.contact-form');
-		customSelectReset(this.form);
+		customReset(this.form);
 
 		this.initContactLinks();
 	}

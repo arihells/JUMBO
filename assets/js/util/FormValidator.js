@@ -72,9 +72,9 @@ class FormValidator {
 					errorElement.style.display = 'block';
 				}
 				if (input) this.setInvalid(input);
-				if (selectedDiv) {
-					selectedDiv.classList.remove('valid');
-					selectedDiv.classList.add('invalid');
+				if (customSelect && selectedDiv) {
+					customSelect.classList.remove('valid');
+					customSelect.classList.add('invalid');
 				}
 				isValid = false;
 				break;
@@ -87,9 +87,9 @@ class FormValidator {
 				errorElement.style.display = 'none';
 			}
 			if (input) this.setValid(input);
-			if (selectedDiv) {
-				selectedDiv.classList.remove('invalid');
-				selectedDiv.classList.add('valid');
+			if (customSelect && selectedDiv) {
+				customSelect.classList.remove('invalid');
+				customSelect.classList.add('valid');
 			}
 		}
 

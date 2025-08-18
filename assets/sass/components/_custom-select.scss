@@ -33,6 +33,7 @@
             color: $dark-purple-hard;
             font-size: 1rem;
             padding: 8px 14px;
+            z-index: 1;
         }
 
         .select-arrow {
@@ -42,6 +43,7 @@
             @include transition(all, 0.2s, ease-in-out);
             transform: rotate(0deg);
             top: 8px;
+            z-index: 0;
 
             @include max(sm) {
                 position: relative;

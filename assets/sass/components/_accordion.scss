@@ -129,6 +129,8 @@
         margin: 0 auto 100px auto;
 
         .accordion-item {   
+            background: $gray-light;
+
             .accordion-header {
                 background: rgba($primary-blue, 0.1);
 

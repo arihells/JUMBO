@@ -1,6 +1,7 @@
 import FormValidator from '../../util/FormValidator.js';
 import { showAlert } from '../../util/Alert.js';
 import { setLoadingState } from '../../util/Loading.js';
+import { customReset } from '../../util/FormCustomReset.js';
 
 class Register {
 	constructor() {
@@ -33,6 +34,8 @@ class Register {
 			}, 
 			this.submitForm.bind(this)
 		);
+
+		customReset(this.form);
 	}
 
 	// Verifica email válido

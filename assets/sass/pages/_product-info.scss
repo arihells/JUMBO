@@ -78,8 +78,9 @@ main {
                     flex: 1;
                     padding: 1rem 1.5rem;
                     border: none;
-                    background: transparent;
-                    color: $gray-medium;
+                    background: linear-gradient(135deg, $primary-blue 0%, $primary-purple-clean 100%);
+                    border-radius: 15px;
+                    color: $text-light-purple;
                     font-weight: 600;
                     cursor: pointer;
                     transition: all 0.3s ease;
@@ -87,6 +88,7 @@ main {
                     line-height: inherit;
                     display: flex;
                     justify-content: center;
+                    border-color: $dark-purple-hard;
 
                     @include max(md) {
                         width: 100%;
@@ -94,7 +96,8 @@ main {
                     }
                 
                     &:hover {
-                        background: rgba($primary-blue, 0.1);
+                        //background: rgba($primary-blue, 0.1);
+                        background: linear-gradient(135deg, $primary-blue 0%, $primary-purple-clean 100%);
                         color: $dark-blue;
 
                         .select-arrow {
@@ -103,12 +106,12 @@ main {
                     }
                     
                     &.active {
-                        color: $white;
+                        color: $text-light-purple;
                         background: linear-gradient(135deg, $primary-blue 0%, $primary-purple-clean 100%);
                         border-radius: 15px 15px 0 0;
 
                         .select-arrow {
-                            color: $white;
+                            color: $text-light-purple;
                         }
 
                         @include max(md) {
@@ -127,7 +130,7 @@ main {
                     }
 
                     .select-arrow {
-                        color: $gray-medium;
+                        color: $text-light-purple;
                         @include transition(all, 0.2s, ease-in-out);
                         transform: rotate(0deg);
                         margin-left: 15px;

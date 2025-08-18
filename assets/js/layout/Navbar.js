@@ -49,6 +49,9 @@ class Navbar {
 					document.body.style.overflow = 'auto';
 				}
 			});
+			
+			// Scrolled class for glass effect
+			header.classList.add('scrolled');
 
 			// Header Scroll Effect
 			let lastScrollTop = 0;
@@ -56,13 +59,6 @@ class Navbar {
 
 			window.addEventListener('scroll', () => {
 				const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-				
-				// Add scrolled class for glass effect
-				if (scrollTop > 50) {
-					header.classList.add('scrolled');
-				} else {
-					header.classList.remove('scrolled');
-				}
 				
 				// Hide/show header on scroll (optional)
 				if (scrollTop > scrollThreshold) {
