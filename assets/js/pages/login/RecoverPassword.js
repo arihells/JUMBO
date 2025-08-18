@@ -1,71 +1,31 @@
+import FormValidator from '../../util/FormValidator.js';
+import { showAlert } from '../../util/Alert.js';
+import { setLoadingState } from '../../util/Loading.js';
+
 class RecoverPassword {
 	constructor() {
 		document.addEventListener('DOMContentLoaded', this.init.bind(this));
 	}
 
 	init() {
-		const forgotPasswordForm = document.getElementById('forgotPasswordForm');
-		const successMessage = document.getElementById('successMessage');
+		this.form = document.getElementById('forgotPasswordForm');
+		this.successMessage = document.getElementById('successMessage');
+		this.authHeader = document.getElementById('authHeader');
 
-		if (!forgotPasswordForm || !successMessage) return;
+		if (!this.form || !this.successMessage || !this.authHeader) return;
 
-		forgotPasswordForm.addEventListener('submit', (e) => {
-			e.preventDefault();
-			this.clearErrors();
+		this.submitBtn = this.form.querySelector('.submit-btn');
 
-			const email = document.getElementById('email').value.trim();
-			let isValid = true;
-
-			if (!email) {
-				this.showError('emailError', 'E-mail é obrigatório');
-				isValid = false;
-			} else if (!this.isValidEmail(email)) {
-				this.showError('emailError', 'E-mail inválido');
-				isValid = false;
-			}
-
-			if (isValid) {
-				this.simulateForgotPassword(email, forgotPasswordForm, successMessage);
-			}
-		});
-
-		this.initInputFocusEffects();
-	}
-
-	simulateForgotPassword(email, form, messageContainer) {
-		const submitBtn = form.querySelector('button[type="submit"]');
-		const originalText = submitBtn.textContent;
-
-		submitBtn.textContent = 'Enviando...';
-		submitBtn.disabled = true;
-
-		setTimeout(() => {
-			form.style.display = 'none';
-			messageContainer.style.display = 'block';
-			messageContainer.style.opacity = '0';
-			messageContainer.style.transform = 'translateY(20px)';
-
-			setTimeout(() => {
-				messageContainer.style.transition = 'all 0.5s ease';
-				messageContainer.style.opacity = '1';
-				messageContainer.style.transform = 'translateY(0)';
-			}, 100);
-		}, 1500);
-	}
-
-	showError(elementId, message) {
-		const el = document.getElementById(elementId);
-		if (el) {
-			el.textContent = message;
-			el.style.display = 'block';
-		}
-	}
-
-	clearErrors() {
-		document.querySelectorAll('.error-message').forEach(el => {
-			el.textContent = '';
-			el.style.display = 'none';
-		});
+		new FormValidator(
+			'forgotPasswordForm',
+			{
+				email: [
+					{ check: (v) => v !== '', message: 'E-mail é obrigatório' },
+					{ check: (v) => this.isValidEmail(v), message: 'E-mail inválido' }
+				]
+			},
+			this.submitForm.bind(this)
+		);
 	}
 
 	isValidEmail(email) {
@@ -73,15 +33,34 @@ class RecoverPassword {
 		return regex.test(email);
 	}
 
-	initInputFocusEffects() {
-		document.querySelectorAll('input').forEach(input => {
-			input.addEventListener('focus', () => {
-				input.parentElement.classList.add('focused');
-			});
-			input.addEventListener('blur', () => {
-				input.parentElement.classList.remove('focused');
-			});
-		});
+	async submitForm({ name, email, phone }, submitBtn) {
+		const originalText = submitBtn.textContent;
+		setLoadingState(true, this.form, submitBtn, 'Enviando...');
+		try {
+			await this.simulateApiCall();
+			
+			this.form.style.display = 'none';
+			this.authHeader.style.display = 'none';
+			this.successMessage.style.display = 'block';
+			this.successMessage.style.opacity = '0';
+			this.successMessage.style.transform = 'translateY(20px)';
+
+			setTimeout(() => {
+				this.successMessage.style.transition = 'all 0.5s ease';
+				this.successMessage.style.opacity = '1';
+				this.successMessage.style.transform = 'translateY(0)';
+			}, 100);
+
+			this.form.reset();
+		} catch (error) {
+			showAlert(`Erro ao enviar mensagem. Tente novamente.`, 'error', 4000);
+		} finally {
+			setLoadingState(false, this.form, submitBtn, originalText);
+		}
+	}
+
+	simulateApiCall() {
+		return new Promise((resolve) => setTimeout(resolve, 2000));
 	}
 }
 

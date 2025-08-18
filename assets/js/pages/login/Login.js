@@ -1,107 +1,62 @@
+import FormValidator from '../../util/FormValidator.js';
+import { showAlert } from '../../util/Alert.js';
+import { setLoadingState } from '../../util/Loading.js';
+
 class Login {
 	constructor() {
 		document.addEventListener('DOMContentLoaded', this.init.bind(this));
 	}
 
 	init() {
-		const loginForm = document.getElementById('loginForm');
+        this.form = document.getElementById('loginForm');
+		if (!this.form) return;
 
-        if (!loginForm) return;
-                
-        loginForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Limpar mensagens de erro anteriores
-            this.clearErrors();
-            
-            // Obter valores dos campos
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value.trim();
-            
-            // Validar campos
-            let isValid = true;
-            
-            if (!email) {
-                this.showError('emailError', 'E-mail é obrigatório');
-                isValid = false;
-            } else if (!this.isValidEmail(email)) {
-                this.showError('emailError', 'E-mail inválido');
-                isValid = false;
-            }
-            
-            if (!password) {
-                this.showError('passwordError', 'Senha é obrigatória');
-                isValid = false;
-            } else if (password.length < 6) {
-                this.showError('passwordError', 'Senha deve ter pelo menos 6 caracteres');
-                isValid = false;
-            }
-            
-            if (isValid) {
-                // Simular login (aqui você faria a requisição para o servidor)
-                this.simulateLogin(email, password);
-            }
+		this.submitBtn = this.form.querySelector('.submit-btn');
 
-             // Adicionar efeitos visuais aos campos
-            const inputs = document.querySelectorAll('input');
-            if (inputs) {
-                inputs.forEach(input => {
-                    input.addEventListener('focus', function() {
-                        this.parentElement.classList.add('focused');
-                    });
-                    
-                    input.addEventListener('blur', function() {
-                        this.parentElement.classList.remove('focused');
-                    });
-                });
-            }
-        }.bind(this));
+		new FormValidator(
+			'loginForm',
+			{
+				email: [
+					{ check: (v) => v !== '', message: 'E-mail é obrigatório' },
+					{ check: (v) => this.isValidEmail(v), message: 'E-mail inválido' }
+				],
+				password: [
+					{ check: (v) => v !== '', message: 'Senha é obrigatória' },
+					{ check: (v) => v.length >= 6, message: 'Senha deve ter pelo menos 6 caracteres' }
+				]
+			},
+			this.submitForm.bind(this)
+		);
 	}
 
-	simulateLogin(email, password) {
-        // Mostrar loading no botão
-        const submitBtn = loginForm.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Entrando...';
-        submitBtn.disabled = true;
-        
-        // Simular delay de requisição
-        setTimeout(() => {
-            // Aqui você faria a validação real com o servidor
-            // Por enquanto, vamos simular um login bem-sucedido
-            
-            if (email === 'admin@exemplo.com' && password === '123456') {
-                alert('Login realizado com sucesso!');
-                // Redirecionar para dashboard ou página principal
-                // window.location.href = 'dashboard.html';
-            } else {
-                this.showError('passwordError', 'E-mail ou senha incorretos');
-            }
-            
-            // Restaurar botão
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-        }, 1500);
-    }
-    
-    showError(elementId, message) {
-        const errorElement = document.getElementById(elementId);
-        errorElement.textContent = message;
-        errorElement.style.display = 'block';
-    }
-    
-    clearErrors() {
-        const errorElements = document.querySelectorAll('.error-message');
-        errorElements.forEach(element => {
-            element.textContent = '';
-            element.style.display = 'none';
-        });
-    }
-    
     isValidEmail(email) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return emailRegex.test(email);
-    }
+		const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+		return regex.test(email);
+	}
+
+    async submitForm({ email, password }, submitBtn) {
+        const originalText = submitBtn.textContent;
+		setLoadingState(true, this.form, submitBtn, 'Entrando...');
+		try {
+			await this.simulateApiCall();
+			if (email === 'admin@exemplo.com' && password === '123456') {
+				alert('Login realizado com sucesso!');
+				// window.location.href = 'dashboard.html';
+			} else {
+				const passwordError = document.getElementById('passwordError');
+				passwordError.textContent = 'E-mail ou senha incorretos';
+				passwordError.style.display = 'block';
+			}
+		} catch (error) {
+			showAlert(`Erro ao fazer login. Tente novamente.`, 'error', 4000);
+		} finally {
+		    setLoadingState(false, this.form, submitBtn, originalText);
+		}
+	}
+
+	simulateApiCall() {
+		return new Promise((resolve) => setTimeout(resolve, 2000));
+	}
 }
 
 export default new Login();

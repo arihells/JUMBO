@@ -11,7 +11,7 @@
                     <p>Conecte-se para enviar carinho em forma de kit</p>
                 </div>
                 
-                <form id="loginForm" class="auth-form">
+                <form id="loginForm" class="auth-form" novalidate>
                     <div class="form-group">
                         <input 
                             type="email" 
@@ -34,7 +34,7 @@
                         <span class="error-message" id="passwordError"></span>
                     </div>
                     
-                    <button type="submit" class="btn-primary">Entrar</button>
+                    <button type="submit" class="submit-btn">Entrar</button>
                     
                     <div class="auth-links">
                         <a href="{{ path('recoverPassword') }}" class="forgot-password">Esqueci minha senha</a>

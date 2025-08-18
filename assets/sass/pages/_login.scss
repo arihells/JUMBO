@@ -37,31 +37,7 @@ main {
         }
 
         .auth-form {
-            .form-group {
-                margin-bottom: 1.5rem;
-                
-                input {
-                    width: 100%;
-                    padding: 15px;
-                    border: 2px solid #E0E0E0;
-                    border-radius: 12px;
-                    font-size: 16px;
-                    transition: all 0.3s ease;
-                    background: $gray-light;
-                    
-                    &:focus {
-                        outline: none;
-                        border-color: $dark-blue;
-                        background: $white;
-                        box-shadow: 0 0 0 3px rgba(92, 124, 250, 0.1);
-                    }
-                    
-                    &:invalid {
-                        border-color: $danger;
-                    }
-                }
-            }
-
+            
             .terms-group {
                 margin-bottom: 25px;
 
@@ -128,27 +104,8 @@ main {
                 }
             }
 
-            .btn-primary {
-                width: 100%;
-                padding: 15px;
-                background: linear-gradient(135deg, $dark-blue 0%, $dark-purple-clean 100%);
-                color: $white;
-                border: none;
-                border-radius: 12px;
-                font-size: 16px;
-                font-weight: 600;
-                cursor: pointer;
-                transition: all 0.3s ease;
-                margin-bottom: 20px;
-                
-                &:hover {
-                    transform: translateY(-2px);
-                    box-shadow: 0 10px 20px rgba(92, 124, 250, 0.3);
-                }
-                
-                &:active {
-                    transform: translateY(0);
-                }
+            .submit-btn {
+                @include button-form;
             }
 
             .auth-links {
@@ -185,39 +142,47 @@ main {
                     }
                 }
             }
+        }
 
-            .error-message {
-                color: $danger;
-                font-size: 12px;
-                margin-top: 5px;
-                display: block;
+        .success-message {
+            text-align: center;
+            
+            .success-icon {
+                width: 60px;
+                height: 60px;
+                background: $success;
+                color: $white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 24px;
+                font-weight: bold;
+                margin: 0 auto 20px;
+            }
+            
+            h3 {
+                color: $gray-dark;
+                margin-bottom: 10px;
+            }
+            
+            p {
+                color: $gray-medium;
+                margin-bottom: 35px;
             }
 
-            .success-message {
-                text-align: center;
-                
-                .success-icon {
-                    width: 60px;
-                    height: 60px;
-                    background: $success;
-                    color: $white;
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-size: 24px;
-                    font-weight: bold;
-                    margin: 0 auto 20px;
-                }
-                
-                h3 {
-                    color: $gray-dark;
-                    margin-bottom: 10px;
-                }
-                
-                p {
-                    color: $gray-medium;
-                    margin-bottom: 20px;
+            a {
+                color: $accent-blue !important;
+                border: 2px solid $accent-blue !important;
+                padding: 0.4rem 1.2rem !important;
+                font-size: 12px !important;
+                text-transform: uppercase !important;
+                text-decoration: none;
+                @include button-secondary;
+
+                &:hover {
+                    background: $accent-blue !important;
+                    color: $white !important;
                 }
             }
         }

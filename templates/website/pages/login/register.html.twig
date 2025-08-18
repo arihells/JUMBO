@@ -11,7 +11,7 @@
                     <p>Cuidar de quem está longe começa aqui</p>
                 </div>
                 
-                <form id="signupForm" class="auth-form">
+                <form id="signupForm" class="auth-form" novalidate>
                     <div class="form-group">
                         <input 
                             type="text" 
@@ -60,7 +60,7 @@
                         <span class="error-message" id="termsError"></span>
                     </div>
                     
-                    <button type="submit" class="btn-primary">Criar conta</button>
+                    <button type="submit" class="submit-btn">Criar conta</button>
                     
                     <div class="auth-footer">
                         <p>Já tem uma conta? <a href="{{ path('login') }}">Faça login aqui</a></p>
