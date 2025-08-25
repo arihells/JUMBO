@@ -15,11 +15,29 @@ class Modal {
 	open(modal) {
 		modal.style.display = 'block';
 		document.body.style.overflow = 'hidden';
+
+		const lockBody = () => {
+            scrollY = window.scrollY;
+            document.body.style.position = "fixed";
+            document.body.style.top = `-${scrollY}px`;
+            document.body.style.width = "100%";
+        };
+
+		lockBody();
 	}
 
 	close(modal) {
 		modal.style.display = 'none';
 		document.body.style.overflow = 'auto';
+
+		const unlockBody = () => {
+            document.body.style.position = "";
+            document.body.style.top = "";
+            document.body.style.width = "";
+            window.scrollTo(0, scrollY);
+        };
+
+		unlockBody();
 	}
 
 	setupEvents() {

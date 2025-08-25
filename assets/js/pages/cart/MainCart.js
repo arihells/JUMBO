@@ -3,6 +3,7 @@ import { addToCart, removeFromCart, updateQuantity } from './Cart.js';
 import { updateCartDisplay, updateCartModal, updateAddToCartButtons } from './Ui.js';
 import { appState } from './AppState.js';
 import { showAlert } from '../../util/Alert.js';
+import AlertConfirm from '../../util/AlertConfirm.js';
 
 class MainApp {
 	constructor() {
@@ -13,6 +14,7 @@ class MainApp {
 		this.initStore();
 		this.initCheckout();
 		updateCartDisplay();
+		this.confirmAlert = new AlertConfirm();
 	}
 
 	initStore() {
@@ -50,13 +52,17 @@ class MainApp {
 
 		if (clearCartBtn) {
 			clearCartBtn.addEventListener('click', () => {
-				if (confirm('Deseja limpar o carrinho?')) {
-					appState.cart = [];
-					updateCartDisplay();
-                    updateCartModal();
-                    updateAddToCartButtons();
-					showAlert('Carrinho limpo!', 'success');
-				}
+				this.confirmAlert.show(
+					"Limpar Carrinho",
+					"Tem certeza que deseja limpar o carrinho?",
+					() => {
+						appState.cart = [];
+						updateCartDisplay();
+						updateCartModal();
+						updateAddToCartButtons();
+						showAlert("Carrinho limpo!", "success");
+					}
+				);
 			});
 		}
 	}

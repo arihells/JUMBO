@@ -1,0 +1,17 @@
+{% from 'utils.html.twig' import ico %}
+
+<!-- Alert Modal -->
+<div class="alert-overlay" id="alertOverlay">
+    <div class="alert-container">
+        <h2 class="alert-title"></h2>
+        <p class="alert-message"></p>
+        <div class="alert-buttons">
+            <button class="alert-btn alert-btn-yes">
+                {{ ico('check') }} Sim
+            </button>
+            <button class="alert-btn alert-btn-no">
+                {{ ico('x') }} Não
+            </button>
+        </div>
+    </div>
+</div>

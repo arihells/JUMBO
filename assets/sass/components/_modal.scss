@@ -21,7 +21,6 @@
         width: 90%;
         max-width: 600px;
         max-height: 80vh;
-        overflow-y: auto;
         box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
         animation: modalSlideIn 0.3s ease;
 
@@ -67,6 +66,22 @@
 
         .modal-body {
             padding: 20px 30px;
+            max-height: 53vh;
+            overflow-y: auto;
+
+            &::-webkit-scrollbar {
+                width: 6px;
+            }
+            
+            &::-webkit-scrollbar-track {
+                background: $gray-light-diff;
+                border-radius: 3px;
+            }
+            
+            &::-webkit-scrollbar-thumb {
+                background: linear-gradient(45deg, $primary-blue, $primary-purple-clean);
+                border-radius: 3px;
+            }
             
             h3 {
                 color: $gray-dark;

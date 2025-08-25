@@ -1,0 +1,96 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.alert-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .alert-container {
+        background: white;
+        border-radius: 16px;
+        max-width: 400px;
+        width: 90%;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        transform: scale(0.8) translateY(20px);
+        transition: all 0.3s ease;
+        text-align: center;
+
+        &.active {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Alert Title */
+        .alert-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #374151;
+            padding: 32px 32px 12px 32px;
+        }
+
+        /* Alert Message */
+        .alert-message {
+            font-size: 16px;
+            color: #6b7280;
+            line-height: 1.5;
+            padding: 0px 32px 32px 32px;
+        }
+
+        .alert-buttons {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+
+            .alert-btn {
+                display: flex;
+                align-items: center;
+                @include button-secondary;
+
+                svg {
+                    width: 20px;
+                    height: 20px;
+                    margin-right: 5px;
+                }
+            }
+
+            .alert-btn-yes {
+                color: $success;
+                border: 2px solid $success;
+
+                &:hover {
+                    background: $success;
+                    border-color: $success;
+                    color: $white;
+                }
+            }
+
+            .alert-btn-no {
+                color: $danger;
+                border: 2px solid $danger;
+
+                &:hover {
+                    background: $danger;
+                    border-color: $danger;
+                    color: $white;
+                }
+            }
+        }
+    }
+}
