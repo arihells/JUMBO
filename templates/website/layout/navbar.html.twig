@@ -3,6 +3,12 @@
 {% set navbarProductPage = app.request.attributes.get('_route') == 'products' ? ' navbar-product-page' %}
 
 <header class="header{{ navbarProductPage }}">
+    <div class="nav-free-shipping">
+        <div class="badge-icon">
+            {{ ico('cart') }}
+        </div>
+        <div class="badge-title">Aproveite: FRETE GRÁTIS para pedidos acima de R$99!</div>
+    </div>
     <nav class="navbar">
         <div class="nav-container">
             <!-- Logo -->

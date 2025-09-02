@@ -1,7 +1,11 @@
-
-import { appState } from './AppState.js';
+import { appState, saveCart } from './AppState.js';
 import { updateCartDisplay, updateCartModal, updateAddToCartButtons } from './Ui.js';
 import { showAlert } from '../../util/Alert.js';
+
+function dispatchCartUpdated() {
+    const event = new CustomEvent("cart:updated");
+    document.dispatchEvent(event);
+}
 
 export function addToCart(product) {
     const existing = appState.cart.find(p => p.id === product.id);
@@ -18,16 +22,20 @@ export function addToCart(product) {
         appState.cart.push({ ...product, quantity: 1 });
     }
 
+    saveCart();
     updateCartDisplay();
-    showAlert('Produto adicionado ao carrinho!', 'success');
     updateAddToCartButtons();
+    showAlert('Produto adicionado ao carrinho!', 'success');
+    dispatchCartUpdated();
 }
 
 export function removeFromCart(productId) {
     appState.cart = appState.cart.filter(item => item.id !== productId);
+    saveCart();
     updateCartDisplay();
     updateCartModal();
     updateAddToCartButtons();
+    dispatchCartUpdated();
 }
 
 export function updateQuantity(productId, change) {
@@ -49,9 +57,22 @@ export function updateQuantity(productId, change) {
     }
 
     item.quantity = newQuantity;
+    saveCart();
     updateCartDisplay();
     updateCartModal();
     updateAddToCartButtons();
+    dispatchCartUpdated();
+}
+
+export function clearCart() {
+    appState.cart = [];
+    saveCart(); // 🔥 também limpa no localStorage
+    updateCartDisplay();
+    updateCartModal();
+    updateAddToCartButtons();
+    dispatchCartUpdated();
+    localStorage.removeItem("freeShippingUnlocked");
+    showAlert("Carrinho limpo!", "success");
 }
 
 export function getCurrentWeight() {

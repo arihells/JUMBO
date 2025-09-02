@@ -1,0 +1,21 @@
+{% from 'utils.html.twig' import ico %}
+
+<div class="shipping-badge" id="shippingBadge">
+    <div class="badge-content">
+        <div class="badge-header">
+            <div class="badge-icon">
+                {{ ico('cart') }}
+            </div>
+            <div class="badge-title">FRETE GRÁTIS</div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">
+                Faltam R$ 99,00
+            </div>
+        </div>
+    </div>
+</div>

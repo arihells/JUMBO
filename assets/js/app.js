@@ -19,6 +19,7 @@ import './pages/product/ProductsList.js';
 import './pages/support/Support.js';
 import './pages/support/ContactForm.js';
 import './pages/cart/MainCart.js';
+import './pages/cart/ShippingFree.js';
 
 
 // TESTE

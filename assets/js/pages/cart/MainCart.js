@@ -1,5 +1,5 @@
 import { cartModal } from './CartModal.js';
-import { addToCart, removeFromCart, updateQuantity } from './Cart.js';
+import { addToCart, removeFromCart, updateQuantity, clearCart } from './Cart.js';
 import { updateCartDisplay, updateCartModal, updateAddToCartButtons } from './Ui.js';
 import { appState } from './AppState.js';
 import { showAlert } from '../../util/Alert.js';
@@ -56,11 +56,7 @@ class MainApp {
 					"Limpar Carrinho",
 					"Tem certeza que deseja limpar o carrinho?",
 					() => {
-						appState.cart = [];
-						updateCartDisplay();
-						updateCartModal();
-						updateAddToCartButtons();
-						showAlert("Carrinho limpo!", "success");
+						clearCart(); // 👈 chama o helper
 					}
 				);
 			});

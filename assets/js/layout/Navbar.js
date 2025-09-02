@@ -13,6 +13,7 @@ class Navbar {
 			const navLinks = document.querySelectorAll('.nav-link');
 			const navButton = document.querySelectorAll('.nav-cta');
 			const header = document.querySelector('.header');
+			const navFreeShipping = document.querySelector('.nav-free-shipping');
 
 			// Toggle Mobile Menu
 			navToggle.addEventListener('click', () => {
@@ -51,7 +52,7 @@ class Navbar {
 			});
 			
 			// Scrolled class for glass effect
-			header.classList.add('scrolled');
+			//header.classList.add('scrolled');
 
 			// Header Scroll Effect
 			let lastScrollTop = 0;
@@ -59,6 +60,13 @@ class Navbar {
 
 			window.addEventListener('scroll', () => {
 				const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+				// Add scrolled class for glass effect
+				if (scrollTop > 100) {
+					navFreeShipping.classList.add('hidden-free-shipping');
+				} else {
+					navFreeShipping.classList.remove('hidden-free-shipping');
+				}
 				
 				// Hide/show header on scroll (optional)
 				if (scrollTop > scrollThreshold) {
