@@ -52,7 +52,7 @@ class Navbar {
 			});
 			
 			// Scrolled class for glass effect
-			//header.classList.add('scrolled');
+			header.classList.add('scrolled');
 
 			// Header Scroll Effect
 			let lastScrollTop = 0;
@@ -63,9 +63,13 @@ class Navbar {
 
 				// Add scrolled class for glass effect
 				if (scrollTop > 100) {
-					navFreeShipping.classList.add('hidden-free-shipping');
+					//navFreeShipping.classList.add('hidden-free-shipping');
+					navFreeShipping.style.transform = 'translateY(-100%)';
+					header.style.transform = 'translateY(-100%)';
 				} else {
-					navFreeShipping.classList.remove('hidden-free-shipping');
+					//navFreeShipping.classList.remove('hidden-free-shipping');
+					navFreeShipping.style.transform = 'translateY(0)';
+					header.style.transform = 'translateY(0)';
 				}
 				
 				// Hide/show header on scroll (optional)
@@ -75,7 +79,15 @@ class Navbar {
 						header.style.transform = 'translateY(-100%)';
 					} else {
 						// Scrolling up - show header
-						header.style.transform = 'translateY(0)';
+						header.style.transform = 'translateY(-28%)';
+
+						if (window.innerWidth < 430) {
+							header.style.transform = 'translateY(-38%)';
+						}
+
+						if (window.innerWidth < 250) {
+							header.style.transform = 'translateY(-44%)';
+						}
 					}
 				}
 				

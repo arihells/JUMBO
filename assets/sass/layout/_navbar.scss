@@ -26,10 +26,6 @@
         align-items: center;
         @include transition();
 
-        &.hidden-free-shipping {
-            display: none;
-        }
-
         .badge-icon {
             @include flex-center;
             width: 20px;
