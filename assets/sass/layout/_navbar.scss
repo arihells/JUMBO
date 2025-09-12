@@ -181,19 +181,13 @@
                             font-size: 0.8rem;
                             @include transition(transform);
                         }
-
-                        .account-arrow {
-                            @include min(lg) {
-                                display: none;
-                            }
-                        }
                     
                         @include max(lg) {
                             width: 100%;
                             padding: 1rem 2rem;
                             border-radius: 0;
-                            ///justify-content: flex-start;
-                            justify-content: center;
+                            justify-content: flex-start;
+                            ///justify-content: center;
                             
                             &:hover {
                                 background: rgba(255, 255, 255, 0.1);
@@ -285,8 +279,8 @@
                 }
 
                 .account-dropdown {
-                    display: none;
-                    ///display: block;
+                    ///display: none;
+                    display: block;
                     padding-left: 20px;
 
                     @include max(lg) {
@@ -317,8 +311,8 @@
 
                 // CTA Button
                 .nav-button {
-                    ///display: none;
-                    display: flex;
+                    display: none;
+                    ///display: flex;
                     padding-left: 30px;
 
                     .nav-cta {

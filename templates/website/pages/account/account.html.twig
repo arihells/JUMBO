@@ -4,6 +4,226 @@
 
 {% block body %}
     <main>
-        <div class="eee">Minha Conta</div>
+        <div class="container-account">
+            <div class="header-title">
+                <h1>Minha Conta</h1>
+            </div>
+            <div class="account-layout">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <nav class="sidebar-nav">
+                        <ul class="nav-list">
+                            <li class="nav-item">
+                                <a href="#" class="nav-link active" data-section="painel">
+                                    <i class="icon-dashboard"></i>
+                                    Painel
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link" data-section="pedidos">
+                                    <i class="icon-orders"></i>
+                                    Últimos Pedidos
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link" data-section="dados">
+                                    <i class="icon-user"></i>
+                                    Dados Cadastrais
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link" data-section="senha">
+                                    <i class="icon-lock"></i>
+                                    Alterar Senha
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link" data-section="detentos">
+                                    <i class="icon-users"></i>
+                                    Detentos Cadastrados
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link logout">
+                                    <i class="icon-logout"></i>
+                                    Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="main-content">
+                    <!-- Painel Section -->
+                    <section id="painel" class="content-section active">
+                        <div class="welcome-header">
+                            <h2>Olá, <span class="user-name">Maria Silva</span> (não é <span class="user-name">Maria Silva</span>? <a href="#" class="logout-link">Sair</a>)</h2>
+                            <p class="welcome-text">
+                                A partir do painel de controle de sua conta, você pode ver seus pedidos recentes, 
+                                gerenciar seus dados cadastrais e de detentos, e alterar sua senha e detalhes da conta.
+                            </p>
+                        </div>
+
+                        <div class="dashboard-cards">
+                            <div class="card" data-section="pedidos">
+                                <div class="card-icon">
+                                    <i class="icon-orders-large"></i>
+                                </div>
+                                <h3 class="card-title">Últimos Pedidos</h3>
+                            </div>
+
+                            <div class="card" data-section="dados">
+                                <div class="card-icon">
+                                    <i class="icon-user-large"></i>
+                                </div>
+                                <h3 class="card-title">Dados Cadastrais</h3>
+                            </div>
+
+                            <div class="card" data-section="senha">
+                                <div class="card-icon">
+                                    <i class="icon-lock-large"></i>
+                                </div>
+                                <h3 class="card-title">Alterar Senha</h3>
+                            </div>
+
+                            <div class="card" data-section="detentos">
+                                <div class="card-icon">
+                                    <i class="icon-users-large"></i>
+                                </div>
+                                <h3 class="card-title">Detentos Cadastrados</h3>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Últimos Pedidos Section -->
+                    <section id="pedidos" class="content-section">
+                        <h2 class="section-title">Últimos Pedidos</h2>
+                        <div class="orders-container">
+                            <div class="order-item">
+                                <div class="order-header">
+                                    <span class="order-number">#001234</span>
+                                    <span class="order-date">15/03/2024</span>
+                                    <span class="order-status status-completed">Concluído</span>
+                                </div>
+                                <div class="order-details">
+                                    <p><strong>Detento:</strong> João Santos</p>
+                                    <p><strong>Valor:</strong> R$ 150,00</p>
+                                    <p><strong>Itens:</strong> Kit higiene, Medicamentos</p>
+                                </div>
+                            </div>
+
+                            <div class="order-item">
+                                <div class="order-header">
+                                    <span class="order-number">#001235</span>
+                                    <span class="order-date">12/03/2024</span>
+                                    <span class="order-status status-pending">Pendente</span>
+                                </div>
+                                <div class="order-details">
+                                    <p><strong>Detento:</strong> Carlos Silva</p>
+                                    <p><strong>Valor:</strong> R$ 89,50</p>
+                                    <p><strong>Itens:</strong> Roupas, Livros</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Dados Cadastrais Section -->
+                    <section id="dados" class="content-section">
+                        <h2 class="section-title">Dados Cadastrais</h2>
+                        <form class="form-container">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nome">Nome Completo</label>
+                                    <input type="text" id="nome" name="nome" value="Maria Silva">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">E-mail</label>
+                                    <input type="email" id="email" name="email" value="maria.silva@email.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cpf">CPF</label>
+                                    <input type="text" id="cpf" name="cpf" value="123.456.789-00">
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefone">Telefone</label>
+                                    <input type="tel" id="telefone" name="telefone" value="(11) 99999-9999">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label for="endereco">Endereço</label>
+                                    <input type="text" id="endereco" name="endereco" value="Rua das Flores, 123 - Centro">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                        </form>
+                    </section>
+
+                    <!-- Alterar Senha Section -->
+                    <section id="senha" class="content-section">
+                        <h2 class="section-title">Alterar Senha</h2>
+                        <form class="form-container">
+                            <div class="form-group">
+                                <label for="senha-atual">Senha Atual</label>
+                                <input type="password" id="senha-atual" name="senha-atual">
+                            </div>
+                            <div class="form-group">
+                                <label for="nova-senha">Nova Senha</label>
+                                <input type="password" id="nova-senha" name="nova-senha">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmar-senha">Confirmar Nova Senha</label>
+                                <input type="password" id="confirmar-senha" name="confirmar-senha">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Alterar Senha</button>
+                        </form>
+                    </section>
+
+                    <!-- Detentos Cadastrados Section -->
+                    <section id="detentos" class="content-section">
+                        <h2 class="section-title">Detentos Cadastrados</h2>
+                        <div class="detentos-container">
+                            <div class="detento-card">
+                                <div class="detento-header">
+                                    <h3>João Santos</h3>
+                                    <span class="detento-id">ID: 12345</span>
+                                </div>
+                                <div class="detento-info">
+                                    <p><strong>Unidade:</strong> Penitenciária Central</p>
+                                    <p><strong>Pavilhão:</strong> A - Cela 15</p>
+                                    <p><strong>Parentesco:</strong> Filho</p>
+                                    <p><strong>Status:</strong> <span class="status-active">Ativo</span></p>
+                                </div>
+                                <div class="detento-actions">
+                                    <button class="btn btn-secondary btn-sm">Editar</button>
+                                    <button class="btn btn-danger btn-sm">Remover</button>
+                                </div>
+                            </div>
+
+                            <div class="detento-card">
+                                <div class="detento-header">
+                                    <h3>Carlos Silva</h3>
+                                    <span class="detento-id">ID: 12346</span>
+                                </div>
+                                <div class="detento-info">
+                                    <p><strong>Unidade:</strong> Penitenciária Norte</p>
+                                    <p><strong>Pavilhão:</strong> B - Cela 08</p>
+                                    <p><strong>Parentesco:</strong> Irmão</p>
+                                    <p><strong>Status:</strong> <span class="status-active">Ativo</span></p>
+                                </div>
+                                <div class="detento-actions">
+                                    <button class="btn btn-secondary btn-sm">Editar</button>
+                                    <button class="btn btn-danger btn-sm">Remover</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">Cadastrar Novo Detento</button>
+                    </section>
+                </main>
+            </div>
+        </div>
     </main>
 {% endblock %}

@@ -23,24 +23,28 @@ main {
 .container,
 .container-home,
 .container-product,
-.container-support {
+.container-support,
+.container-account {
     margin: 0 auto;
 }
 
 .container,
 .container-home,
-.container-support {
+.container-support,
+.container-account {
     max-width: 1200px;
     padding: 0 20px;
 }
 
 .container,
 .container-product,
-.container-support {
+.container-support,
+.container-account {
     min-height: calc(100vh - 72px);
 }
 
-.container-support {
+.container-support,
+.container-account {
     .header-title {
         padding: 50px 0;
 
