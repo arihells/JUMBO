@@ -8,7 +8,7 @@ main {
         display: grid;
         grid-template-columns: 280px 1fr;
         gap: 2rem;
-        margin: 2rem 0;
+        margin-bottom: 100px;
         min-height: 600px;
 
         @include max(md) {
@@ -66,14 +66,14 @@ main {
                             color: #8b7cf6;
                             border-left-color: #8b7cf6;
                         }
+                    }
 
-                        .logout {
-                            color: #ef4444;
+                    .logout {
+                        color: #ef4444;
 
-                            &:hover {
-                                background: rgba(239, 68, 68, 0.1);
-                                border-left-color: #ef4444;
-                            }
+                        &:hover {
+                            background: rgba(239, 68, 68, 0.1);
+                            border-left-color: #ef4444;
                         }
                     }
                 }
@@ -118,6 +118,12 @@ main {
                         .user-name {
                             color: #8b7cf6;
                             font-weight: 600;
+                        }
+
+                        .logout-link {
+                            color: #ef4444;
+                            text-decoration: none;
+                            font-weight: 500;
                         }
                     }
 
